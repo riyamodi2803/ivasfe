@@ -12,11 +12,11 @@ export const PassProtected: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === "studioarch") {
+    if (password === "ivas") {
       setAuthorized(true);
       setErrorMsg("");
     } else {
-      setErrorMsg("Incorrect passcode. Try 'studioarch'.");
+      setErrorMsg("Incorrect passcode. Try 'ivas'.");
     }
   };
 
@@ -54,7 +54,7 @@ export const PassProtected: React.FC = () => {
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5 text-left">
                 <label className="text-[9px] uppercase tracking-widest font-bold text-neutral-500">
-                  ENTER PASSCODE (Try &apos;studioarch&apos;)
+                  ENTER PASSCODE (Try &apos;ivas&apos;)
                 </label>
                 <div className="relative flex items-center">
                   <input

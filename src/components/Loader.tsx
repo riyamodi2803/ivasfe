@@ -1,67 +1,86 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect } from "react";
+import Image from "next/image";
+import { motion, useAnimationControls } from "framer-motion";
 
 interface LoaderProps {
   onComplete: () => void;
 }
 
 export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
-  const [progress, setProgress] = useState(0);
+  const overlayControls = useAnimationControls();
+  const containerControls = useAnimationControls();
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            onComplete();
-          }, 400);
-          return 100;
-        }
-        return prev + 2;
-      });
-    }, 20);
+    const runSequence = async () => {
+      // 1. Brief pause to let the page settle
+      await new Promise((resolve) => setTimeout(resolve, 400));
 
-    return () => clearInterval(interval);
-  }, [onComplete]);
+      // 2. Reveal the logo — overlay slides from right-to-left (width 100% → 0%)
+      await overlayControls.start({
+        width: "0%",
+        transition: { duration: 1.0, ease: "easeInOut" },
+      });
+
+      // 3. Hold the revealed logo for a beat
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
+      // 4. Curtain slides up (height 100vh → 0) with outExpo easing
+      await containerControls.start({
+        height: "0vh",
+        transition: { duration: 1.0, ease: [0.16, 1, 0.3, 1] },
+      });
+
+      // 5. Done
+      onComplete();
+    };
+
+    runSequence();
+  }, [onComplete, overlayControls, containerControls]);
 
   return (
     <motion.div
-      initial={{ y: 0 }}
-      exit={{ y: "-100%" }}
-      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-black p-10 font-sans text-white"
+      initial={{ height: "100vh" }}
+      animate={containerControls}
+      className="fixed inset-x-0 top-0 overflow-hidden"
+      style={{
+        zIndex: 2147483647, // Webflow uses max z-index
+        originY: 0,
+      }}
     >
-      <div className="flex justify-between items-start w-full">
-        <span className="text-sm tracking-[0.2em] font-medium text-neutral-400">
-          STUDIO.ARCH © 2026
-        </span>
-        <span className="text-sm tracking-[0.2em] font-medium text-neutral-400">
-          CRAFTING FUTURE
-        </span>
-      </div>
-
-      <div className="flex flex-col items-start">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-2">
-          CREATING SPACES
-        </h1>
-        <div className="w-full h-[1px] bg-neutral-800 my-4 relative overflow-hidden">
-          <motion.div
-            className="absolute top-0 left-0 h-full bg-white"
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ ease: "easeInOut" }}
+      {/* Preloader Inner — black centered container */}
+      <div
+        className="flex flex-col items-center justify-center w-full"
+        style={{
+          backgroundColor: "#17181c",
+          minHeight: "100vh",
+        }}
+      >
+        {/* Logo Wrapper — positioned relative for the overlay mask */}
+        <div className="relative">
+          {/* The actual IVAS logo image */}
+          <Image
+            src="/IVAS-LOGO.png"
+            alt="IVAS"
+            width={180}
+            height={76}
+            priority
+            className="block h-[42px] w-auto object-contain"
           />
-        </div>
-        <div className="flex justify-between items-center w-full">
-          <span className="text-xs tracking-wider text-neutral-500">
-            LOADING PLATFORM...
-          </span>
-          <span className="text-5xl md:text-7xl font-light font-mono">
-            {progress}%
-          </span>
+
+          {/* Overlay mask — same background color, starts at 100% width, shrinks to 0% */}
+          <motion.div
+            initial={{ width: "100%" }}
+            animate={overlayControls}
+            className="absolute inset-0"
+            style={{
+              backgroundColor: "#17181c",
+              opacity: 0.95,
+              marginLeft: "auto",
+              originX: 1,
+            }}
+          />
         </div>
       </div>
     </motion.div>

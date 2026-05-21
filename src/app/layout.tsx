@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "STUDIO.ARCH | We Shape Spaces for Tomorrow",
-  description: "High-fidelity architecture and interior design portfolio template.",
+  title: "IVAS | We Shape Spaces for Tomorrow",
+  description: "High-fidelity premium architecture and interior design portfolio.",
 };
 
 export default function RootLayout({

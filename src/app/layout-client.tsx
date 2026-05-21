@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Loader } from "@/components/Loader";
 import { Navbar } from "@/components/Navbar";
 import { Menu } from "@/components/Menu";

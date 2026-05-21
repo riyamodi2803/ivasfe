@@ -7,19 +7,15 @@ import { GridLines } from "./GridLines";
 export const Changelog: React.FC = () => {
   const versions = [
     {
-      ver: "v1.0.0",
-      date: "May 21, 2026",
-      title: "INITIAL TEMPLATE RELEASE",
-      updates: [
-        "Pre-loader screen with progress percentage triggers",
-        "Next.js App routing structure across all pages",
-        "Glassmorphic floating navbar pill with morphing hamburger icon",
-        "Outermost margin lines overlay integration",
-        "Interactive hover-reveal accordion items inside Services page",
-        "Featured project scale zoom animation link scroll effects",
-        "Responsive grid layout columns scaling to tablet and mobile screens",
-      ],
-    },
+      version: "Ver 1.0",
+      releaseDate: "Initial Release",
+      details: [
+        "Initial release of the IVAS Architecture & Design platform.",
+        "Custom, high-end preloader transitions matching the cinematic Webflow design.",
+        "Fully responsive typography, floating layout grids, and interactive slider modules.",
+        "Modular structural architecture including custom routing pages, about us counters, and custom accordion services."
+      ]
+    }
   ];
 
   const fadeUp = {
@@ -52,10 +48,10 @@ export const Changelog: React.FC = () => {
           transition={{ duration: 0.6 }}
         >
           <span className="text-xs uppercase tracking-[0.3em] font-bold text-neutral-400">
-            TEMPLATE HISTORY
+            TEMPLATE UPDATES
           </span>
           <h1 className="text-4xl md:text-5xl font-black uppercase mt-2 border-b border-neutral-200 pb-6">
-            CHANGELOG VERsionING
+            CHANGE LOG
           </h1>
         </motion.div>
 
@@ -67,24 +63,23 @@ export const Changelog: React.FC = () => {
           className="flex flex-col gap-12"
         >
           {versions.map((ver, idx) => (
-            <motion.div key={idx} variants={fadeUp} className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="flex flex-col gap-1 border-l-2 border-black pl-4">
-                <span className="text-xl font-black text-black font-mono">{ver.ver}</span>
-                <span className="text-[10px] text-neutral-450 uppercase font-bold tracking-wider">
-                  {ver.date}
+            <motion.div key={idx} variants={fadeUp} className="flex flex-col gap-4">
+              <div className="flex justify-between items-baseline border-b border-neutral-100 pb-2">
+                <h3 className="text-2xl font-black uppercase tracking-tight text-black">
+                  {ver.version}
+                </h3>
+                <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                  {ver.releaseDate}
                 </span>
               </div>
-
-              <div className="md:col-span-3 flex flex-col gap-4">
-                <h3 className="text-lg font-bold uppercase tracking-tight text-black font-sans">
-                  {ver.title}
-                </h3>
-                <ul className="flex flex-col gap-3 pl-4 list-disc text-sm text-neutral-650">
-                  {ver.updates.map((upd, uIdx) => (
-                    <li key={uIdx}>{upd}</li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="list-disc list-inside flex flex-col gap-3 text-neutral-600 text-sm leading-relaxed max-w-2xl font-sans">
+                {ver.details.map((detail, dIdx) => (
+                  <li key={dIdx} className="pl-2 -indent-5 list-none flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 bg-black rounded-full mt-1.5 shrink-0" />
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </motion.div>

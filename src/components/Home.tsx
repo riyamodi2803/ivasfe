@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { GridLines } from "./GridLines";
 import { HoverButton } from "./HoverButton";
+import { Hero } from "./Hero/Hero";
 
 interface HomeProps {
   onPageChange: (page: string) => void;
@@ -135,22 +136,12 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
       className="w-full bg-white font-sans overflow-hidden"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
-      <section className="relative w-full h-screen flex flex-col justify-end p-6 md:p-16 bg-black text-white">
-        {/* Background Grid Lines (Only Left & Right) */}
-        <GridLines theme="dark" />
-
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/hero_bg_1779281491581.png"
-            alt="Dusk Architecture Landscape"
-            fill
-            priority
-            className="object-cover brightness-75 scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/10" />
-        </div>
-
+      <Hero
+        backgroundImage="/hero_bg_1779281491581.png"
+        imageAlt="Dusk Architecture Landscape"
+        heightClass="h-screen"
+        imageClassName="object-cover brightness-75 scale-105"
+      >
         {/* Hero Headline content */}
         <div className="relative z-10 w-full max-w-5xl flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-10">
           <motion.div
@@ -161,7 +152,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
           >
             <div>
               <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 mb-4 block">
-                STUDIO ARCH ARCHITECTS
+                IVAS ARCHITECTS
               </span>
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.9] text-white">
                 WE SHAPE <br />
@@ -186,7 +177,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
             onClick={() => onPageChange("projects")}
             className="bg-neutral-900/90 backdrop-blur-md border border-neutral-850/80 p-4 rounded-2xl flex items-center gap-4 cursor-pointer hover:bg-neutral-800/90 transition-all duration-300 w-full max-w-sm"
           >
-            <div className="w-16 h-16 relative rounded-lg overflow-hidden flex-shrink-0">
+            <div className="w-16 h-16 relative rounded-lg overflow-hidden shrink-0">
               <Image
                 src="/vorta_studios_1779281524283.png"
                 alt="Horizon Residence Preview"
@@ -194,8 +185,8 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
                 className="object-cover"
               />
             </div>
-            <div className="flex-grow">
-              <span className="text-[10px] text-neutral-500 font-bold tracking-widest uppercase">
+            <div className="grow">
+              <span className="text-[10px] text-neutral-555 font-bold tracking-widest uppercase">
                 FEATURED WORK
               </span>
               <h3 className="text-sm font-semibold mt-0.5 text-white">Horizon Residence</h3>
@@ -206,7 +197,8 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
             </div>
           </motion.div>
         </div>
-      </section>
+      </Hero>
+
 
       {/* 2. ABOUT SNIPPET (WHITE BACKGROUND) */}
       <section className="relative py-24 bg-white text-black border-b border-neutral-100">
@@ -238,7 +230,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               variants={itemVariants}
               className="text-neutral-600 text-base md:text-lg leading-relaxed max-w-xl"
             >
-              At Studio Arch, we believe architecture is the bridge between human emotion and structural engineering. Over the past decade, we have partnered with visionaries to create commercial structures, housing solutions, and bespoke interior modules that blend sustainability with modern high-contrast elegance.
+              At IVAS, we believe architecture is the bridge between human emotion and structural engineering. Over the past decade, we have partnered with visionaries to create commercial structures, housing solutions, and bespoke interior modules that blend sustainability with modern high-contrast elegance.
             </motion.p>
 
             {/* Change(6) Button - Learn More */}
@@ -257,7 +249,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1 }}
-            className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-neutral-100 shadow-xl shadow-black/5"
+            className="relative aspect-4/3 rounded-3xl overflow-hidden border border-neutral-100 shadow-xl shadow-black/5"
           >
             <Image
               src="/bedroom_interior_1779281509422.png"
@@ -336,7 +328,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               className="group flex flex-col gap-4 cursor-pointer"
               onClick={() => onPageChange("projects")}
             >
-              <div className="relative aspect-[4/3] md:aspect-[3/4] rounded-3xl overflow-hidden bg-neutral-50 border border-neutral-100">
+              <div className="relative aspect-4/3 md:aspect-3/4 rounded-3xl overflow-hidden bg-neutral-50 border border-neutral-100">
                 {/* Change(3): grow image slightly when user scroll direction is 'up' */}
                 <motion.div
                   animate={{ scale: scrollDirection === "up" ? 1.05 : 1.0 }}
@@ -372,7 +364,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               className="group flex flex-col gap-4 cursor-pointer md:mt-24"
               onClick={() => onPageChange("projects")}
             >
-              <div className="relative aspect-[4/3] md:aspect-[3/4] rounded-3xl overflow-hidden bg-neutral-50 border border-neutral-100">
+              <div className="relative aspect-4/3 md:aspect-3/4 rounded-3xl overflow-hidden bg-neutral-50 border border-neutral-100">
                 {/* Change(3): grow image slightly when user scroll direction is 'up' */}
                 <motion.div
                   animate={{ scale: scrollDirection === "up" ? 1.05 : 1.0 }}
@@ -506,12 +498,12 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
           <div className="animate-marquee whitespace-nowrap flex text-4xl md:text-6xl font-black uppercase tracking-tighter text-white/10 select-none">
             {[...Array(6)].map((_, i) => (
               <span key={i} className="inline-block mx-4">
-                STUDIO.ARCH <span className="text-stroke text-white/30 font-normal italic mx-2">CRAFTING</span> FUTURE SPACES •
+                IVAS <span className="text-stroke text-white/30 font-normal italic mx-2">CRAFTING</span> FUTURE SPACES •
               </span>
             ))}
             {[...Array(6)].map((_, i) => (
               <span key={i} className="inline-block mx-4">
-                STUDIO.ARCH <span className="text-stroke text-white/30 font-normal italic mx-2">CRAFTING</span> FUTURE SPACES •
+                IVAS <span className="text-stroke text-white/30 font-normal italic mx-2">CRAFTING</span> FUTURE SPACES •
               </span>
             ))}
           </div>

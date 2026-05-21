@@ -138,11 +138,17 @@ export const Contact: React.FC<ContactProps> = ({ onPageChange }) => {
           <div className="flex flex-col gap-4">
             <button
               onClick={() => onPageChange("home")}
-              className="text-lg font-bold tracking-[0.2em] uppercase text-left w-fit text-white hover:opacity-80 transition-opacity cursor-pointer"
+              className="h-7 hover:opacity-80 transition-opacity cursor-pointer flex items-center shrink-0"
             >
-              STUDIO.ARCH ©
+              <Image
+                src="/IVAS-LOGO.png"
+                alt="IVAS Logo"
+                width={80}
+                height={34}
+                className="h-full w-auto object-contain"
+              />
             </button>
-            <p className="text-neutral-550 text-xs leading-relaxed max-w-sm">
+            <p className="text-neutral-500 text-xs leading-relaxed max-w-sm">
               We design environments that combine modern engineering, aesthetic clarity, and environmental harmony to improve modern living.
             </p>
           </div>
@@ -177,15 +183,15 @@ export const Contact: React.FC<ContactProps> = ({ onPageChange }) => {
               <span className="text-xs uppercase tracking-[0.2em] font-bold text-neutral-400">
                 OFFICE LOCATION
               </span>
-              <div className="flex flex-col gap-2 text-sm text-neutral-450">
+              <div className="flex flex-col gap-2 text-sm text-neutral-400">
                 <p className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-neutral-600 flex-shrink-0" />
+                  <MapPin className="w-4 h-4 text-neutral-600 shrink-0" />
                   <span>23 Park Avenue, Suite 104, New York</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-neutral-600 flex-shrink-0" />
-                  <a href="mailto:hello@studioarch.com" className="hover:text-white transition-colors">
-                    hello@studioarch.com
+                  <Mail className="w-4 h-4 text-neutral-600 shrink-0" />
+                  <a href="mailto:hello@ivas.design" className="hover:text-white transition-colors">
+                    hello@ivas.design
                   </a>
                 </p>
               </div>
@@ -204,9 +210,9 @@ export const Contact: React.FC<ContactProps> = ({ onPageChange }) => {
         </div>
 
         {/* 3. COPYRIGHT & SCROLL TO TOP */}
-        <div className="flex justify-between items-center border-t border-neutral-905 pt-8 text-[10px] text-neutral-600 tracking-wider">
+        <div className="flex justify-between items-center border-t border-neutral-900 pt-8 text-[10px] text-neutral-600 tracking-wider">
           <span>
-            © 2026 STUDIO.ARCH. ALL RIGHTS RESERVED. POWERED BY NEXT.JS + TAILWIND.
+            © 2026 IVAS. ALL RIGHTS RESERVED.
           </span>
           <button
             onClick={scrollToTop}

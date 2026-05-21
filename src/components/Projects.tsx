@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { GridLines } from "./GridLines";
+import { Hero } from "./Hero/Hero";
 
 export const Projects: React.FC = () => {
   const projects = [
@@ -67,41 +68,19 @@ export const Projects: React.FC = () => {
       className="w-full bg-white font-sans overflow-hidden"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
-      <section className="relative w-full h-[50vh] md:h-[70vh] flex flex-col justify-end p-6 md:p-16 bg-black text-white">
-        {/* Background Grid Lines */}
-        <GridLines theme="dark" />
-
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/concrete_stairs_1779281572692.png"
-            alt="Concrete pavilion architectural stairs background"
-            fill
-            priority
-            className="object-cover brightness-50"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-        </div>
-
-        <div className="relative z-10 w-full max-w-5xl">
-          <motion.span
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 mb-2 block"
-          >
-            OUR PORTFOLIO
-          </motion.span>
-          <motion.h1
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-none text-white"
-          >
+      <Hero
+        backgroundImage="/concrete_stairs_1779281572692.png"
+        imageAlt="Concrete pavilion architectural stairs background"
+        subtitle="OUR PORTFOLIO"
+        titleNode={
+          <>
             PROJECTS THAT SHOW <br />
             <span className="text-stroke">EXCELLENCE</span>
-          </motion.h1>
-        </div>
-      </section>
+          </>
+        }
+        heightClass="h-screen"
+      />
+
 
       {/* 2. PROJECTS GRID (WHITE BACKGROUND) */}
       <section className="relative py-24 bg-white text-black">
@@ -124,7 +103,7 @@ export const Projects: React.FC = () => {
                   }`}
                 >
                   {/* Image Container with Custom Zoom and Overlay */}
-                  <div className="relative aspect-[4/3] md:aspect-[3/4] rounded-3xl overflow-hidden bg-neutral-50 border border-neutral-100 shadow-sm">
+                  <div className="relative aspect-4/3 md:aspect-3/4 rounded-3xl overflow-hidden bg-neutral-50 border border-neutral-100 shadow-sm">
                     <Image
                       src={project.image}
                       alt={project.title}

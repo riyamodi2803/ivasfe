@@ -34,7 +34,7 @@ export const BlogSingle: React.FC = () => {
             priority
             className="object-cover brightness-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-5xl">
@@ -98,7 +98,7 @@ export const BlogSingle: React.FC = () => {
 
           <div className="border-t border-neutral-200 mt-16 pt-12 flex justify-between items-center">
             <span className="text-xs text-neutral-450 uppercase font-bold">
-              Written by Studio.Arch Editorial Team
+              Written by IVAS Editorial Team
             </span>
             <HoverButton
               text="View All Articles"

@@ -43,7 +43,7 @@ export const PricingSingle: React.FC = () => {
             priority
             className="object-cover brightness-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-5xl">
@@ -104,7 +104,7 @@ export const PricingSingle: React.FC = () => {
                   "Ready-to-print PDF exports",
                 ].map((spec, i) => (
                   <div key={i} className="flex items-center gap-3 text-sm text-neutral-700">
-                    <Check className="w-4.5 h-4.5 text-black flex-shrink-0" />
+                    <Check className="w-4.5 h-4.5 text-black shrink-0" />
                     <span>{spec}</span>
                   </div>
                 ))}

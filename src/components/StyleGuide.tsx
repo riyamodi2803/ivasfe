@@ -53,7 +53,7 @@ export const StyleGuide: React.FC = () => {
             <motion.div variants={fadeUp}>
               <span className="text-[10px] text-neutral-450 uppercase font-mono block mb-2">Heading 1</span>
               <h1 className="text-5xl md:text-7xl font-black uppercase leading-none">
-                STUDIO ARCH DESIGN
+                IVAS DESIGN
               </h1>
             </motion.div>
             <motion.div variants={fadeUp}>

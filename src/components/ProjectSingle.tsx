@@ -49,7 +49,7 @@ export const ProjectSingle: React.FC = () => {
             priority
             className="object-cover brightness-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-5xl">
@@ -127,7 +127,7 @@ export const ProjectSingle: React.FC = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-neutral-100 border border-neutral-200 shadow-xl shadow-black/5"
+            className="relative aspect-4/3 rounded-3xl overflow-hidden bg-neutral-100 border border-neutral-200 shadow-xl shadow-black/5"
           >
             <Image
               src="/nova_workspace_1779281554645.png"
