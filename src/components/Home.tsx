@@ -238,7 +238,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               <HoverButton
                 text="Learn More"
                 onClick={() => onPageChange("about")}
-                className="text-black hover:text-neutral-500"
+                className="bg-white"
               />
             </motion.div>
           </motion.div>

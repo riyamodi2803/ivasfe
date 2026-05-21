@@ -66,8 +66,6 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
           <Menu
             isOpen={isMenuOpen}
             onClose={() => setIsMenuOpen(false)}
-            onPageChange={handlePageChange}
-            activePage={activePage}
           />
 
           {/* 4. Main Page Views Grid */}

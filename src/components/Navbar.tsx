@@ -20,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       {/* 1. Desktop Navbar (Floating Pill) - Visible on lg screens and up */}
       <div 
-        className="hidden lg:flex fixed top-0 left-0 right-0 z-[110] justify-center px-4 pt-[30px] pb-2 pointer-events-none"
+        className="hidden lg:flex fixed top-0 left-0 right-0 z-110 justify-center px-4 pt-[30px] pb-2 pointer-events-none"
         style={{
           paddingRight: "var(--scrollbar-width, 0px)"
         }}
@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* 2. Mobile & Tablet Navbar (Full-Width Top Bar) - Visible below lg screens */}
       <div 
-        className="lg:hidden fixed top-0 left-0 right-0 z-[110] flex justify-center px-4 pt-[20px] pb-2 pointer-events-none"
+        className="lg:hidden fixed top-0 left-0 right-0 z-110 flex justify-center px-4 pt-[20px] pb-2 pointer-events-none"
         style={{
           paddingRight: "var(--scrollbar-width, 0px)"
         }}

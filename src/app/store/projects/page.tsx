@@ -50,7 +50,7 @@ export default function StoreProjectsPage() {
             priority
             className="object-cover brightness-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-5xl">
@@ -75,7 +75,7 @@ export default function StoreProjectsPage() {
                 className="group bg-neutral-50 border border-neutral-150 rounded-3xl p-6 hover:border-black transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-neutral-200 mb-6 bg-white">
+                  <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-neutral-200 mb-6 bg-white">
                     <Image
                       src={item.image}
                       alt={item.title}

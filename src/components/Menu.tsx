@@ -9,14 +9,11 @@ import { usePathname } from "next/navigation";
 interface MenuProps {
   isOpen: boolean;
   onClose: () => void;
-  onPageChange: (page: string) => void;
-  activePage: string;
 }
 
 export const Menu: React.FC<MenuProps> = ({
   isOpen,
   onClose,
-  onPageChange,
 }) => {
   const pathname = usePathname();
   const [isPagesOpen, setIsPagesOpen] = useState(false);
@@ -109,7 +106,7 @@ export const Menu: React.FC<MenuProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
             onClick={onClose}
-            className="fixed inset-0 z-[99]"
+            className="fixed inset-0 z-99"
             style={{
               backgroundColor: "rgba(0, 0, 0, 0.5)",
             }}
@@ -123,7 +120,7 @@ export const Menu: React.FC<MenuProps> = ({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "-100%", opacity: 0 }}
             transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] as const }}
-            className="lg:hidden fixed left-0 top-[80px] z-[101] flex flex-col pointer-events-auto"
+            className="lg:hidden fixed left-0 top-[80px] z-101 flex flex-col pointer-events-auto"
             style={{
               right: "var(--scrollbar-width, 0px)",
             }}
@@ -289,7 +286,7 @@ export const Menu: React.FC<MenuProps> = ({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "-100%", opacity: 0 }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] as const }}
-            className="hidden lg:flex fixed left-0 top-[110px] z-[101] bg-white text-black overflow-y-auto max-h-[calc(100vh-150px)] flex-col shadow-2xl rounded-none border-b border-neutral-100"
+            className="hidden lg:flex fixed left-0 top-[110px] z-101 bg-white text-black overflow-y-auto max-h-[calc(100vh-150px)] flex-col shadow-2xl rounded-none border-b border-neutral-100"
             style={{
               right: "var(--scrollbar-width, 0px)",
             }}
@@ -309,7 +306,7 @@ export const Menu: React.FC<MenuProps> = ({
                     variants={itemVariants}
                     className="hidden lg:flex flex-col gap-5 lg:max-w-[360px] w-full"
                   >
-                    <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-neutral-100">
+                    <div className="relative aspect-16/11 rounded-xl overflow-hidden bg-neutral-100">
                       <Image
                         src="/hero_bg_1779281491581.png"
                         alt="Architecture Design"
@@ -462,7 +459,7 @@ export const Menu: React.FC<MenuProps> = ({
                     <a
                       key={soc.name}
                       href={soc.url}
-                      className="group flex items-center justify-between border border-neutral-200 rounded-[12px] md:rounded-[20px] px-5 py-4 md:px-10 md:py-12 transition-all duration-[550ms] hover:rounded-full"
+                      className="group flex items-center justify-between border border-neutral-200 rounded-[12px] md:rounded-[20px] px-5 py-4 md:px-10 md:py-12 transition-all duration-550 hover:rounded-full"
                     >
                       <span className="text-xs md:text-sm font-medium text-black">
                         {soc.name}

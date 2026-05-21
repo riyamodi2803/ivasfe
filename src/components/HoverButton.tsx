@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface HoverButtonProps {
   text: string;
@@ -14,22 +14,51 @@ export const HoverButton: React.FC<HoverButtonProps> = ({
   onClick,
   className = "",
 }) => {
+  // Filter out layout, padding, background, and text colors to prevent conflicts
+  // and ensure all buttons look identical.
+  const cleanClassName = className
+    .split(" ")
+    .filter(
+      (c) =>
+        !c.startsWith("bg-") &&
+        !c.startsWith("text-") &&
+        !c.startsWith("border-") &&
+        !c.startsWith("rounded-") &&
+        !c.startsWith("p-") &&
+        !c.startsWith("px-") &&
+        !c.startsWith("py-") &&
+        !c.startsWith("pl-") &&
+        !c.startsWith("pr-") &&
+        !c.startsWith("pt-") &&
+        !c.startsWith("pb-") &&
+        !c.startsWith("hover:text-") &&
+        !c.startsWith("hover:bg-")
+    )
+    .join(" ");
+
   return (
     <button
       onClick={onClick}
-      className={`group flex items-center text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 cursor-pointer w-fit relative select-none ${className}`}
+      className={`
+        group relative overflow-hidden flex items-center justify-between rounded-full h-[52px] pl-8 pr-1.5 text-[11px] tracking-[0.2em] font-bold uppercase transition-all duration-300 ease-out cursor-pointer select-none w-fit
+        border bg-white border-neutral-200 text-black hover:bg-neutral-50 shadow-sm
+        ${cleanClassName}
+      `}
     >
-      <span className="flex items-center relative py-2 pr-6">
-        {/* Left Arrow - hidden in normal state, slides in and fades in on hover */}
-        <ArrowRight className="w-4 h-4 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 absolute left-0" />
-        
-        {/* Text and Right Arrow container - translates right on hover */}
-        <span className="flex items-center gap-2 transition-all duration-300 group-hover:translate-x-6">
-          <span>{text}</span>
-          {/* Right Arrow - visible in normal state, translates right and fades out on hover */}
-          <ArrowRight className="w-4 h-4 opacity-100 group-hover:opacity-0 group-hover:translate-x-4 transition-all duration-300" />
-        </span>
+      {/* Left Circle (slides in from left on hover) */}
+      <div className="absolute left-1.5 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-out transform -translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 bg-black text-white">
+        <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+      </div>
+
+      {/* Button Text (shifts right to make room on hover) */}
+      <span className="transition-all duration-300 ease-out transform translate-x-0 group-hover:translate-x-5 pr-8">
+        {text}
       </span>
+
+      {/* Right Circle (slides out to right on hover) */}
+      <div className="relative w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-out transform translate-x-0 opacity-100 group-hover:translate-x-12 group-hover:opacity-0 bg-black text-white">
+        <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+      </div>
     </button>
   );
 };
