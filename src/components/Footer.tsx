@@ -86,8 +86,8 @@ export const Footer: React.FC = () => {
               {[
                 { label: "Home", href: "/" },
                 { label: "About", href: "/about" },
-                { label: "Works", href: "/projects" },
-                { label: "Pricing", href: "/pricing" },
+                { label: "Services", href: "/services" },
+                { label: "Projects", href: "/projects" },
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
                 <Link

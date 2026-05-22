@@ -46,7 +46,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
   }, [pathname, isLoading]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f7f4ef] text-[#5e4028] selection:bg-[#5e4028] selection:text-[#f7f4ef]">
+    <div className="min-h-screen flex flex-col bg-[#f2f2f2] text-[#5e4028] selection:bg-[#5e4028] selection:text-[#f7f4ef]">
       {/* 1. Preloader Screen */}
       <AnimatePresence mode="wait">
         {isLoading && <Loader onComplete={() => setIsLoading(false)} />}

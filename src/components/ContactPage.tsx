@@ -107,7 +107,10 @@ export const ContactPage: React.FC = () => {
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, "0");
     const dd = String(today.getDate()).padStart(2, "0");
-    setMinDateString(`${yyyy}-${mm}-${dd}`);
+    const timer = setTimeout(() => {
+      setMinDateString(`${yyyy}-${mm}-${dd}`);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -161,7 +164,7 @@ export const ContactPage: React.FC = () => {
       />
 
       {/* 2. INQUIRY CARDS & FORM CONTAINER */}
-      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
+      <section className="relative py-8 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 
