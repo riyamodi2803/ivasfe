@@ -437,9 +437,9 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
                     </div>
 
                     {/* Change(4) Up Down Chevron Icon */}
-                    <div className="w-8 h-8 rounded-full bg-neutral-50 flex items-center justify-center border border-neutral-200 group-hover:bg-black group-hover:text-white transition-all duration-300">
+                    <div className="w-8 h-8 rounded-full bg-[#f7f4ef] border border-[#5e4028]/15 flex items-center justify-center group-hover:bg-[#5e4028] group-hover:border-[#5e4028] transition-all duration-300">
                       <ChevronDown
-                        className={`w-4 h-4 text-black group-hover:text-white transition-transform duration-300 ${
+                        className={`w-4 h-4 text-[#5e4028] group-hover:text-[#f7f4ef] transition-all duration-300 ${
                           active ? "rotate-180" : ""
                         }`}
                       />

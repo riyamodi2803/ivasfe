@@ -140,7 +140,7 @@ export const Contact: React.FC<ContactProps> = ({ onPageChange }) => {
               onClick={() => onPageChange("home")}
               className="h-7 hover:opacity-80 transition-opacity cursor-pointer flex items-center shrink-0"
             >
-              <span className="text-[#5e4028] font-black text-xl tracking-[0.1em] uppercase">
+              <span className="text-[#5e4028] font-black text-xl tracking-widest uppercase">
                 IVAS STUDIO
               </span>
             </button>

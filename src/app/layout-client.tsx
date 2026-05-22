@@ -6,7 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import { Loader } from "@/components/Loader";
 import { Navbar } from "@/components/Navbar";
 import { Menu } from "@/components/Menu";
-;
+import { Footer } from "@/components/Footer";
 
 export default function LayoutClient({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
@@ -73,8 +73,8 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
             {children}
           </main>
 
-          {/* 5. Shared Contact Footer */}
-          {/* <Contact onPageChange={handlePageChange} /> */}
+          {/* 5. Shared Footer */}
+          <Footer />
         </>
       )}
     </div>
