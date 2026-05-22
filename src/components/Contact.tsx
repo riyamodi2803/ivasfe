@@ -140,13 +140,9 @@ export const Contact: React.FC<ContactProps> = ({ onPageChange }) => {
               onClick={() => onPageChange("home")}
               className="h-7 hover:opacity-80 transition-opacity cursor-pointer flex items-center shrink-0"
             >
-              <Image
-                src="/IVAS-LOGO.png"
-                alt="IVAS Logo"
-                width={80}
-                height={34}
-                className="h-full w-auto object-contain"
-              />
+              <span className="text-[#5e4028] font-black text-xl tracking-[0.1em] uppercase">
+                IVAS STUDIO
+              </span>
             </button>
             <p className="text-neutral-500 text-xs leading-relaxed max-w-sm">
               We design environments that combine modern engineering, aesthetic clarity, and environmental harmony to improve modern living.

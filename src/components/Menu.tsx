@@ -321,13 +321,9 @@ export const Menu: React.FC<MenuProps> = ({
                       onClick={onClose}
                       className="h-6 hover:opacity-80 transition-opacity flex items-center shrink-0"
                     >
-                      <Image
-                        src="/IVAS-LOGO.png"
-                        alt="IVAS"
-                        width={60}
-                        height={26}
-                        className="h-full w-auto object-contain opacity-80"
-                      />
+                      <span className="text-[#5e4028] font-black text-xl tracking-[0.1em] uppercase opacity-80">
+                        IVAS STUDIO
+                      </span>
                     </Link>
                   </motion.div>
 

@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] as const }}
           className="pointer-events-auto flex items-center gap-2.5 rounded-full py-2 pl-[18px] pr-2"
           style={{
-            backgroundColor: "rgba(255, 255, 255, 0.16)",
+            backgroundColor: "white",
             backdropFilter: "blur(5px)",
             WebkitBackdropFilter: "blur(5px)",
           }}
@@ -41,20 +41,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onPageChange("home")}
             className="h-7 hover:opacity-80 transition-opacity cursor-pointer flex items-center shrink-0"
           >
-            <Image
-              src="/IVAS-LOGO.png"
-              alt="IVAS Logo"
-              width={80}
-              height={34}
-              className="h-full w-auto object-contain"
-              priority
-            />
+            <span className="text-[#5e4028] font-black text-xl tracking-[0.1em] uppercase">
+              IVAS STUDIO
+            </span>
           </button>
 
           {/* Hamburger / Close Toggle Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="flex items-center justify-center rounded-full bg-white cursor-pointer select-none transition-colors hover:bg-neutral-100"
+            className="flex items-center justify-center rounded-full bg-black cursor-pointer select-none transition-colors hover:bg-[#5e4028]"
             style={{ width: 44, height: 44, minWidth: 44, minHeight: 44 }}
           >
             <div className="relative w-6 h-6 flex items-center justify-center">
@@ -65,9 +60,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 viewBox="0 0 24 24"
                 fill="none"
               >
-                <line x1="4" y1="8" x2="20" y2="8" stroke="black" strokeWidth="1.5" />
-                <line x1="4" y1="12" x2="20" y2="12" stroke="black" strokeWidth="1.5" />
-                <line x1="4" y1="16" x2="20" y2="16" stroke="black" strokeWidth="1.5" />
+                <line x1="4" y1="8" x2="20" y2="8" stroke="white" strokeWidth="1.5" />
+                <line x1="4" y1="12" x2="20" y2="12" stroke="white" strokeWidth="1.5" />
+                <line x1="4" y1="16" x2="20" y2="16" stroke="white" strokeWidth="1.5" />
               </svg>
               <svg
                 className={`absolute transition-opacity duration-300 ${isMenuOpen ? "opacity-100" : "opacity-0"}`}
@@ -75,12 +70,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 height="24"
                 viewBox="0 0 24 24"
                 fill="none"
-              >
-                <line x1="6" y1="6" x2="18" y2="18" stroke="black" strokeWidth="1.5" />
-                <line x1="18" y1="6" x2="6" y2="18" stroke="black" strokeWidth="1.5" />
+              > 
+                <line x1="6" y1="6" x2="18" y2="18" stroke="white" strokeWidth="1.5" />
+                <line x1="18" y1="6" x2="6" y2="18" stroke="white" strokeWidth="1.5" />
               </svg>
             </div>
-          </button>
+          </button> 
         </motion.header>
       </div>
 
@@ -104,14 +99,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onPageChange("home")}
             className="h-6 hover:opacity-80 transition-opacity cursor-pointer flex items-center shrink-0"
           >
-            <Image
-              src="/IVAS-LOGO.png"
-              alt="IVAS Logo"
-              width={70}
-              height={30}
-              className="h-full w-auto object-contain"
-              priority
-            />
+            <span className="text-[#5e4028] font-black text-lg tracking-[0.1em] uppercase">
+              IVAS STUDIO
+            </span>
           </button>
 
           {/* Hamburger / Close Toggle Button */}
