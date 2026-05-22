@@ -48,29 +48,13 @@ export const Menu: React.FC<MenuProps> = ({
   const pages = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
+    { name: "Services", path: "/services" },
     { name: "Projects", path: "/projects" },
-    { name: "Pricing", path: "/pricing" },
-    { name: "Blogs", path: "/blogs" },
-  ];
-
-  const innerPages = [
-    { name: "Service Single", path: "/services/architectural" },
-    { name: "Pricing Single", path: "/pricing/basic" },
-    { name: "Project Single", path: "/projects/vorta-studios" },
-    { name: "Blog Single", path: "/blogs/evolution-of-minimalist-layouts" },
     { name: "Contact", path: "/contact" },
   ];
 
-  const storePages = [{ name: "Project Listing", path: "/store/projects" }];
-
-  const utilityPages = [
-    { name: "Style Guide", path: "/utility/style-guide" },
-    { name: "Pass Protected", path: "/utility/pass-protected" },
-    { name: "Change log", path: "/utility/changelog" },
-    { name: "License", path: "/utility/license" },
-    { name: "404", path: "/not-existent-page" },
-  ];
-
+  
+  
   const socialLinks = [
     { name: "Instagram", url: "#" },
     { name: "LinkedIn", url: "#" },
@@ -321,7 +305,7 @@ export const Menu: React.FC<MenuProps> = ({
                       onClick={onClose}
                       className="h-6 hover:opacity-80 transition-opacity flex items-center shrink-0"
                     >
-                      <span className="text-[#5e4028] font-black text-xl tracking-[0.1em] uppercase opacity-80">
+                      <span className="text-[#5e4028] font-black text-xl tracking-widest uppercase opacity-80">
                         IVAS STUDIO
                       </span>
                     </Link>
@@ -356,92 +340,6 @@ export const Menu: React.FC<MenuProps> = ({
                           );
                         })}
                       </nav>
-                    </motion.div>
-
-                    {/* INNER PAGES column */}
-                    <motion.div
-                      variants={itemVariants}
-                      className="flex flex-col gap-2.5 md:gap-3 min-w-[120px]"
-                    >
-                      <h6 className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-extrabold text-black mb-1">
-                        INNER PAGES
-                      </h6>
-                      <nav className="flex flex-col gap-2.5 md:gap-3.5">
-                        {innerPages.map((page) => {
-                          const active = pathname === page.path;
-                          return (
-                            <Link
-                              key={page.path}
-                              href={page.path}
-                              onClick={onClose}
-                              className={`text-base md:text-[20px] font-medium transition-all duration-500 hover:translate-x-[10px] ${
-                                active
-                                  ? "text-black font-semibold"
-                                  : "text-neutral-450"
-                              }`}
-                            >
-                              {page.name}
-                            </Link>
-                          );
-                        })}
-                      </nav>
-                    </motion.div>
-
-                    {/* STORE + UTILITY column */}
-                    <motion.div
-                      variants={itemVariants}
-                      className="flex flex-col gap-6 md:gap-8 min-w-[120px] col-span-2 sm:col-span-1"
-                    >
-                      {/* Store */}
-                      <div className="flex flex-col gap-2.5 md:gap-3">
-                        <h6 className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-extrabold text-black mb-1">
-                          STORE
-                        </h6>
-                        <nav className="flex flex-col gap-2.5 md:gap-3.5">
-                          {storePages.map((page) => {
-                            const active = pathname === page.path;
-                            return (
-                              <Link
-                                key={page.path}
-                                href={page.path}
-                                onClick={onClose}
-                                className={`text-base md:text-[20px] font-medium transition-all duration-500 hover:translate-x-[10px] ${
-                                  active
-                                    ? "text-black font-semibold"
-                                    : "text-neutral-450"
-                                }`}
-                              >
-                                {page.name}
-                              </Link>
-                            );
-                          })}
-                        </nav>
-                      </div>
-                      {/* Utility Pages */}
-                      <div className="flex flex-col gap-2.5 md:gap-3">
-                        <h6 className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-extrabold text-black mb-1">
-                          Utility Pages
-                        </h6>
-                        <nav className="flex flex-col gap-2.5 md:gap-3.5">
-                          {utilityPages.map((page) => {
-                            const active = pathname === page.path;
-                            return (
-                              <Link
-                                key={page.path}
-                                href={page.path}
-                                onClick={onClose}
-                                className={`text-base md:text-[20px] font-medium transition-all duration-500 hover:translate-x-[10px] ${
-                                  active
-                                    ? "text-black font-semibold"
-                                    : "text-neutral-450"
-                                }`}
-                              >
-                                {page.name}
-                              </Link>
-                            );
-                          })}
-                        </nav>
-                      </div>
                     </motion.div>
                   </div>
                 </div>

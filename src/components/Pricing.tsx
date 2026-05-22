@@ -58,10 +58,16 @@ export const Pricing: React.FC = () => {
         titleNode={
           <>
             TAILORED PRICING, <br />
-            <span className="text-stroke">THAT FIT&apos;S YOU</span>
+            <span className="text-stroke text-white font-normal italic">THAT FITS YOU</span>
           </>
         }
-        heightClass="h-screen"
+        description="Flexible pricing plans for project consultations, detailed blueprints, full 3D models, and execution supervision."
+        rightNode={
+          <div className="hidden md:flex flex-col items-end border-r border-white/20 pr-10 pb-4 h-[200px] justify-between relative">
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono">[PRICES]</span>
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono absolute bottom-0 right-8 translate-y-full -rotate-90 origin-bottom-right whitespace-nowrap">SCROLL DOWN</span>
+          </div>
+        }
       />
 
 
@@ -215,7 +221,7 @@ export const Pricing: React.FC = () => {
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 mb-2">
             REVIEWS
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-center text-black mb-16">
+          <h2 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-center text-[#5e4028] mb-16">
             INSIGTS FROM OUR CLIENTS
           </h2>
 

@@ -41,12 +41,12 @@ export const HoverButton: React.FC<HoverButtonProps> = ({
       onClick={onClick}
       className={`
         group relative overflow-hidden flex items-center justify-between rounded-full h-[52px] pl-8 pr-1.5 text-[11px] tracking-[0.2em] font-bold uppercase transition-all duration-300 ease-out cursor-pointer select-none w-fit
-        border bg-white border-neutral-200 text-black hover:bg-neutral-50 shadow-sm
+        border bg-[#f7f4ef] border-[#5e4028]/10 text-[#5e4028] hover:bg-[#efece6] shadow-sm
         ${cleanClassName}
       `}
     >
       {/* Left Circle (slides in from left on hover) */}
-      <div className="absolute left-1.5 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-out transform -translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 bg-black text-white">
+      <div className="absolute left-1.5 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-out transform -translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 bg-[#5e4028] text-[#f7f4ef]">
         <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
       </div>
 
@@ -56,7 +56,7 @@ export const HoverButton: React.FC<HoverButtonProps> = ({
       </span>
 
       {/* Right Circle (slides out to right on hover) */}
-      <div className="relative w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-out transform translate-x-0 opacity-100 group-hover:translate-x-12 group-hover:opacity-0 bg-black text-white">
+      <div className="relative w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-out transform translate-x-0 opacity-100 group-hover:translate-x-12 group-hover:opacity-0 bg-[#5e4028] text-[#f7f4ef]">
         <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
       </div>
     </button>

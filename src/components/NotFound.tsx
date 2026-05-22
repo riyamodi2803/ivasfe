@@ -23,7 +23,7 @@ export const NotFound: React.FC = () => {
         <span className="text-xs uppercase tracking-[0.3em] font-bold text-neutral-400">
           ERROR CODE 404
         </span>
-        <h1 className="text-5xl md:text-7xl font-black uppercase text-stroke-black leading-none">
+        <h1 className="text-5xl md:text-7xl font-black uppercase text-stroke-brand text-[#5e4028] leading-none">
           PAGE NOT FOUND
         </h1>
         <p className="text-neutral-500 text-xs md:text-sm max-w-sm leading-relaxed mt-2">

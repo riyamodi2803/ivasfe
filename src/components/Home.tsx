@@ -139,37 +139,16 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
       <Hero
         backgroundImage="/hero_bg_1779281491581.png"
         imageAlt="Dusk Architecture Landscape"
-        heightClass="h-screen"
         imageClassName="object-cover brightness-75 scale-105"
-      >
-        {/* Hero Headline content */}
-        <div className="relative z-10 w-full max-w-5xl flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-10">
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex-1 flex flex-col gap-6"
-          >
-            <div>
-              <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 mb-4 block">
-                IVAS ARCHITECTS
-              </span>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.9] text-white">
-                WE SHAPE <br />
-                <span className="text-stroke text-white font-normal italic">SPACES</span> FOR <br />
-                TOMORROW
-              </h1>
-            </div>
-
-            {/* Change(6) Button - Get Consultation */}
-            <HoverButton
-              text="Get Consultation"
-              onClick={() => onPageChange("contact")}
-              className="text-white border-white/20 hover:text-neutral-300"
-            />
-          </motion.div>
-
-          {/* Floating Residence Card */}
+        subtitle="IVAS ARCHITECTS"
+        titleNode={
+          <>
+            WE SHAPE <br />
+            <span className="text-stroke text-white font-normal italic">SPACES</span> FOR <br />
+            TOMORROW
+          </>
+        }
+        rightNode={
           <motion.div
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -196,8 +175,15 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               <ArrowRight className="w-4 h-4 text-white hover:text-black transform -rotate-45" />
             </div>
           </motion.div>
-        </div>
-      </Hero>
+        }
+        bottomNode={
+          <HoverButton
+            text="Get Consultation"
+            onClick={() => onPageChange("contact")}
+            className="text-white border-white/20 hover:text-neutral-300"
+          />
+        }
+      />
 
 
       {/* 2. ABOUT SNIPPET (WHITE BACKGROUND) */}
@@ -221,10 +207,10 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
             </motion.span>
             <motion.h2
               variants={itemVariants}
-              className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight uppercase text-black"
+              className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight uppercase text-[#5e4028]"
             >
               WE&apos;VE CRAFTED OVER <br />
-              <span className="text-stroke-black">600+ UNIQUE</span> DESIGNS
+              <span className="text-stroke-brand">600+ UNIQUE</span> DESIGNS
             </motion.h2>
             <motion.p
               variants={itemVariants}
@@ -284,7 +270,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 font-bold">
                 {stat.label}
               </span>
-              <span className="text-4xl md:text-5xl font-black tracking-tighter text-black">
+              <span className="text-4xl md:text-5xl font-black tracking-tighter text-[#5e4028]">
                 {/* Count-up Animation Component */}
                 <CountUp value={stat.val} />
               </span>
@@ -304,7 +290,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400">
                 SELECTED PROJECTS
               </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase text-black mt-2">
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase text-[#5e4028] mt-2">
                 FEATURED WORKS
               </h2>
             </div>
@@ -346,10 +332,10 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               </div>
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="text-xl font-bold tracking-tight text-black">Vorta Studios</h3>
+                  <h3 className="text-xl font-bold tracking-tight text-[#5e4028]">Vorta Studios</h3>
                   <p className="text-sm text-neutral-500 mt-1">Creative Workplace Design, Tokyo</p>
                 </div>
-                <div className="text-xs font-semibold uppercase bg-neutral-50 border border-neutral-200 px-4 py-2 rounded-full group-hover:bg-black group-hover:text-white transition-colors duration-300">
+                <div className="text-xs font-semibold uppercase bg-[#f7f4ef] border border-[#5e4028]/15 px-4 py-2 rounded-full text-[#5e4028] group-hover:bg-[#5e4028] group-hover:text-[#f7f4ef] group-hover:border-[#5e4028] transition-all duration-300">
                   VIEW WORK
                 </div>
               </div>
@@ -382,10 +368,10 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               </div>
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="text-xl font-bold tracking-tight text-black">Nova Design Workspace</h3>
+                  <h3 className="text-xl font-bold tracking-tight text-[#5e4028]">Nova Design Workspace</h3>
                   <p className="text-sm text-neutral-500 mt-1">Sustainable Commercial Complex, Zurich</p>
                 </div>
-                <div className="text-xs font-semibold uppercase bg-neutral-50 border border-neutral-200 px-4 py-2 rounded-full group-hover:bg-black group-hover:text-white transition-colors duration-300">
+                <div className="text-xs font-semibold uppercase bg-[#f7f4ef] border border-[#5e4028]/15 px-4 py-2 rounded-full text-[#5e4028] group-hover:bg-[#5e4028] group-hover:text-[#f7f4ef] group-hover:border-[#5e4028] transition-all duration-300">
                   VIEW WORK
                 </div>
               </div>
@@ -406,10 +392,10 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400">
                 WHAT WE DO
               </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight uppercase text-black mt-2">
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight uppercase text-[#5e4028] mt-2">
                 TAILORED <br />
                 DESIGN <br />
-                <span className="text-stroke-black">SERVICES</span>
+                <span className="text-stroke-brand">SERVICES</span>
               </h2>
               <p className="text-neutral-500 text-sm md:text-base leading-relaxed mt-4">
                 From creative consultation to final handover, we work directly with our clients to customize spaces that suit their personal layout requirements.
@@ -445,7 +431,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
                       <span className="font-mono text-sm text-neutral-450 font-medium">
                         {service.num}
                       </span>
-                      <h3 className="text-lg md:text-xl font-bold tracking-wider group-hover:text-neutral-500 transition-colors uppercase text-black">
+                      <h3 className="text-lg md:text-xl font-bold tracking-wider group-hover:text-neutral-500 transition-colors uppercase text-[#5e4028]">
                         {service.title}
                       </h3>
                     </div>

@@ -7,6 +7,7 @@ import { PenTool, Ruler, Palette } from "lucide-react";
 import { GridLines } from "./GridLines";
 import { HoverButton } from "./HoverButton";
 import { useRouter } from "next/navigation";
+import { Hero } from "./Hero/Hero";
 
 export const About: React.FC = () => {
   const router = useRouter();
@@ -64,58 +65,29 @@ export const About: React.FC = () => {
       className="w-full bg-white font-sans overflow-hidden"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
-      <section className="relative w-full min-h-screen flex flex-col justify-end bg-black text-white">
-        {/* Background Grid Lines */}
-        <GridLines theme="dark" />
-        
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/hero_bg_1779281491581.png"
-            alt="Architecture House in Forest"
-            fill
-            priority
-            className="object-cover brightness-50"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-black via-black/30 to-transparent" />
-        </div>
-
-        {/* Hero Content Grid */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 md:px-16 pt-32 pb-16 h-full flex flex-col justify-end mt-32">
-          <div className="flex flex-col md:flex-row justify-between items-end border-b border-white/20 pb-12 gap-12 md:gap-8">
-            <div className="flex-1 max-w-4xl border-l border-white/20 pl-6 md:pl-10 relative">
-              <motion.h1
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8 }}
-                className="text-5xl md:text-7xl lg:text-[90px] font-black uppercase tracking-tighter leading-[0.9] text-white"
-              >
-                &ldquo;WELCOME TO <br /> THE STUDIO.ARCH&rdquo;
-              </motion.h1>
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-white/80 text-lg md:text-2xl mt-8 max-w-2xl"
-              >
-                where design meets innovation. We craft spaces that inspire, blending creativity with purpose in every architectural detail.
-              </motion.p>
-            </div>
-            
-            <div className="hidden md:flex flex-col items-end border-r border-white/20 pr-10 pb-4 h-[200px] justify-between relative">
-              <span className="text-white text-[10px] uppercase tracking-widest font-mono">[2026]</span>
-              <span className="text-white text-[10px] uppercase tracking-widest font-mono absolute bottom-0 right-8 translate-y-full -rotate-90 origin-bottom-right whitespace-nowrap">SCROLL DOWN</span>
-            </div>
+      <Hero
+        backgroundImage="/hero_bg_1779281491581.png"
+        imageAlt="Architecture House in Forest"
+        subtitle="WELCOME TO"
+        titleNode={
+          <>
+            THE STUDIO.ARCH
+          </>
+        }
+        description="where design meets innovation. We craft spaces that inspire, blending creativity with purpose in every architectural detail."
+        rightNode={
+          <div className="hidden md:flex flex-col items-end border-r border-white/20 pr-10 pb-4 h-[200px] justify-between relative">
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono">[2026]</span>
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono absolute bottom-0 right-8 translate-y-full -rotate-90 origin-bottom-right whitespace-nowrap">SCROLL DOWN</span>
           </div>
-          
-          <div className="pt-8 pl-6 md:pl-10">
-             <HoverButton text="Get Consultation" onClick={() => router.push("/contact")} />
-          </div>
-        </div>
-      </section>
+        }
+        bottomNode={
+          <HoverButton text="Get Consultation" onClick={() => router.push("/contact")} />
+        }
+      />
 
       {/* 2. ABOUT SNIPPET / HISTORY */}
-      <section className="relative py-24 bg-[#f4f4f4] text-black">
+      <section className="relative py-24 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-0 border-x border-neutral-200">
           
@@ -124,7 +96,7 @@ export const About: React.FC = () => {
             initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={container}
             className="flex flex-col border-b lg:border-b-0 lg:border-r border-neutral-200 pr-0 lg:pr-12 pb-12 lg:pb-0"
           >
-            <motion.h2 variants={fadeUp} className="text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.9] mb-12">
+            <motion.h2 variants={fadeUp} className="text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.9] mb-12 text-[#5e4028]">
               DESIGN IS MADE <br /> IN UNIQUE CRAFT
             </motion.h2>
             <motion.div variants={fadeUp} className="relative aspect-[4/5] w-3/4 rounded-2xl overflow-hidden mb-12 shadow-sm border border-neutral-200">
@@ -190,7 +162,7 @@ export const About: React.FC = () => {
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200">
           <div className="mb-20 text-center border-b border-neutral-200 pb-16">
-            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight">CREATIVE CREW BEHIND</h2>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-[#5e4028]">CREATIVE CREW BEHIND</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -208,7 +180,7 @@ export const About: React.FC = () => {
                  <div className="relative aspect-[3/4] rounded-3xl overflow-hidden mb-6 shadow-md border border-neutral-100">
                    <Image src={member.img} alt={member.name} fill className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
                  </div>
-                 <h3 className="text-2xl font-black uppercase tracking-tight">{member.name}</h3>
+                 <h3 className="text-2xl font-black uppercase tracking-tight text-[#5e4028]">{member.name}</h3>
                  <span className="text-xs text-neutral-500 font-bold uppercase tracking-widest mt-1">{member.role}</span>
               </motion.div>
             ))}
