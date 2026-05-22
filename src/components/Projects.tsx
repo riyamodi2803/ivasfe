@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -65,7 +65,7 @@ export const Projects: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="w-full bg-white font-sans overflow-hidden"
+      className="w-full bg-[#f7f4ef] font-sans overflow-hidden"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
@@ -89,7 +89,7 @@ export const Projects: React.FC = () => {
 
 
       {/* 2. PROJECTS GRID (WHITE BACKGROUND) */}
-      <section className="relative py-24 bg-white text-black">
+      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 

@@ -6,7 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import { Loader } from "@/components/Loader";
 import { Navbar } from "@/components/Navbar";
 import { Menu } from "@/components/Menu";
-;
+import { Footer } from "@/components/Footer";
 
 export default function LayoutClient({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
@@ -46,7 +46,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
   }, [pathname, isLoading]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-black text-white selection:bg-white selection:text-black">
+    <div className="min-h-screen flex flex-col bg-[#f7f4ef] text-[#5e4028] selection:bg-[#5e4028] selection:text-[#f7f4ef]">
       {/* 1. Preloader Screen */}
       <AnimatePresence mode="wait">
         {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
@@ -73,8 +73,8 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
             {children}
           </main>
 
-          {/* 5. Shared Contact Footer */}
-          {/* <Contact onPageChange={handlePageChange} /> */}
+          {/* 5. Shared Footer */}
+          <Footer />
         </>
       )}
     </div>

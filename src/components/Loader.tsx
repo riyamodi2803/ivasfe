@@ -53,20 +53,20 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
       <div
         className="flex flex-col items-center justify-center w-full"
         style={{
-          backgroundColor: "#17181c",
+          backgroundColor: "#f7f4ef",
           minHeight: "100vh",
         }}
       >
         {/* Logo Wrapper — positioned relative for the overlay mask */}
-        <div className="relative">
+        <div className="relative ">
           {/* The actual IVAS logo image */}
           <Image
-            src="/IVAS-LOGO.png"
+            src="/ivas_loader.png"
             alt="IVAS"
             width={180}
             height={76}
             priority
-            className="block h-[42px] w-auto object-contain"
+            className="block h-[500px] w-auto object-contain "
           />
 
           {/* Overlay mask — same background color, starts at 100% width, shrinks to 0% */}
@@ -75,8 +75,8 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
             animate={overlayControls}
             className="absolute inset-0"
             style={{
-              backgroundColor: "#17181c",
-              opacity: 0.95,
+              backgroundColor: "#f7f4ef",
+              // opacity: 0.95,
               marginLeft: "auto",
               originX: 1,
             }}

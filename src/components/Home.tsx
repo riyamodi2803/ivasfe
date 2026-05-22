@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -133,7 +133,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="w-full bg-white font-sans overflow-hidden"
+      className="w-full bg-[#f7f4ef] font-sans overflow-hidden"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
@@ -187,7 +187,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
 
 
       {/* 2. ABOUT SNIPPET (WHITE BACKGROUND) */}
-      <section className="relative py-24 bg-white text-black border-b border-neutral-100">
+      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028] border-b border-neutral-100">
         {/* Background Grid Lines (Only Left & Right) */}
         <GridLines theme="light" />
 
@@ -248,7 +248,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
       </section>
 
       {/* 3. STATS GRID (Change 2: Count-up Counter) */}
-      <section className="relative py-16 bg-white border-b border-neutral-100 text-black">
+      <section className="relative py-16 bg-[#f7f4ef] border-b border-neutral-100 text-[#5e4028]">
         {/* Background Grid Lines (Only Left & Right) */}
         <GridLines theme="light" />
 
@@ -280,7 +280,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
       </section>
 
       {/* 4. FEATURED PROJECTS SECTION (WHITE BACKGROUND) */}
-      <section className="relative py-24 bg-white text-black">
+      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines (Only Left & Right) */}
         <GridLines theme="light" />
 
@@ -381,7 +381,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
       </section>
 
       {/* 5. SERVICES ACCORDION SECTION (WHITE BACKGROUND) */}
-      <section className="relative py-24 bg-white text-black border-t border-neutral-100">
+      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028] border-t border-neutral-100">
         {/* Background Grid Lines (Only Left & Right) */}
         <GridLines theme="light" />
 
@@ -437,9 +437,9 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
                     </div>
 
                     {/* Change(4) Up Down Chevron Icon */}
-                    <div className="w-8 h-8 rounded-full bg-neutral-50 flex items-center justify-center border border-neutral-200 group-hover:bg-black group-hover:text-white transition-all duration-300">
+                    <div className="w-8 h-8 rounded-full bg-[#f7f4ef] border border-[#5e4028]/15 flex items-center justify-center group-hover:bg-[#5e4028] group-hover:border-[#5e4028] transition-all duration-300">
                       <ChevronDown
-                        className={`w-4 h-4 text-black group-hover:text-white transition-transform duration-300 ${
+                        className={`w-4 h-4 text-[#5e4028] group-hover:text-[#f7f4ef] transition-all duration-300 ${
                           active ? "rotate-180" : ""
                         }`}
                       />

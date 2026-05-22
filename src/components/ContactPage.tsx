@@ -1,12 +1,145 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Hero } from "./Hero/Hero";
 import { GridLines } from "./GridLines";
+import { motion, AnimatePresence } from "framer-motion";
+import { Send, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
+
+// Pro-level Custom Dropdown Component
+interface CustomSelectProps {
+  label: string;
+  value: string;
+  options: string[];
+  placeholder: string;
+  onChange: (val: string) => void;
+}
+
+const CustomSelect: React.FC<CustomSelectProps> = ({
+  label,
+  value,
+  options,
+  placeholder,
+  onChange,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  return (
+    <div ref={containerRef} className="flex flex-col gap-1.5 relative w-full">
+      <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+        {label}
+      </label>
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-all duration-300 text-[#5e4028] min-h-[46px] text-left cursor-pointer hover:border-[#5e4028]/45"
+      >
+        <span className={value ? "text-[#5e4028] font-medium" : "text-[#5e4028]/40"}>
+          {value || placeholder}
+        </span>
+        {isOpen ? (
+          <ChevronUp className="w-4 h-4 text-[#5e4028] shrink-0" />
+        ) : (
+          <ChevronDown className="w-4 h-4 text-[#5e4028] shrink-0" />
+        )}
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute left-0 right-0 top-[calc(100%+5px)] z-30 bg-[#f7f4ef] border border-[#5e4028]/15 rounded-xl shadow-lg overflow-hidden max-h-[220px] overflow-y-auto py-1"
+          >
+            {options.map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => {
+                  onChange(opt);
+                  setIsOpen(false);
+                }}
+                className={`w-full text-left py-2.5 px-4 text-sm transition-colors hover:bg-[#5e4028] hover:text-[#f7f4ef] ${
+                  value === opt ? "bg-[#5e4028]/10 font-bold" : "text-[#5e4028]/85"
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
 
 export const ContactPage: React.FC = () => {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    mobileNo: "",
+    propertySize: "",
+    service: "",
+    estimatedBudget: "",
+    startDate: "",
+    notes: "",
+  });
+
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // Get current date string (YYYY-MM-DD) to prevent past dates
+  const [minDateString, setMinDateString] = useState("");
+  useEffect(() => {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    setMinDateString(`${yyyy}-${mm}-${dd}`);
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitted(true);
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFormData({
+        fullName: "",
+        email: "",
+        mobileNo: "",
+        propertySize: "",
+        service: "",
+        estimatedBudget: "",
+        startDate: "",
+        notes: "",
+      });
+    }, 5000);
+  };
+
+  const propertySizeOptions = ["1BHK", "2BHK", "3BHK", "4BHK", "5BHK", "Office"];
+  const serviceOptions = [
+    "Full Interior Design",
+    "Modular Kitchen",
+    "Furniture Design",
+    "2D Layout",
+    "3D Visualization",
+    "Turnkey Project",
+  ];
+
   return (
-    <div className="w-full bg-white font-sans overflow-hidden">
+    <div className="w-full bg-[#f7f4ef] font-sans overflow-hidden">
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
         backgroundImage="/hero_bg_1779281491581.png"
@@ -27,12 +160,13 @@ export const ContactPage: React.FC = () => {
         }
       />
 
-      {/* 2. INQUIRY CARDS (CREAM BACKGROUND WITH BRAND BROWN TEXT) */}
+      {/* 2. INQUIRY CARDS & FORM CONTAINER */}
       <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-16">
+        <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-16 flex flex-col gap-16">
+          {/* Contact Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full">
             <div className="bg-white border border-[#5e4028]/10 p-8 rounded-3xl text-center flex flex-col items-center gap-2 hover:border-[#5e4028]/35 transition-all duration-300 shadow-sm">
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#5e4028]/50">
@@ -44,7 +178,7 @@ export const ContactPage: React.FC = () => {
               >
                 hello@studioarch.com
               </a>
-              <span className="text-xs text-neutral-500 mt-1">Average response: 12 hours</span>
+              <span className="text-xs text-[#5e4028]/70 mt-1">Average response: 12 hours</span>
             </div>
 
             <div className="bg-[#5e4028] border border-[#5e4028] p-8 rounded-3xl text-center flex flex-col items-center gap-2 hover:bg-[#5e4028]/95 transition-all duration-300 shadow-md text-[#f7f4ef]">
@@ -59,6 +193,193 @@ export const ContactPage: React.FC = () => {
               </a>
               <span className="text-xs text-[#f7f4ef]/70 mt-1">Mon - Fri: 9:00 AM - 6:00 PM EST</span>
             </div>
+          </div>
+
+          {/* Inquiry Form */}
+          <div className="bg-white border border-[#5e4028]/10 p-8 md:p-12 rounded-3xl shadow-sm w-full">
+            <div className="mb-10 text-center">
+              <span className="text-[10px] uppercase tracking-widest font-black text-[#5e4028]/60">INQUIRY FORM</span>
+              <h2 className="text-3xl font-black uppercase text-[#5e4028] tracking-tight mt-2">REQUEST A CONSULTATION</h2>
+              <p className="text-sm text-[#5e4028]/70 mt-2">Fill in your requirements below and our lead design associate will reach out to you.</p>
+            </div>
+
+            <AnimatePresence mode="wait">
+              {!isSubmitted ? (
+                <motion.form
+                  key="contact-form"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  onSubmit={handleSubmit}
+                  className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                >
+                  {/* Full Name */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="John Doe"
+                      value={formData.fullName}
+                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                      className="bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-colors text-[#5e4028] placeholder-[#5e4028]/40"
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="john@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-colors text-[#5e4028] placeholder-[#5e4028]/40"
+                    />
+                  </div>
+
+                  {/* Mobile No (Permanent Indian Flag +91 Prefix) */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+                      Mobile No. *
+                    </label>
+                    <div className="flex items-center bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus-within:border-[#5e4028] transition-colors rounded-xl overflow-hidden min-h-[46px] px-3">
+                      {/* Flag and code */}
+                      <div className="flex items-center gap-2 pr-2 border-r border-[#5e4028]/15 select-none shrink-0">
+                        {/* Inline Vector SVG Flag of India */}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" className="w-5 h-3.5 object-cover rounded-[2px] shadow-sm">
+                          <rect width="900" height="200" fill="#FF9933" />
+                          <rect y="200" width="900" height="200" fill="#FFFFFF" />
+                          <rect y="400" width="900" height="200" fill="#138808" />
+                          <g transform="translate(450,300)">
+                            <circle r="90" fill="none" stroke="#000080" strokeWidth="10" />
+                            <circle r="20" fill="#000080" />
+                            {/* Spokes */}
+                            <path d="M 0 0 L 0 -90 M 0 0 L 0 90 M 0 0 L -90 0 M 0 0 L 90 0" stroke="#000080" strokeWidth="4" />
+                            <path d="M 0 0 L -64 -64 M 0 0 L 64 64 M 0 0 L -64 64 M 0 0 L 64 -64" stroke="#000080" strokeWidth="4" />
+                            <path d="M 0 0 L -35 -83 M 0 0 L 35 83 M 0 0 L -35 83 M 0 0 L 35 -83" stroke="#000080" strokeWidth="4" />
+                            <path d="M 0 0 L -83 -35 M 0 0 L 83 35 M 0 0 L -83 35 M 0 0 L 83 -35" stroke="#000080" strokeWidth="4" />
+                          </g>
+                        </svg>
+                        <span className="text-sm font-bold text-[#5e4028]">+91</span>
+                      </div>
+                      {/* Input */}
+                      <input
+                        type="tel"
+                        required
+                        placeholder="98765 43210"
+                        pattern="[0-9]{10}"
+                        title="Please enter a valid 10-digit mobile number"
+                        value={formData.mobileNo}
+                        onChange={(e) => {
+                          const val = e.target.value.replace(/\D/g, "").slice(0, 10);
+                          setFormData({ ...formData, mobileNo: val });
+                        }}
+                        className="w-full bg-transparent outline-none py-3 pl-3 text-sm text-[#5e4028] placeholder-[#5e4028]/40"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Expected Start Date (No past dates allowed) */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+                      Expected Start Date *
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      min={minDateString}
+                      value={formData.startDate}
+                      onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                      className="bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-colors text-[#5e4028] placeholder-[#5e4028]/40 min-h-[46px]"
+                    />
+                  </div>
+
+                  {/* Property Size Dropdown (Custom Selection) */}
+                  <CustomSelect
+                    label="Property Size (Optional)"
+                    value={formData.propertySize}
+                    options={propertySizeOptions}
+                    placeholder="Select property size"
+                    onChange={(val) => setFormData({ ...formData, propertySize: val })}
+                  />
+
+                  {/* Service Dropdown (Custom Selection) */}
+                  <CustomSelect
+                    label="Service (Optional)"
+                    value={formData.service}
+                    options={serviceOptions}
+                    placeholder="Select service type"
+                    onChange={(val) => setFormData({ ...formData, service: val })}
+                  />
+
+                  {/* Estimated Budget */}
+                  <div className="flex flex-col gap-1.5 md:col-span-2">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+                      Estimated Budget *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. $25,000 - $50,000"
+                      value={formData.estimatedBudget}
+                      onChange={(e) => setFormData({ ...formData, estimatedBudget: e.target.value })}
+                      className="bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-colors text-[#5e4028] placeholder-[#5e4028]/40"
+                    />
+                  </div>
+
+                  {/* Notes / Requirement Details */}
+                  <div className="flex flex-col gap-1.5 md:col-span-2">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+                      Notes
+                    </label>
+                    <textarea
+                      rows={4}
+                      placeholder="Message / Requirement Details"
+                      value={formData.notes}
+                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                      className="bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-colors text-[#5e4028] placeholder-[#5e4028]/40 resize-none"
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <div className="md:col-span-2 mt-4">
+                    <button
+                      type="submit"
+                      className="group relative w-full h-[52px] rounded-full overflow-hidden border border-[#5e4028] bg-transparent text-[#5e4028] flex items-center justify-center font-bold tracking-widest text-xs uppercase transition-all duration-500 cursor-pointer shadow-sm"
+                    >
+                      {/* Hover Slide Background Fill */}
+                      <span className="absolute inset-0 w-full h-full bg-[#5e4028] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.76,0,0.24,1]"></span>
+                      <span className="relative z-10 flex items-center justify-center gap-2 group-hover:text-[#f7f4ef] transition-colors duration-500">
+                        <span>SUBMIT INQUIRY</span>
+                        <Send className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
+                  </div>
+                </motion.form>
+              ) : (
+                <motion.div
+                  key="success-container"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex flex-col items-center justify-center py-16 text-center"
+                >
+                  <CheckCircle2 className="w-16 h-16 text-[#5e4028] mb-4 animate-bounce" />
+                  <h3 className="text-2xl font-black tracking-tight mb-2 uppercase text-[#5e4028]">
+                    INQUIRY SUBMITTED!
+                  </h3>
+                  <p className="text-sm text-[#5e4028]/85 max-w-sm">
+                    Thank you, {formData.fullName}. Our specialized design team has received your details and will contact you within 24 hours.
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </section>

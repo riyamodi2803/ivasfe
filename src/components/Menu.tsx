@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -16,12 +15,10 @@ export const Menu: React.FC<MenuProps> = ({
   onClose,
 }) => {
   const pathname = usePathname();
-  const [isPagesOpen, setIsPagesOpen] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
-      const scrollbarWidth =
-        window.innerWidth - document.documentElement.clientWidth;
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
       if (scrollbarWidth > 0) {
@@ -53,330 +50,104 @@ export const Menu: React.FC<MenuProps> = ({
     { name: "Contact", path: "/contact" },
   ];
 
-  
-  
-  const socialLinks = [
-    { name: "Instagram", url: "#" },
-    { name: "LinkedIn", url: "#" },
-    { name: "Behance", url: "#" },
-  ];
-
-  // Stagger animation for child items (desktop menu)
-  const itemVariants = {
-    closed: { y: 20, opacity: 0 },
-    open: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.4, ease: "easeOut" as const },
-    },
-  };
-
-  const containerVariants = {
-    closed: { opacity: 0 },
-    open: {
-      opacity: 1,
-      transition: { delayChildren: 0.15, staggerChildren: 0.05 },
-    },
-  };
-
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Dark backdrop without blur to prevent rendering jerk/stutter */}
+          {/* Translucent backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 z-99"
-            style={{
-              backgroundColor: "rgba(0, 0, 0, 0.5)",
-            }}
+            className="fixed inset-0 z-99 bg-black/40 backdrop-blur-[2px] lg:hidden"
           />
 
-          {/* ========================================================================= */}
-          {/* 1. MOBILE & TABLET DROPDOWN MENU (Visible below lg screens)               */}
-          {/* ========================================================================= */}
+          {/* 1. MOBILE & TABLET DROPDOWN MENU */}
           <motion.div
-            initial={{ y: "-100%", opacity: 0 }}
+            initial={{ y: -50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "-100%", opacity: 0 }}
-            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] as const }}
-            className="lg:hidden fixed left-0 top-[80px] z-101 flex flex-col pointer-events-auto"
-            style={{
-              right: "var(--scrollbar-width, 0px)",
-            }}
+            exit={{ y: -50, opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
+            className="lg:hidden fixed left-4 right-4 top-[90px] md:top-[118px] max-w-5xl mx-auto z-101 pointer-events-auto"
           >
-            {/* White Menu Dropdown Box */}
-            <div className="w-full bg-white text-black px-6 pt-7 pb-9 flex flex-col gap-6 shadow-xl rounded-none border-b border-neutral-200">
+            {/* Attractive Cream Menu Dropdown Box */}
+            <div className="w-full bg-[#f7f4ef] text-[#5e4028] p-8 md:p-10 flex flex-col gap-6 shadow-2xl rounded-3xl border border-[#5e4028]/10">
               {/* Menu Label */}
               <div>
-                <span className="text-[13px] uppercase tracking-wider text-neutral-400 font-semibold font-sans">
-                  Menu
+                <span className="text-[10px] uppercase tracking-[0.2em] font-extrabold text-[#5e4028]/60">
+                  NAVIGATION
                 </span>
               </div>
 
-              {/* Main Links */}
-              <nav className="flex flex-col gap-5 text-[20px] font-medium text-neutral-900">
-                {/* Home */}
-                <Link
-                  href="/"
-                  onClick={onClose}
-                  className="hover:text-neutral-500 transition-colors"
-                >
-                  Home
-                </Link>
-
-                {/* About */}
-                <Link
-                  href="/about"
-                  onClick={onClose}
-                  className="hover:text-neutral-500 transition-colors"
-                >
-                  About
-                </Link>
-
-                {/* Pages Dropdown Accordion */}
-                <div className="flex flex-col gap-2">
-                  <button
-                    onClick={() => setIsPagesOpen(!isPagesOpen)}
-                    className="flex items-center gap-1.5 hover:text-neutral-500 transition-colors"
-                  >
-                    <span>Pages</span>
-                    <svg
-                      className={`w-4 h-4 transition-transform duration-300 mt-0.5 ${
-                        isPagesOpen ? "rotate-180" : ""
-                      }`}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
+              {/* Main Headers List */}
+              <nav className="flex flex-col gap-4 text-2xl font-black uppercase tracking-tight">
+                {pages.map((page, index) => {
+                  const active = pathname === page.path;
+                  return (
+                    <motion.div
+                      key={page.path}
+                      initial={{ x: -10, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: index * 0.05 }}
                     >
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </button>
-
-                  {/* Nested Pages links list */}
-                  {isPagesOpen && (
-                    <div className="pl-4 flex flex-col gap-3 py-2 mt-1 border-l border-neutral-100 text-[16px] text-neutral-500 font-normal">
                       <Link
-                        href="/services/architectural"
+                        href={page.path}
                         onClick={onClose}
-                        className="hover:text-black transition-colors"
+                        className={`inline-block transition-all duration-300 hover:translate-x-2 ${
+                          active 
+                            ? "text-[#5e4028]" 
+                            : "text-[#5e4028]/50 hover:text-[#5e4028]"
+                        }`}
                       >
-                        Service Single
+                        {page.name}
                       </Link>
-                      <Link
-                        href="/pricing/basic"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        Pricing Single
-                      </Link>
-                      <Link
-                        href="/projects/vorta-studios"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        Project Single
-                      </Link>
-                      <Link
-                        href="/blogs/evolution-of-minimalist-layouts"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        Blog Single
-                      </Link>
-                      <Link
-                        href="/contact"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        Contact
-                      </Link>
-                      <Link
-                        href="/store/projects"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        Project Listing
-                      </Link>
-                      <Link
-                        href="/utility/style-guide"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        Style Guide
-                      </Link>
-                      <Link
-                        href="/utility/changelog"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        Change log
-                      </Link>
-                      <Link
-                        href="/utility/license"
-                        onClick={onClose}
-                        className="hover:text-black transition-colors"
-                      >
-                        License
-                      </Link>
-                    </div>
-                  )}
-                </div>
-
-                {/* Projects */}
-                <Link
-                  href="/projects"
-                  onClick={onClose}
-                  className="hover:text-neutral-500 transition-colors"
-                >
-                  Projects
-                </Link>
-
-                {/* Pricing */}
-                <Link
-                  href="/pricing"
-                  onClick={onClose}
-                  className="hover:text-neutral-500 transition-colors"
-                >
-                  Pricing
-                </Link>
+                    </motion.div>
+                  );
+                })}
               </nav>
 
-              {/* General Inquiries */}
-              <div className="mt-4 flex flex-col gap-1 border-t border-neutral-100 pt-5">
-                <span className="text-[13px] uppercase tracking-wider text-neutral-400 font-semibold font-sans">
-                  General Inquiries
-                </span>
+              {/* Social Icons Row */}
+              <div className="flex items-center gap-4 border-t border-[#5e4028]/10 pt-6 mt-2 justify-center sm:justify-start">
                 <a
-                  href="mailto:support@ivas.co"
-                  className="text-[19px] font-bold text-black hover:text-neutral-600 transition-colors"
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] text-[#5e4028] transition-all duration-300"
+                  aria-label="Instagram"
                 >
-                  support@ivas.co
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] text-[#5e4028] transition-all duration-300"
+                  aria-label="LinkedIn"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] text-[#5e4028] transition-all duration-300"
+                  aria-label="Twitter"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                  </svg>
                 </a>
               </div>
-            </div>
-          </motion.div>
-
-          {/* ========================================================================= */}
-          {/* 2. DESKTOP VIEW DROPDOWN PANEL (Visible on lg screens and up)              */}
-          {/* ========================================================================= */}
-          <motion.div
-            initial={{ y: "-100%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "-100%", opacity: 0 }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] as const }}
-            className="hidden lg:flex fixed left-0 top-[110px] z-101 bg-white text-black overflow-y-auto max-h-[calc(100vh-150px)] flex-col shadow-2xl rounded-none border-b border-neutral-100"
-            style={{
-              right: "var(--scrollbar-width, 0px)",
-            }}
-          >
-            <div className="w-full max-w-[1360px] mx-auto flex flex-col pt-8 pb-10 px-8">
-              {/* Main content grid — matching .navbar-all-menu-wrap */}
-              <motion.div
-                variants={containerVariants}
-                initial="closed"
-                animate="open"
-                exit="closed"
-                className="w-full"
-              >
-                <div className="flex flex-col lg:flex-row gap-6 lg:gap-[30px] justify-between items-start">
-                  {/* Left column: Image + Logo */}
-                  <motion.div
-                    variants={itemVariants}
-                    className="hidden lg:flex flex-col gap-5 lg:max-w-[360px] w-full"
-                  >
-                    <div className="relative aspect-16/11 rounded-xl overflow-hidden bg-neutral-100">
-                      <Image
-                        src="/hero_bg_1779281491581.png"
-                        alt="Architecture Design"
-                        fill
-                        priority
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-black/20" />
-                    </div>
-                    <Link
-                      href="/"
-                      onClick={onClose}
-                      className="h-6 hover:opacity-80 transition-opacity flex items-center shrink-0"
-                    >
-                      <span className="text-[#5e4028] font-black text-xl tracking-widest uppercase opacity-80">
-                        IVAS STUDIO
-                      </span>
-                    </Link>
-                  </motion.div>
-
-                  {/* Right columns: Navigation links */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-x-12 sm:gap-y-10 w-full lg:max-w-[584px]">
-                    {/* PAGES column */}
-                    <motion.div
-                      variants={itemVariants}
-                      className="flex flex-col gap-2.5 md:gap-3 min-w-[120px]"
-                    >
-                      <h6 className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-extrabold text-black mb-1">
-                        PAGES
-                      </h6>
-                      <nav className="flex flex-col gap-2.5 md:gap-3.5">
-                        {pages.map((page) => {
-                          const active = pathname === page.path;
-                          return (
-                            <Link
-                              key={page.path}
-                              href={page.path}
-                              onClick={onClose}
-                              className={`text-base md:text-[20px] font-medium transition-all duration-500 hover:translate-x-[10px] ${
-                                active
-                                  ? "text-black font-semibold"
-                                  : "text-neutral-450"
-                              }`}
-                            >
-                              {page.name}
-                            </Link>
-                          );
-                        })}
-                      </nav>
-                    </motion.div>
-                  </div>
-                </div>
-
-                {/* Social links grid */}
-                <motion.div
-                  variants={itemVariants}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5 mt-8 lg:mt-[40px]"
-                >
-                  {socialLinks.map((soc) => (
-                    <a
-                      key={soc.name}
-                      href={soc.url}
-                      className="group flex items-center justify-between border border-neutral-200 rounded-[12px] md:rounded-[20px] px-5 py-4 md:px-10 md:py-12 transition-all duration-550 hover:rounded-full"
-                    >
-                      <span className="text-xs md:text-sm font-medium text-black">
-                        {soc.name}
-                      </span>
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        className="text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition-all duration-300"
-                      >
-                        <path
-                          d="M7 17L17 7M17 7H7M17 7V17"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </a>
-                  ))}
-                </motion.div>
-              </motion.div>
             </div>
           </motion.div>
         </>

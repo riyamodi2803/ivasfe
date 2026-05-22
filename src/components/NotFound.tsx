@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -15,7 +15,7 @@ export const NotFound: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="w-full bg-white font-sans overflow-hidden text-black pt-36 pb-24 min-h-[75vh] flex items-center justify-center text-center"
+      className="w-full bg-[#f7f4ef] font-sans overflow-hidden text-black pt-36 pb-24 min-h-[75vh] flex items-center justify-center text-center"
     >
       <GridLines theme="light" />
 

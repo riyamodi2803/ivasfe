@@ -9,8 +9,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #f7f4ef;
+  color: #5e4028;
   overflow-x: hidden;
 }
 
@@ -19,14 +19,14 @@ html, body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #ede8e1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #222222;
+  background: #b8956a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #333333;
+  background: #5e4028;
 }
 
 /* Text stroke helper class for outlined typography */

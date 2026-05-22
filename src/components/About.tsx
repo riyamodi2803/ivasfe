@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -62,7 +62,7 @@ export const About: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="w-full bg-white font-sans overflow-hidden"
+      className="w-full bg-[#f7f4ef] font-sans overflow-hidden"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
@@ -99,7 +99,7 @@ export const About: React.FC = () => {
             <motion.h2 variants={fadeUp} className="text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.9] mb-12 text-[#5e4028]">
               DESIGN IS MADE <br /> IN UNIQUE CRAFT
             </motion.h2>
-            <motion.div variants={fadeUp} className="relative aspect-[4/5] w-3/4 rounded-2xl overflow-hidden mb-12 shadow-sm border border-neutral-200">
+            <motion.div variants={fadeUp} className="relative aspect-4/5 w-3/4 rounded-2xl overflow-hidden mb-12 shadow-sm border border-neutral-200">
               <Image src="/bedroom_interior_1779281509422.png" alt="Interior" fill className="object-cover" />
             </motion.div>
             <motion.div variants={fadeUp}>
@@ -115,7 +115,7 @@ export const About: React.FC = () => {
             <motion.div variants={fadeUp} className="flex justify-start lg:justify-end w-full mb-12">
                <span className="text-[10px] uppercase tracking-widest border border-neutral-300 px-4 py-1.5 rounded-full font-bold">ABOUT US</span>
             </motion.div>
-            <motion.div variants={fadeUp} className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden mb-12 shadow-sm border border-neutral-200">
+            <motion.div variants={fadeUp} className="relative aspect-4/3 w-full rounded-2xl overflow-hidden mb-12 shadow-sm border border-neutral-200">
               <Image src="/vorta_studios_1779281524283.png" alt="Modernist Villa" fill className="object-cover hover:scale-105 transition-transform duration-700" />
             </motion.div>
             <motion.p variants={fadeUp} className="text-neutral-600 text-lg leading-relaxed max-w-md">
@@ -158,7 +158,7 @@ export const About: React.FC = () => {
       </section>
 
       {/* 4. TEAM SECTION */}
-      <section className="relative py-24 bg-white text-black">
+      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200">
           <div className="mb-20 text-center border-b border-neutral-200 pb-16">
@@ -177,7 +177,7 @@ export const About: React.FC = () => {
                   i === 0 ? "md:mt-16" : i === 2 ? "md:-mt-16" : ""
                 }`}
               >
-                 <div className="relative aspect-[3/4] rounded-3xl overflow-hidden mb-6 shadow-md border border-neutral-100">
+                 <div className="relative aspect-3/4 rounded-3xl overflow-hidden mb-6 shadow-md border border-neutral-100">
                    <Image src={member.img} alt={member.name} fill className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
                  </div>
                  <h3 className="text-2xl font-black uppercase tracking-tight text-[#5e4028]">{member.name}</h3>

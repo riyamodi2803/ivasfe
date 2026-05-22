@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -48,7 +48,7 @@ export const Pricing: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="w-full bg-white font-sans overflow-hidden text-black"
+      className="w-full bg-[#f7f4ef] font-sans overflow-hidden text-black"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
@@ -72,7 +72,7 @@ export const Pricing: React.FC = () => {
 
 
       {/* 2. PACKAGES SECTION (WHITE BACKGROUND) */}
-      <section className="relative py-24 bg-white text-black">
+      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 
@@ -213,7 +213,7 @@ export const Pricing: React.FC = () => {
       </section>
 
       {/* 3. TESTIMONIALS SECTION (WHITE BACKGROUND) */}
-      <section className="relative py-24 bg-white text-black border-t border-neutral-100">
+      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028] border-t border-neutral-100">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 
