@@ -16,6 +16,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "IVAS | We Shape Spaces for Tomorrow",
   description: "High-fidelity premium architecture and interior design portfolio.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({
