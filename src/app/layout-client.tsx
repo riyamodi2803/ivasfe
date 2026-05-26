@@ -115,7 +115,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
           />
 
           {/* 4. Main Page Views Grid */}
-          <main className="flex-1 flex flex-col w-full relative z-10 pt-0">
+          <main className="flex-1 flex flex-col w-full relative z-10 pt-0 overflow-x-clip">
             {children}
           </main>
 

@@ -59,7 +59,7 @@ export const Projects: React.FC = () => {
 
 
       {/* 2. PROJECTS GRID (WHITE BACKGROUND) */}
-      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
+      <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 

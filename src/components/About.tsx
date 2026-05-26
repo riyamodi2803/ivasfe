@@ -87,7 +87,7 @@ export const About: React.FC = () => {
       />
 
       {/* 2. ABOUT SNIPPET / HISTORY */}
-      <section className="relative py-24 bg-[#f7f4ef] text-black">
+      <section className="relative py-14 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-0 border-x border-neutral-200">
           

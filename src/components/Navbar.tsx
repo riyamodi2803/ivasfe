@@ -48,9 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-1 md:gap-2 text-[#5e4028] transition-all duration-300 py-1"
         >
           {/* Brand Logo Image Icon */}
-          <div className="w-8 h-8 md:w-10 md:h-10 relative flex items-center justify-center shrink-0">
-            <Image src="/logo.png" alt="IVAS Logo" fill className="object-contain" />
-          </div>
+          <img src="/logo.png" alt="IVAS Logo" className="w-8 h-8 md:w-10 md:h-10 object-contain shrink-0" />
           <span className="font-black text-xs md:text-base tracking-wider uppercase whitespace-nowrap">
             IVAS
           </span>

@@ -75,11 +75,11 @@ export const Menu: React.FC<MenuProps> = ({
             {/* Attractive Cream Menu Dropdown Box */}
             <div className="w-full bg-[#f7f4ef] text-[#5e4028] p-8 md:p-10 flex flex-col gap-6 shadow-2xl rounded-3xl border border-[#5e4028]/10">
               {/* Menu Label */}
-              <div>
+              {/* <div>
                 <span className="text-[10px] uppercase tracking-[0.2em] font-extrabold text-[#5e4028]/60">
                   NAVIGATION
                 </span>
-              </div>
+              </div> */}
 
               {/* Main Headers List */}
               <nav className="flex flex-col gap-4 text-2xl font-black uppercase tracking-tight">
@@ -95,7 +95,7 @@ export const Menu: React.FC<MenuProps> = ({
                       <Link
                         href={page.path}
                         onClick={onClose}
-                        className={`inline-block transition-all duration-300 hover:translate-x-2 ${
+                        className={`block w-full transition-all duration-300 hover:translate-x-2 ${
                           active 
                             ? "text-[#5e4028]" 
                             : "text-[#5e4028]/50 hover:text-[#5e4028]"

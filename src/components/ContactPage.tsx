@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Hero } from "./Hero/Hero";
 import { GridLines } from "./GridLines";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
+import { Send, CheckCircle2, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Calendar } from "lucide-react";
 
 // Pro-level Custom Dropdown Component
 interface CustomSelectProps {
@@ -79,6 +79,187 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
                 {opt}
               </button>
             ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+// Pro-level Custom DatePicker Component
+interface CustomDatePickerProps {
+  label: string;
+  value: string;
+  minDate: string;
+  placeholder: string;
+  onChange: (val: string) => void;
+}
+
+const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
+  label,
+  value,
+  minDate,
+  placeholder,
+  onChange,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [currentDate, setCurrentDate] = useState(() => {
+    if (value) return new Date(value);
+    if (minDate) return new Date(minDate);
+    return new Date();
+  });
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Sync date view when value changes
+  useEffect(() => {
+    if (value) {
+      setCurrentDate(new Date(value));
+    }
+  }, [value]);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  const formatDateForDisplay = (dateStr: string) => {
+    if (!dateStr) return "";
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return dateStr;
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
+
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  const handlePrevMonth = () => {
+    setCurrentDate(new Date(year, month - 1, 1));
+  };
+
+  const handleNextMonth = () => {
+    setCurrentDate(new Date(year, month + 1, 1));
+  };
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const startDayOfWeek = new Date(year, month, 1).getDay();
+
+  const emptyCells = Array.from({ length: startDayOfWeek });
+  const dayCells = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+  const weekDays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  return (
+    <div ref={containerRef} className="flex flex-col gap-1.5 relative w-full">
+      <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
+        {label}
+      </label>
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-all duration-300 text-[#5e4028] min-h-[46px] text-left cursor-pointer hover:border-[#5e4028]/45"
+      >
+        <span className={value ? "text-[#5e4028] font-medium" : "text-[#5e4028]/40"}>
+          {formatDateForDisplay(value) || placeholder}
+        </span>
+        <Calendar className="w-4 h-4 text-[#5e4028]/60 shrink-0" />
+      </button>
+
+      {/* Hidden input for HTML form native required validation */}
+      <input
+        type="text"
+        required
+        value={value}
+        readOnly
+        className="sr-only pointer-events-none w-0 h-0 opacity-0"
+        tabIndex={-1}
+      />
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute left-0 right-0 sm:left-auto sm:right-0 md:left-0 md:right-auto top-[calc(100%+5px)] z-30 w-full min-w-[280px] max-w-[320px] bg-[#f7f4ef] border border-[#5e4028]/15 rounded-2xl shadow-xl p-4 flex flex-col gap-3"
+          >
+            {/* Header: Month Navigation */}
+            <div className="flex items-center justify-between border-b border-[#5e4028]/10 pb-2">
+              <button
+                type="button"
+                onClick={handlePrevMonth}
+                className="w-7 h-7 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] text-[#5e4028] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="text-sm font-extrabold uppercase tracking-wide text-[#5e4028]">
+                {months[month]} {year}
+              </span>
+              <button
+                type="button"
+                onClick={handleNextMonth}
+                className="w-7 h-7 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] text-[#5e4028] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Weekdays Row */}
+            <div className="grid grid-cols-7 text-[10px] text-[#5e4028]/50 font-black tracking-wider text-center uppercase">
+              {weekDays.map((day) => (
+                <div key={day} className="py-1">
+                  {day}
+                </div>
+              ))}
+            </div>
+
+            {/* Days Grid */}
+            <div className="grid grid-cols-7 gap-1 text-center">
+              {/* Empty cells for leading offset days */}
+              {emptyCells.map((_, i) => (
+                <div key={`empty-${i}`} />
+              ))}
+
+              {/* Day cells */}
+              {dayCells.map((day) => {
+                const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                const isDisabled = !!minDate && dateStr < minDate;
+                const isSelected = value === dateStr;
+
+                return (
+                  <button
+                    key={day}
+                    type="button"
+                    disabled={isDisabled}
+                    onClick={() => {
+                      onChange(dateStr);
+                      setIsOpen(false);
+                    }}
+                    className={`w-8 h-8 mx-auto text-xs font-semibold flex items-center justify-center transition-all ${
+                      isSelected
+                        ? "bg-[#5e4028] text-[#f7f4ef] font-bold rounded-full shadow-sm"
+                        : isDisabled
+                        ? "text-[#5e4028]/20 cursor-not-allowed"
+                        : "text-[#5e4028] hover:bg-[#5e4028]/10 rounded-full cursor-pointer"
+                    }`}
+                  >
+                    {day}
+                  </button>
+                );
+              })}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -171,7 +352,7 @@ export const ContactPage: React.FC = () => {
         <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-16 flex flex-col gap-16">
           {/* Contact Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full">
-            <div className="bg-white border border-[#5e4028]/10 p-8 rounded-3xl text-center flex flex-col items-center gap-2 hover:border-[#5e4028]/35 transition-all duration-300 shadow-sm">
+            <div className="bg-white border border-[#5e4028]/10 p-6 sm:p-8 rounded-3xl text-center flex flex-col items-center gap-2 hover:border-[#5e4028]/35 transition-all duration-300 shadow-sm">
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#5e4028]/50">
                 PROJECT INQUIRIES
               </span>
@@ -183,8 +364,8 @@ export const ContactPage: React.FC = () => {
               </a>
               <span className="text-xs text-[#5e4028]/70 mt-1">Average response: 12 hours</span>
             </div>
-
-            <div className="bg-[#5e4028] border border-[#5e4028] p-8 rounded-3xl text-center flex flex-col items-center gap-2 hover:bg-[#5e4028]/95 transition-all duration-300 shadow-md text-[#f7f4ef]">
+ 
+            <div className="bg-[#5e4028] border border-[#5e4028] p-6 sm:p-8 rounded-3xl text-center flex flex-col items-center gap-2 hover:bg-[#5e4028]/95 transition-all duration-300 shadow-md text-[#f7f4ef]">
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#f7f4ef]/60">
                 OFFICE LINE
               </span>
@@ -197,9 +378,9 @@ export const ContactPage: React.FC = () => {
               <span className="text-xs text-[#f7f4ef]/70 mt-1">Mon - Fri: 9:00 AM - 6:00 PM EST</span>
             </div>
           </div>
-
+ 
           {/* Inquiry Form */}
-          <div className="bg-white border border-[#5e4028]/10 p-8 md:p-12 rounded-3xl shadow-sm w-full">
+          <div className="bg-white border border-[#5e4028]/10 p-5 sm:p-8 md:p-12 rounded-3xl shadow-sm w-full">
             <div className="mb-10 text-center">
               <span className="text-[10px] uppercase tracking-widest font-black text-[#5e4028]/60">INQUIRY FORM</span>
               <h2 className="text-3xl font-black uppercase text-[#5e4028] tracking-tight mt-2">REQUEST A CONSULTATION</h2>
@@ -288,20 +469,14 @@ export const ContactPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Expected Start Date (No past dates allowed) */}
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] uppercase tracking-widest font-bold text-[#5e4028]/85">
-                      Expected Start Date *
-                    </label>
-                    <input
-                      type="date"
-                      required
-                      min={minDateString}
-                      value={formData.startDate}
-                      onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                      className="bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-colors text-[#5e4028] placeholder-[#5e4028]/40 min-h-[46px]"
-                    />
-                  </div>
+                  {/* Expected Start Date (Custom Date Picker) */}
+                  <CustomDatePicker
+                    label="Expected Start Date *"
+                    value={formData.startDate}
+                    minDate={minDateString}
+                    placeholder="Select start date"
+                    onChange={(val) => setFormData({ ...formData, startDate: val })}
+                  />
 
                   {/* Property Size Dropdown (Custom Selection) */}
                   <CustomSelect

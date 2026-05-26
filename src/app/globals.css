@@ -11,8 +11,8 @@ html, body {
   padding: 0;
   background-color: #f7f4ef;
   color: #5e4028;
-  overflow-x: hidden;
 }
+
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
