@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
               {[
                 {
                   label: "Instagram",
-                  href: "https://instagram.com",
+                  href: "https://www.instagram.com/ivasinteriors?igsh=ZWlhMm0wczZlbDdj&utm_source=qr",
                   icon: (
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />

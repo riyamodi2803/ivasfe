@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Image src="/logo.png" alt="IVAS Logo" fill className="object-contain" />
           </div>
           <span className="font-black text-xs md:text-base tracking-wider uppercase whitespace-nowrap">
-            IVAS STUDIO
+            IVAS
           </span>
         </Link>
  
@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Right: Social Media Icons (Visible on desktop/laptop views only) */}
         <div className="hidden lg:flex items-center gap-2.5 text-[#5e4028]">
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/ivasinteriors?igsh=ZWlhMm0wczZlbDdj&utm_source=qr"
             target="_blank"
             rel="noopener noreferrer"
             className="w-10 h-10 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] transition-all duration-300"

@@ -1,18 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import { Loader } from "@/components/Loader";
 import { Navbar } from "@/components/Navbar";
 import { Menu } from "@/components/Menu";
 import { Footer } from "@/components/Footer";
+import Lenis from "lenis";
 
 export default function LayoutClient({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Map route pathname to page ID
   const getActivePage = (path: string) => {
@@ -38,10 +40,54 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
     }
   };
 
+  // Initialize Lenis smooth scroll
+  useEffect(() => {
+    if (isLoading) return;
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // easeOutExpo
+      smoothWheel: true,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.5,
+    });
+
+    lenisRef.current = lenis;
+
+    let rafId: number;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+      lenisRef.current = null;
+      cancelAnimationFrame(rafId);
+    };
+  }, [isLoading]);
+
+  // Stop scroll when menu is active
+  useEffect(() => {
+    if (lenisRef.current) {
+      if (isMenuOpen) {
+        lenisRef.current.stop();
+      } else {
+        lenisRef.current.start();
+      }
+    }
+  }, [isMenuOpen]);
+
   // Scroll to top instantly on route change
   useEffect(() => {
     if (!isLoading) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }
     }
   }, [pathname, isLoading]);
 

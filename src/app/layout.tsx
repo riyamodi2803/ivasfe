@@ -19,6 +19,18 @@ export const metadata: Metadata = {
   icons: {
     icon: "/logo.png",
   },
+  openGraph: {
+    title: "IVAS | We Shape Spaces for Tomorrow",
+    description: "High-fidelity premium architecture and interior design portfolio.",
+    images: [
+      {
+        url: "/logo.png",
+        width: 800,
+        height: 800,
+        alt: "IVAS Logo",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

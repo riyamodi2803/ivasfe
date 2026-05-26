@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -10,52 +10,22 @@ import { Hero } from "./Hero/Hero";
 export const Projects: React.FC = () => {
   const projects = [
     {
-      title: "VORTA STUDIOS",
+      title: "SKYLEAF",
       category: "INTERIOR ARCHITECTURE",
-      location: "TOKYO, JP",
-      image: "/vorta_studios_1779281524283.png",
+      location: "VAISHNODEVI, AHMEDABAD",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
     },
     {
-      title: "NOVA DESIGN WORKSPACE",
-      category: "WORKSPACE DEVELOPMENT",
-      location: "ZURICH, CH",
-      image: "/nova_workspace_1779281554645.png",
+      title: "DAYASAGAR AURA",
+      category: "INTERIOR ARCHITECTURE",
+      location: "HANSPURA, AHMEDABAD",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
     },
     {
-      title: "TERRA COURTYARD",
-      category: "URBAN LANDSCAPE",
-      location: "SEATTLE, US",
-      image: "/minimalist_landscape_1779281601612.png",
-    },
-    {
-      title: "LUMEN ATRIUM",
-      category: "RESIDENTIAL INTERIOR",
-      location: "MUNICH, DE",
-      image: "/bedroom_interior_1779281509422.png",
-    },
-    {
-      title: "STONEWAVE PAVILION",
-      category: "CIVIC MONUMENT",
-      location: "COPENHAGEN, DK",
-      image: "/concrete_stairs_1779281572692.png",
-    },
-    {
-      title: "VISTA ESCAPE",
-      category: "ECOLOGICAL LODGE",
-      location: "COLORADO, US",
-      image: "/media__1779281227605.png",
-    },
-    {
-      title: "HORIZON RESIDENCE",
-      category: "LUXURY RESIDENCE",
-      location: "LOS ANGELES, US",
-      image: "/hero_bg_1779281491581.png",
-    },
-    {
-      title: "NOVA WORKSPACE",
-      category: "COMMERCIAL CENTRE",
-      location: "AUSTIN, US",
-      image: "/media__1779281229749.png",
+      title: "VILLA",
+      category: "INTERIOR ARCHITECTURE",
+      location: "SEATTLE, AHMEDABAD",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
     },
   ];
 

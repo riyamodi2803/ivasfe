@@ -329,7 +329,7 @@ export const ContactPage: React.FC = () => {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. $25,000 - $50,000"
+                      placeholder="e.g. ₹25,000 - ₹50,000"
                       value={formData.estimatedBudget}
                       onChange={(e) => setFormData({ ...formData, estimatedBudget: e.target.value })}
                       className="bg-[#f7f4ef]/45 border border-[#5e4028]/15 focus:border-[#5e4028] outline-none rounded-xl py-3 px-4 text-sm transition-colors text-[#5e4028] placeholder-[#5e4028]/40"

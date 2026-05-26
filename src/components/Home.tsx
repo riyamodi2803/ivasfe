@@ -216,7 +216,11 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               variants={itemVariants}
               className="text-neutral-600 text-base md:text-lg leading-relaxed max-w-xl"
             >
-              At IVAS, we believe architecture is the bridge between human emotion and structural engineering. Over the past decade, we have partnered with visionaries to create commercial structures, housing solutions, and bespoke interior modules that blend sustainability with modern high-contrast elegance.
+              We specialize in transforming ordinary spaces into inspiring environments that reflect personality, comfort, and elegance. From modern residential interiors to premium commercial projects, our team focuses on delivering aesthetic, practical, and high-quality interior solutions tailored to every client's vision.<br/><br/>
+
+              At IVAS INTERIORS, we believe interior design is not just about decoration—it is about creating experiences, improving lifestyles, and building spaces that truly feel meaningful.<br/><br/>
+
+              With innovative concepts, attention to detail, and modern execution techniques, we bring your dream spaces to life.
             </motion.p>
 
             {/* Change(6) Button - Learn More */}
@@ -254,10 +258,10 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-2 lg:grid-cols-4 gap-8">
           {[
-            { label: "HAPPY CLIENTS", val: "150+" },
-            { label: "PROJECTS DELIVERED", val: "600+" },
-            { label: "EXPERIENCE YEARS", val: "10Y" },
-            { label: "SATISFACTION", val: "100%" },
+            { label: "HAPPY CLIENTS", val: "100+" },
+            { label: "PROJECTS DELIVERED", val: "20+" },
+            { label: "EXPERIENCE YEARS", val: "2+" },
+            { label: "SATISFACTION", val: "99.99%" },
           ].map((stat, i) => (
             <motion.div
               key={i}

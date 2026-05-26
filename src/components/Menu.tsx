@@ -111,7 +111,7 @@ export const Menu: React.FC<MenuProps> = ({
               {/* Social Icons Row */}
               <div className="flex items-center gap-4 border-t border-[#5e4028]/10 pt-6 mt-2 justify-center sm:justify-start">
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/ivasinteriors?igsh=ZWlhMm0wczZlbDdj&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] text-[#5e4028] transition-all duration-300"
