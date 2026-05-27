@@ -110,12 +110,13 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
   });
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Sync date view when value changes
-  useEffect(() => {
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
     if (value) {
       setCurrentDate(new Date(value));
     }
-  }, [value]);
+  }
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
