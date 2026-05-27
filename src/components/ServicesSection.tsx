@@ -137,7 +137,7 @@ export const ServicesSection: React.FC = () => {
             <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-455 block mb-3">
               OUR SERVICE EXPERTISE
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.1] text-[#5e4028]">
+            <h2 className="text-4xl md:text-5xl lg:text-5xl font-extrabold tracking-tight uppercase leading-[1.1] text-[#5e4028]">
               Where Design <br /> Meets Purpose.
             </h2>
           </div>
@@ -199,7 +199,7 @@ export const ServicesSection: React.FC = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: idx * 0.05 }}
-                  className="service-card flex-shrink-0 w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] aspect-[3/4] rounded-3xl bg-neutral-100 border border-[#5e4028]/10 group cursor-pointer snap-center relative overflow-hidden"
+                  className="service-card flex-shrink-0 w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] aspect-[3/4] bg-neutral-100 border border-[#5e4028]/10 group cursor-pointer snap-center relative overflow-hidden"
                 >
                   {/* Background Zoom Image */}
                   <img
@@ -213,7 +213,7 @@ export const ServicesSection: React.FC = () => {
 
                   {/* Hover Content Box (Same layout and design as screenshot) */}
                   <div className="absolute bottom-4 left-4 right-4 z-10 transition-all duration-500 ease-out transform translate-y-0 opacity-100 lg:translate-y-[120%] lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                    <div className="bg-white text-[#5e4028] border border-[#5e4028]/20 w-full overflow-hidden rounded-2xl relative shadow-2xl">
+                    <div className="bg-white text-[#5e4028] border border-[#5e4028]/20 w-full overflow-hidden relative shadow-2xl">
                       {/* Row 1: Subtitle/Category & Explore */}
                       <div className="flex border-b border-[#5e4028]/15">
                         <div className="flex-grow p-3 font-semibold text-[10px] tracking-wider uppercase text-[#5e4028]/80 flex items-center">

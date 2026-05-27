@@ -79,7 +79,7 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative aspect-4/3 md:aspect-4/3 rounded-3xl overflow-hidden shadow-md border border-[#5e4028]/10"
+          className="relative aspect-4/3 md:aspect-4/3 overflow-hidden shadow-md border border-[#5e4028]/10"
         >
           <Image
             src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp"

@@ -56,14 +56,14 @@ export const FaqsSection: React.FC = () => {
                 key={idx}
                 onMouseEnter={() => setActiveFaq(idx)}
                 onMouseLeave={() => setActiveFaq(null)}
-                className="bg-white border border-[#5e4028]/5 rounded-2xl overflow-hidden hover:border-[#5e4028]/15 transition-all duration-300"
+                className="  border-b-2 border-black overflow-hidden hover:border-black transition-all duration-300"
               >
                 <button
                   onClick={() => setActiveFaq(active ? null : idx)}
                   className="w-full flex justify-between items-center text-left py-5 px-6 font-bold text-base text-[#5e4028] cursor-pointer"
                 >
                   <span>{faq.q}</span>
-                  <div className="w-8 h-8 rounded-full border border-[#5e4028]/10 flex items-center justify-center bg-[#f7f4ef] text-[#5e4028] shrink-0 transition-transform duration-300">
+                  <div className="w-8 h-8 rounded-full border-[#5e4028]/10 flex items-center justify-center bg-[#f7f4ef] text-[#5e4028] shrink-0 transition-transform duration-300">
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-300 ${
                         active ? "rotate-180 text-[#5e4028]" : ""

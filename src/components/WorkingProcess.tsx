@@ -98,7 +98,7 @@ export const WorkingProcess: React.FC = () => {
             {processSteps.map((step, idx) => (
               <div
                 key={idx}
-                className="w-[300px] sm:w-[350px] md:w-[420px] shrink-0 bg-white border border-[#5e4028]/5 p-8 md:p-10 rounded-3xl relative overflow-hidden group hover:border-[#5e4028]/25 hover:shadow-xl transition-all duration-500"
+                className="w-[300px] sm:w-[350px] md:w-[420px] shrink-0 bg-white border border-[#5e4028]/5 p-8 md:p-10 relative overflow-hidden group hover:border-[#5e4028]/25 hover:shadow-xl transition-all duration-500"
               >
                 {/* Outlined Background Step Number */}
                 <div className="absolute right-6 top-6 text-6xl md:text-7xl font-black text-neutral-100 select-none group-hover:text-[#5e4028]/5 transition-colors duration-500 font-mono">

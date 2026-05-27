@@ -57,7 +57,7 @@ export const TestimonialsSection: React.FC = () => {
       whileInView={!isSlider ? { opacity: 1, y: 0 } : undefined}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: idx * 0.1 }}
-      className={`bg-white border border-[#5e4028]/5 p-8 rounded-3xl flex flex-col justify-between shadow-sm relative hover:shadow-md transition-all duration-300 ${
+      className={`bg-white border border-[#5e4028]/5 p-8 flex flex-col justify-between shadow-sm relative hover:shadow-md transition-all duration-300 ${
         isSlider ? "flex-shrink-0 w-full sm:w-[calc((100%-24px)/2)] snap-center" : ""
       }`}
     >
