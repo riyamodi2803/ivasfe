@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUp, MapPin, Mail } from "lucide-react";
+import { ArrowUp, MapPin, Mail, Phone } from "lucide-react";
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
                   className="text-neutral-400 hover:text-white transition-colors py-0.5 inline-flex w-fit relative group/link whitespace-nowrap"
                 >
                   <span>{srv.name}</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-1px bg-white/40 group-hover/link:w-full transition-all duration-300" />
+                  <span className="absolute bottom-0 left-0 w-0 h-px bg-white/40 group-hover/link:w-full transition-all duration-300" />
                 </Link>
               ))}
             </div>
@@ -87,11 +87,12 @@ export const Footer: React.FC = () => {
           {/* Column 4: Contact & Office Info */}
           <div className="md:col-span-3 flex flex-col gap-6 md:pl-6 md:border-l md:border-white/10">
             <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono relative w-fit pb-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-px after:bg-[#5e4028]">
-              OFFICE LOCATION
+              CONTACT INFO
             </span>
             <div className="flex flex-col gap-4 text-sm text-neutral-400 pt-1">
+              {/* Address */}
               <a
-                href="https://maps.google.com/?q=23+Park+Avenue,+Suite+104,+New+York"
+                href="https://maps.google.com/?q=IVAS+Interiors+Ahmedabad+Gujarat"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-3.5 hover:text-white transition-colors group/loc"
@@ -99,16 +100,27 @@ export const Footer: React.FC = () => {
                 <div className="p-2.5 rounded-xl bg-white/5 group-hover/loc:bg-[#5e4028] transition-all duration-300 shrink-0">
                   <MapPin className="w-4 h-4 text-neutral-500 group-hover/loc:text-[#f7f4ef] transition-colors" />
                 </div>
-                <span className="leading-relaxed pt-0.5">23 Park Avenue, Suite 104, New York</span>
+                <span className="leading-relaxed pt-0.5">Ahmedabad, Gujarat, India</span>
               </a>
+              {/* Phone */}
               <a
-                href="mailto:info@ivasinteriors.com"
+                href="tel:+919876543210"
+                className="flex items-center gap-3.5 hover:text-white transition-colors group/phone"
+              >
+                <div className="p-2.5 rounded-xl bg-white/5 group-hover/phone:bg-[#5e4028] transition-all duration-300 shrink-0">
+                  <Phone className="w-4 h-4 text-neutral-500 group-hover/phone:text-[#f7f4ef] transition-colors" />
+                </div>
+                <span>+91 98765 43210</span>
+              </a>
+              {/* Email */}
+              <a
+                href="mailto:ivasinteriors@gmail.com"
                 className="flex items-center gap-3.5 hover:text-white transition-colors group/mail"
               >
                 <div className="p-2.5 rounded-xl bg-white/5 group-hover/mail:bg-[#5e4028] transition-all duration-300 shrink-0">
                   <Mail className="w-4 h-4 text-neutral-500 group-hover/mail:text-[#f7f4ef] transition-colors" />
                 </div>
-                <span>info@ivasinteriors.com</span>
+                <span>ivasinteriors@gmail.com</span>
               </a>
             </div>
           </div>

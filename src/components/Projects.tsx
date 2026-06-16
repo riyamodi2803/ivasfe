@@ -12,10 +12,18 @@ import { SectionDivider } from "./SectionDivider";
 import { CTASection } from "./CTASection";
 import { SplitTextReveal } from "./SplitTextReveal";
 
+interface Project {
+  title: string;
+  category: string;
+  location: string;
+  image: string;
+  images: string[];
+}
+
 export const Projects: React.FC = () => {
   const router = useRouter();
 
-  const [activeProject, setActiveProject] = useState<any>(null);
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [currentImageIdx, setCurrentImageIdx] = useState(0);
 
   const projects = [
@@ -100,7 +108,7 @@ export const Projects: React.FC = () => {
     setCurrentImageIdx((prev) => (prev - 1 + activeProject.images.length) % activeProject.images.length);
   };
 
-  const handleProjectClick = (project: any) => {
+  const handleProjectClick = (project: Project) => {
     setActiveProject(project);
     setCurrentImageIdx(0);
   };
@@ -304,22 +312,22 @@ export const Projects: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveProject(null)}
-            className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 md:p-8 select-none"
+            className="fixed inset-0 z-200 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 md:p-8 select-none"
           >
             {/* Close Button */}
             <button
               onClick={() => setActiveProject(null)}
-              className="absolute top-6 right-6 z-[250] p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-all border border-white/10 cursor-pointer"
+              className="absolute top-6 right-6 z-250 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-all border border-white/10 cursor-pointer"
             >
               <X className="w-6 h-6" />
             </button>
 
             {/* Slider Content Wrapper */}
-            <div className="relative w-full max-w-5xl aspect-[16/10] md:aspect-[16/9] flex items-center justify-center">
+            <div className="relative w-full max-w-5xl aspect-16/10 md:aspect-video flex items-center justify-center">
               {/* Left Arrow Button */}
               <button
                 onClick={handlePrevImage}
-                className="absolute left-4 z-[230] p-3 rounded-full bg-black/50 hover:bg-black/80 text-white/85 hover:text-white transition-all border border-white/10 hover:scale-105 active:scale-95 cursor-pointer"
+                className="absolute left-4 z-230 p-3 rounded-full bg-black/50 hover:bg-black/80 text-white/85 hover:text-white transition-all border border-white/10 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
@@ -366,7 +374,7 @@ export const Projects: React.FC = () => {
               {/* Right Arrow Button */}
               <button
                 onClick={handleNextImage}
-                className="absolute right-4 z-[230] p-3 rounded-full bg-black/50 hover:bg-black/80 text-white/85 hover:text-white transition-all border border-white/10 hover:scale-105 active:scale-95 cursor-pointer"
+                className="absolute right-4 z-230 p-3 rounded-full bg-black/50 hover:bg-black/80 text-white/85 hover:text-white transition-all border border-white/10 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>
@@ -381,7 +389,7 @@ export const Projects: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => setCurrentImageIdx(idx)}
-                  className={`relative w-12 aspect-[16/10] rounded-lg overflow-hidden border transition-all duration-300 shrink-0 cursor-pointer ${
+                  className={`relative w-12 aspect-16/10 rounded-lg overflow-hidden border transition-all duration-300 shrink-0 cursor-pointer ${
                     currentImageIdx === idx 
                       ? "border-white scale-110 shadow-lg ring-2 ring-white/20" 
                       : "border-white/20 opacity-50 hover:opacity-85"
@@ -402,6 +410,7 @@ export const Projects: React.FC = () => {
         )}
       </AnimatePresence>
 
+      <SectionDivider />
       <CTASection />
     </motion.div>
   );
