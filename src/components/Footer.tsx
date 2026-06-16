@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
         {/* Giant Outlined Text in the background */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
           <span
-            className="text-[25vw] font-black tracking-[0.1em] text-transparent uppercase font-sans select-none block leading-none pl-[0.1em]"
+            className="text-[25vw] font-black tracking-widest text-transparent uppercase font-sans select-none block leading-none pl-[0.1em]"
             style={{ WebkitTextStroke: "1px rgba(247, 244, 239, 0.08)" }}
           >
             IVAS

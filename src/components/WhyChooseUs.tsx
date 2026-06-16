@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import { GridLines } from "./GridLines";
 
@@ -30,7 +30,7 @@ export const WhyChooseUs: React.FC = () => {
           {/* Left Header */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-450 flex items-center gap-2 text-neutral-400">
-               WHY CHOOSE US
+              [ WHY CHOOSE US ]
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight text-[#5e4028]">
               <SplitTextReveal text="Why Clients Trust" className="block" />
@@ -41,7 +41,7 @@ export const WhyChooseUs: React.FC = () => {
             <p className="text-neutral-550 text-sm md:text-base leading-relaxed mt-2 max-w-md">
               We combine creative styling with precise planning and premium materials to build bespoke rooms that align perfectly with your daily routine and layout needs.
             </p>
-            <div className="relative aspect-video overflow-hidden mt-6 border border-[#5e4028]/10 hidden lg:block">
+            <div className="relative aspect-video overflow-hidden mt-6 border border-[#5e4028]/10 rounded-3xl hidden lg:block">
               <Image
                 src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp"
                 alt="Modern studio presentation"

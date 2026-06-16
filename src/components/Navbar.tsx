@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 
 interface NavbarProps {
   activePage: string;
@@ -18,6 +19,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   setIsMenuOpen,
 }) => {
   const [showNavbar, setShowNavbar] = useState(true);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,6 +34,24 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsServicesOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  const handleMouseEnter = () => {
+    setIsServicesOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsServicesOpen(false);
+  };
 
   return (
     <div 
@@ -48,36 +69,153 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-1 md:gap-2 text-[#5e4028] transition-all duration-300 py-1"
         >
           {/* Brand Logo Image Icon */}
-          <img src="/logo.png" alt="IVAS Logo" className="w-8 h-8 md:w-10 md:h-10 object-contain shrink-0" />
+          <Image
+            src="/logo.png"
+            alt="IVAS Logo"
+            width={40}
+            height={40}
+            className="w-8 h-8 md:w-10 md:h-10 object-contain shrink-0"
+          />
           <span className="font-black text-xs md:text-base tracking-wider uppercase whitespace-nowrap">
             IVAS
           </span>
         </Link>
  
         {/* Center: Navigation Links (Visible on desktop/laptop views only) */}
-        <nav className="hidden lg:flex items-center gap-8 mx-auto">
-          {[
-            { name: "Home", path: "/" },
-            { name: "About", path: "/about" },
-            { name: "Services", path: "/services" },
-            { name: "Projects", path: "/projects" },
-            { name: "Contact", path: "/contact" },
-          ].map((link) => {
-            const active = activePage === (link.path === "/" ? "home" : link.path.replace("/", ""));
-            return (
-              <Link
-                key={link.path}
-                href={link.path}
-                className={`text-base tracking-wide transition-all duration-350 cursor-pointer whitespace-nowrap ${
-                  active 
-                    ? "text-[#5e4028] font-bold" 
-                    : "text-[#5e4028]/70 hover:text-[#5e4028] font-medium"
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
+        <nav className="hidden lg:flex items-center gap-8 mx-auto relative">
+          {/* Home */}
+          <Link
+            href="/"
+            className={`text-base tracking-wide transition-all duration-350 cursor-pointer whitespace-nowrap ${
+              activePage === "home" 
+                ? "text-[#5e4028] font-bold" 
+                : "text-[#5e4028]/70 hover:text-[#5e4028] font-medium"
+            }`}
+          >
+            Home
+          </Link>
+
+          {/* About */}
+          <Link
+            href="/about"
+            className={`text-base tracking-wide transition-all duration-350 cursor-pointer whitespace-nowrap ${
+              activePage === "about" 
+                ? "text-[#5e4028] font-bold" 
+                : "text-[#5e4028]/70 hover:text-[#5e4028] font-medium"
+            }`}
+          >
+            About
+          </Link>
+
+          {/* Services Dropdown */}
+          <div 
+            ref={dropdownRef} 
+            className="relative"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
+            <button
+              onClick={() => setIsServicesOpen(!isServicesOpen)}
+              className={`text-base tracking-wide transition-all duration-350 cursor-pointer whitespace-nowrap flex items-center gap-1 bg-transparent border-none outline-none select-none py-2 ${
+                isServicesOpen || activePage === "services"
+                  ? "text-[#5e4028] font-bold" 
+                  : "text-[#5e4028]/70 hover:text-[#5e4028] font-medium"
+              }`}
+            >
+              <span>Services</span>
+              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isServicesOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {/* Dropdown Menu Box */}
+            <AnimatePresence>
+              {isServicesOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-150 pointer-events-auto"
+                >
+                  <div className="w-[480px] bg-[#f7f4ef] border border-[#5e4028]/10 rounded-2xl shadow-xl overflow-hidden grid grid-cols-12">
+                    {/* Left Column: Brand Accent block */}
+                    <div className="col-span-4 bg-[#5e4028] p-5 text-[#f7f4ef] flex flex-col justify-between relative">
+                      <div className="absolute inset-0 opacity-5 pointer-events-none">
+                        <div className="w-full h-full" style={{ backgroundImage: "radial-gradient(#f7f4ef 1px, transparent 1px)", backgroundSize: "12px 12px" }} />
+                      </div>
+                      
+                      <div className="relative z-10 flex flex-col gap-1.5">
+                        <span className="text-[8px] tracking-[0.25em] font-bold text-[#f7f4ef]/60 uppercase font-mono">
+                          EXPERTISE
+                        </span>
+                        <h3 className="text-sm font-black uppercase tracking-tight leading-tight">
+                          CREATING <br />
+                          SPACES
+                        </h3>
+                      </div>
+
+                      <p className="text-[10px] text-[#f7f4ef]/75 leading-relaxed relative z-10 mt-8 font-serif italic">
+                        Every moment deserves a thoughtfully designed space.
+                      </p>
+                    </div>
+
+                    {/* Right Column: Specialties List */}
+                    <div className="col-span-8 p-5 flex flex-col gap-3">
+                      <span className="text-[9px] uppercase tracking-[0.2em] font-extrabold text-[#5e4028]/50 block border-b border-[#5e4028]/10 pb-1.5 font-mono">
+                        OUR SPECIALTIES
+                      </span>
+
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                        {[
+                          "Residential Design",
+                          "Commercial Space",
+                          "Modular Kitchen",
+                          "Bedroom Design",
+                          "Living Room",
+                          "Office Solutions",
+                          "Furniture Design",
+                          "3D Visualization",
+                          "Turnkey Interiors"
+                        ].map((srv) => (
+                          <Link
+                            key={srv}
+                            href="/#services"
+                            onClick={() => setIsServicesOpen(false)}
+                            className="text-[11px] text-[#5e4028]/85 hover:text-[#5e4028] hover:bg-[#5e4028]/5 rounded-lg px-2.5 py-1.5 transition-all flex items-center group font-semibold uppercase tracking-tight"
+                          >
+                            <span>{srv}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Projects */}
+          <Link
+            href="/projects"
+            className={`text-base tracking-wide transition-all duration-350 cursor-pointer whitespace-nowrap ${
+              activePage === "projects" 
+                ? "text-[#5e4028] font-bold" 
+                : "text-[#5e4028]/70 hover:text-[#5e4028] font-medium"
+            }`}
+          >
+            Projects
+          </Link>
+
+          {/* Contact */}
+          <Link
+            href="/contact"
+            className={`text-base tracking-wide transition-all duration-350 cursor-pointer whitespace-nowrap ${
+              activePage === "contact" 
+                ? "text-[#5e4028] font-bold" 
+                : "text-[#5e4028]/70 hover:text-[#5e4028] font-medium"
+            }`}
+          >
+            Contact
+          </Link>
         </nav>
  
         {/* Right: Social Media Icons (Visible on desktop/laptop views only) */}
@@ -113,10 +251,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="w-10 h-10 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] transition-all duration-300"
-            aria-label="Twitter"
+            aria-label="X"
           >
-            <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+            <svg className="w-[16px] h-[16px]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </a>
         </div>

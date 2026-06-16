@@ -45,7 +45,7 @@ export const HoverButton: React.FC<HoverButtonProps> = ({
       `}
     >
       {/* Expanding background fill element */}
-      <span className="absolute inset-0 w-full h-full bg-[#5e4028] rounded-full scale-0 group-hover:scale-105 transition-transform duration-500 ease-[0.25,1,0.5,1] origin-center -z-0" />
+      <span className="absolute inset-0 w-full h-full bg-[#5e4028] rounded-full scale-0 group-hover:scale-105 transition-transform duration-500 ease-[0.25,1,0.5,1] origin-center z-0" />
 
       {/* Button Text (z-index ensures it sits above the expanding background) */}
       <span className="relative z-10 transition-colors duration-500 ease-[0.25,1,0.5,1] group-hover:text-[#f7f4ef] pr-8 select-none text-start">

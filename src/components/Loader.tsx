@@ -26,10 +26,10 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
       // 3. Hold the revealed logo for a beat
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      // 4. Curtain slides up (height 100vh → 0) with outExpo easing
+      // 4. Curtain fades out (opacity 1 → 0)
       await containerControls.start({
-        height: "0vh",
-        transition: { duration: 1.0, ease: [0.16, 1, 0.3, 1] },
+        opacity: 0,
+        transition: { duration: 1.0, ease: "easeInOut" },
       });
 
       // 5. Done
@@ -41,19 +41,18 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
 
   return (
     <motion.div
-      initial={{ height: "100vh" }}
+      initial={{ opacity: 1 }}
       animate={containerControls}
-      className="fixed inset-x-0 top-0 overflow-hidden"
+      className="fixed inset-0 overflow-hidden"
       style={{
         zIndex: 2147483647, // Webflow uses max z-index
-        originY: 0,
       }}
     >
-      {/* Preloader Inner — black centered container */}
+      {/* Preloader Inner — centered container */}
       <div
         className="flex flex-col items-center justify-center w-full"
         style={{
-          backgroundColor: "# ",
+          backgroundColor: "#f2f2f2",
           minHeight: "100vh",
         }}
       >
@@ -61,7 +60,7 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
         <div className="relative ">
           {/* The actual IVAS logo image */}
           <Image
-            src="/ivas-loader.png"
+            src="/ivasloader.png"
             alt="IVAS"
             width={180}
             height={76}

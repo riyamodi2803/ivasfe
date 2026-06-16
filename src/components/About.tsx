@@ -1,60 +1,18 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { PenTool, Ruler, Palette } from "lucide-react";
 import { GridLines } from "./GridLines";
 import { HoverButton } from "./HoverButton";
 import { useRouter } from "next/navigation";
 import { Hero } from "./Hero/Hero";
+import { SectionDivider } from "./SectionDivider";
+import { CTASection } from "./CTASection";
+import { SplitTextReveal } from "./SplitTextReveal";
 
 export const About: React.FC = () => {
   const router = useRouter();
-
-  const awards = [
-    { year: "2022", title: "World Architecture Festival", platform: "World Architecture Festival (WAF)" },
-    { year: "2023", title: "Architizer A+ Awards", platform: "World Architecture Festival (WAF)" },
-    { year: "2024", title: "Red Dot Design Award", platform: "World Architecture Festival (WAF)" },
-    { year: "2025", title: "Dezeen Awards", platform: "World Architecture Festival (WAF)" },
-  ];
-
-  const team = [
-    { name: "Leo Ducan", role: "Principal Architect", img: "/vorta_studios_1779281524283.png" },
-    { name: "Leo Varek", role: "Interior Design Director", img: "/bedroom_interior_1779281509422.png" },
-    { name: "Mira Elan", role: "Landscape Architect", img: "/concrete_stairs_1779281572692.png" },
-  ];
-
-  const values = [
-    {
-      title: "CREATIVE DISCOVERY",
-      icon: <PenTool className="w-5 h-5 text-black" />,
-      desc: "We begin with immersive conversations to understand your spatial routines, aesthetic targets, and structural expectations.",
-    },
-    {
-      title: "STRATEGIC DESIGN",
-      icon: <Ruler className="w-5 h-5 text-black" />,
-      desc: "Translating ideas into concrete shapes. Our draftsmen build 3D virtual walkthroughs and select high-end textures.",
-    },
-    {
-      title: "FLAWLESS EXECUTION",
-      icon: <Palette className="w-5 h-5 text-black" />,
-      desc: "Craftsmanship meets strict engineering guidelines. We collaborate with master builders to secure full quality satisfaction.",
-    },
-  ];
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-  };
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
 
   return (
     <motion.div
@@ -64,17 +22,17 @@ export const About: React.FC = () => {
       transition={{ duration: 0.6 }}
       className="w-full bg-[#f7f4ef] font-sans overflow-hidden"
     >
-      {/* 1. HERO SECTION (DARK BACKGROUND) */}
+      {/* 1. HERO SECTION (SECTION 1) */}
       <Hero
         backgroundImage="/hero_bg_1779281491581.png"
         imageAlt="Architecture House in Forest"
-        subtitle="WELCOME TO"
+        subtitle="IVAS INTERIORS"
         titleNode={
           <>
-            THE STUDIO.ARCH
+            About IVAS
           </>
         }
-        description="where design meets innovation. We craft spaces that inspire, blending creativity with purpose in every architectural detail."
+        description="When you come home after a long day, your space should make you feel relaxed, comfortable, and at peace. And when you walk into your kitchen after work, it should feel organized, welcoming, and effortless to use."
         rightNode={
           <div className="hidden md:flex flex-col items-end border-r border-white/20 pr-10 pb-4 h-[200px] justify-between relative">
             <span className="text-white text-[10px] uppercase tracking-widest font-mono">[2026]</span>
@@ -86,151 +44,189 @@ export const About: React.FC = () => {
         }
       />
 
-      {/* 2. ABOUT SNIPPET / HISTORY */}
-      <section className="relative py-14 bg-[#f7f4ef] text-black">
+      {/* 2. SECTION 2 — HOW IT STARTED */}
+      <section className="relative py-24 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-0 border-x border-neutral-200">
-          
-          {/* Left Column */}
-          <motion.div 
-            initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={container}
-            className="flex flex-col border-b lg:border-b-0 lg:border-r border-neutral-200 pr-0 lg:pr-12 pb-12 lg:pb-0"
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center border-x border-neutral-200">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group"
           >
-            <motion.h2 variants={fadeUp} className="text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.9] mb-12 text-[#5e4028]">
-              DESIGN IS MADE <br /> IN UNIQUE CRAFT
-            </motion.h2>
-            <motion.div variants={fadeUp} className="relative aspect-4/5 w-3/4 rounded-2xl overflow-hidden mb-12 shadow-sm border border-neutral-200">
-              <Image src="/bedroom_interior_1779281509422.png" alt="Interior" fill className="object-cover" />
-            </motion.div>
-            <motion.div variants={fadeUp}>
-              <HoverButton text="Contact Now" onClick={() => router.push("/contact")} />
-            </motion.div>
+            <Image
+              src="/how_it_started.png"
+              alt="Designer working at workspace with blueprints"
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
           </motion.div>
 
-          {/* Right Column */}
-          <motion.div 
-            initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={container}
-            className="flex flex-col pl-0 lg:pl-12 pt-12 lg:pt-0"
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-6 flex flex-col gap-6"
           >
-            <motion.div variants={fadeUp} className="flex justify-start lg:justify-end w-full mb-12">
-               <span className="text-[10px] uppercase tracking-widest border border-neutral-300 px-4 py-1.5 rounded-full font-bold">ABOUT US</span>
-            </motion.div>
-            <motion.div variants={fadeUp} className="relative aspect-4/3 w-full rounded-2xl overflow-hidden mb-12 shadow-sm border border-neutral-200">
-              <Image src="/vorta_studios_1779281524283.png" alt="Modernist Villa" fill className="object-cover hover:scale-105 transition-transform duration-700" />
-            </motion.div>
-            <motion.p variants={fadeUp} className="text-neutral-600 text-lg leading-relaxed max-w-md">
-              We&apos;ve crafted over 600+ unique designs, each reflecting a deep commitment to creativity, functionality, and client vision. From residential masterpieces to commercial landmarks, our portfolio spans a diverse range of architectural styles.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 3. STATISTICS / AWARDS TABLE */}
-      <section className="relative py-24 bg-[#0c0c0c] text-white">
-        <GridLines theme="dark" />
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-white/10">
-          <div className="mb-16 border-b border-white/10 pb-12">
-             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">OUR PROUD MOMENTS</h2>
-          </div>
-          
-          <div className="flex flex-col">
-            <div className="grid grid-cols-1 md:grid-cols-4 py-4 border-b border-white/10 text-[10px] font-bold tracking-[0.2em] uppercase text-neutral-500 mb-4">
-               <div>YEAR</div>
-               <div className="md:col-span-2">AWARD</div>
-               <div className="md:text-right">PLATFORM</div>
+            <div className="flex flex-col gap-2">
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5e4028]/75 font-mono"> [ OUR STORY ]</span>
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
+                A Simple Thought, <br /> A Creative Journey
+              </h2>
             </div>
-            {awards.map((award, i) => (
-               <motion.div 
-                 key={i}
-                 initial={{ opacity: 0, y: 20 }}
-                 whileInView={{ opacity: 1, y: 0 }}
-                 viewport={{ once: true }}
-                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                 className="grid grid-cols-1 md:grid-cols-4 py-8 border-b border-white/10 items-center gap-4 group hover:bg-white/5 transition-colors cursor-pointer"
-               >
-                 <div className="text-neutral-400 font-mono text-sm">[{award.year}]</div>
-                 <div className="md:col-span-2 text-xl font-bold uppercase tracking-tight group-hover:text-neutral-300 transition-colors">{award.title}</div>
-                 <div className="text-neutral-500 text-sm uppercase md:text-right font-medium">{award.platform}</div>
-               </motion.div>
-            ))}
-          </div>
+            
+            <div className="text-neutral-700 text-base md:text-lg leading-relaxed flex flex-col gap-4 font-normal">
+              <p>
+                One day, while observing different spaces, a simple thought came to mind — why do some interiors instantly feel inspiring and comfortable while others don&apos;t?
+              </p>
+              <p>
+                That curiosity turned into a passion for creating spaces that blend beauty, functionality, and personality. What started as an idea soon evolved into IVAS INTERIORS, with a vision to transform ordinary spaces into extraordinary experiences through thoughtful design and quality craftsmanship.
+              </p>
+              <p className="text-neutral-600 font-medium">
+                Today, we continue to create interiors that reflect the people who live and work in them.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
+      <SectionDivider />
 
-      {/* 4. TEAM SECTION */}
-      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
+      
+
+      {/* 4. SECTION 4 — WHAT WE BELIEVE */}
+      <section className="relative py-28 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
+        <GridLines theme="dark" />
+        <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#f7f4ef]/5 filter blur-3xl -z-10 pointer-events-none" />
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 text-center flex flex-col items-center gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex flex-col items-center gap-4"
+          >
+            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-[#f7f4ef]/60 font-mono">[ OUR PHILOSOPHY ]</span>
+            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
+              <SplitTextReveal text="What We Believe" />
+            </h2>
+          </motion.div>
+
+          <p className="text-xl md:text-3xl font-light leading-relaxed max-w-4xl text-[#f7f4ef]/90 italic font-serif">
+            <SplitTextReveal 
+              text={`"We believe your home should always feel special. Even after traveling and experiencing new places, coming back home should feel just as comforting, inspiring, and enjoyable. Great design isn't just about looks—it's about creating a space you love living in every day."`}
+              delay={0.15}
+            />
+          </p>
+        </div>
+      </section>
+      <SectionDivider />
+
+      {/* 5. SECTION 5 — OUR APPROACH */}
+      <section className="relative py-24 bg-[#f7f4ef] text-black">
+        <GridLines theme="light" />
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center border-x border-neutral-200">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-6 flex flex-col gap-6"
+          >
+            <div className="flex flex-col gap-2">
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5e4028]/75 font-mono">[ OUR APPROACH ]</span>
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
+                From Vision to Reality
+              </h2>
+            </div>
+            
+            <p className="text-neutral-700 text-lg leading-relaxed font-medium">
+              Your home is where life happens—from relaxing in the living room with family to starting your day in the kitchen and finding peace in your pooja space.
+            </p>
+            <p className="text-neutral-600 text-base leading-relaxed font-normal">
+              That&apos;s why we thoughtfully design every corner of your home to feel comfortable, beautiful, and perfectly suited to your everyday lifestyle.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group"
+          >
+            <Image
+              src="/our_approach.png"
+              alt="Beautiful modern living room and open plan kitchen"
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </motion.div>
+        </div>
+      </section>
+      <SectionDivider />
+
+      {/* 3. SECTION 3 — MEET OUR FOUNDERS */}
+      <section className="relative py-24 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200">
-          <div className="mb-20 text-center border-b border-neutral-200 pb-16">
-            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-[#5e4028]">CREATIVE CREW BEHIND</h2>
+          <div className="flex flex-col gap-2 mb-20 text-center">
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5e4028]/75 font-mono">[ THE VISIONARIES ]</span>
+            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028]">
+              MEET OUR FOUNDERS
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {team.map((member, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+            {[
+              {
+                name: "Preet Patel",
+                role: "Founder",
+                desc: "Believes that great interiors should make everyday life more comfortable, organized, and enjoyable. With a focus on functionality and thoughtful design, every space is carefully planned to create the perfect balance between beauty and practicality.",
+                img: "/founder_preet.png"
+              },
+              {
+                name: "Khushi Patel",
+                role: "Founder",
+                desc: "Passionate about creating spaces that feel warm, welcoming, and personal. Every design is approached with creativity and attention to detail, ensuring that each space reflects the unique lifestyle and personality of the people who use it.",
+                img: "/founder_khushi.png"
+              }
+            ].map((member, i) => (
               <motion.div
                 key={i}
-                initial={{ y: 40, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.2 }}
-                className={`flex flex-col group ${
-                  i === 0 ? "md:mt-16" : i === 2 ? "md:-mt-16" : ""
-                }`}
+                className="flex flex-col group bg-white/40 border border-neutral-200 p-6 rounded-3xl shadow-sm hover:shadow-md transition-all"
               >
-                 <div className="relative aspect-3/4 rounded-3xl overflow-hidden mb-6 shadow-md border border-neutral-100">
-                   <Image src={member.img} alt={member.name} fill className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
-                 </div>
-                 <h3 className="text-2xl font-black uppercase tracking-tight text-[#5e4028]">{member.name}</h3>
-                 <span className="text-xs text-neutral-500 font-bold uppercase tracking-widest mt-1">{member.role}</span>
+                <div className="relative aspect-square w-full rounded-2xl overflow-hidden mb-6 shadow-md border border-neutral-200">
+                  <Image
+                    src={member.img}
+                    alt={member.name}
+                    fill
+                    className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                  />
+                </div>
+                <h3 className="text-2xl font-black uppercase tracking-tight text-[#5e4028]">
+                  {member.name}
+                </h3>
+                <span className="text-xs text-[#5e4028]/75 font-bold uppercase tracking-widest mt-1 mb-3 block">
+                  {member.role}
+                </span>
+                <p className="text-neutral-600 text-sm leading-relaxed font-normal font-sans">
+                  {member.desc}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+      <SectionDivider />
 
-      {/* 5. PHILOSOPHY / VALUES */}
-      <section className="relative py-32 bg-black text-white overflow-hidden border-t border-neutral-900">
-        <div className="absolute inset-0 z-0">
-           <Image src="/concrete_stairs_1779281572692.png" alt="Architecture" fill className="object-cover opacity-30" />
-           <div className="absolute inset-0 bg-black/40" />
-        </div>
-        <GridLines theme="dark" />
-        
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16">
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-center mb-24 drop-shadow-lg">FROM VISION TO EXECUTION</h2>
-
-          <div className="flex flex-col md:flex-row justify-between items-center relative gap-8 md:gap-4 md:h-[600px]">
-             {values.map((val, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ y: 40, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.2 }}
-                  className={`w-full md:absolute md:w-[360px] bg-white text-black p-8 rounded-3xl shadow-2xl flex items-stretch gap-6 ${
-                     i === 0 ? "md:bottom-0 md:left-0" :
-                     i === 1 ? "md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2" :
-                     "md:top-0 md:right-0"
-                  }`}
-                >
-                   {/* Vertical Text */}
-                   <div className="flex items-center justify-center border-r border-neutral-200 pr-6 shrink-0">
-                      <span className="[writing-mode:vertical-rl] rotate-180 text-xl font-black tracking-[0.3em] text-neutral-300 uppercase whitespace-nowrap">
-                        {val.title}
-                      </span>
-                   </div>
-                   <div className="flex flex-col gap-4 justify-center">
-                     <div className="w-12 h-12 bg-neutral-100 rounded-full flex items-center justify-center border border-neutral-200 shadow-sm shrink-0">
-                        {val.icon}
-                     </div>
-                     <p className="text-sm text-neutral-600 font-medium leading-relaxed">{val.desc}</p>
-                   </div>
-                </motion.div>
-             ))}
-          </div>
-        </div>
-      </section>
-
+      {/* 6. CTA SECTION */}
+      <CTASection />
     </motion.div>
   );
 };

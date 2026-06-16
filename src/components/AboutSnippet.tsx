@@ -48,7 +48,7 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
             variants={itemVariants}
             className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400"
           >
-            WHO WE ARE
+            [ WHO WE ARE ]
           </motion.span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight uppercase text-[#5e4028]">
             <SplitTextReveal text="WE'VE CRAFTED OVER" className="block" />
@@ -79,7 +79,7 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative aspect-4/3 md:aspect-4/3 overflow-hidden shadow-md border border-[#5e4028]/10"
+          className="relative aspect-4/3 md:aspect-4/3 overflow-hidden shadow-md border border-[#5e4028]/10 rounded-3xl"
         >
           <Image
             src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp"

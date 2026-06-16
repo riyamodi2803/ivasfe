@@ -12,7 +12,7 @@ import { WorkingProcess } from "@/components/WorkingProcess";
 import { PortfolioSection } from "@/components/PortfolioSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { FaqsSection } from "@/components/FaqsSection";
-import { GetInTouchSection } from "@/components/GetInTouchSection";
+import { CTASection } from "@/components/CTASection";
 import { ScrollingMarquee } from "@/components/ScrollingMarquee";
 import { SectionDivider } from "@/components/SectionDivider";
 
@@ -73,8 +73,8 @@ export default function RootPage() {
       <FaqsSection />
       <SectionDivider />
 
-      {/* 10. Get In Touch section */}
-      <GetInTouchSection />
+      {/* 10. CTA section */}
+      <CTASection />
       <SectionDivider />
 
       {/* 11. Page ticker marquee */}

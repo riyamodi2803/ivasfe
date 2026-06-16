@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { GridLines } from "./GridLines";
 import { HoverButton } from "./HoverButton";
@@ -114,7 +115,7 @@ export const ServicesSection: React.FC = () => {
   };
 
   return (
-    <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028] overflow-hidden">
+    <section id="services" className="relative py-14 bg-[#f7f4ef] text-[#5e4028] overflow-hidden">
       <GridLines theme="light" />
       <style
         dangerouslySetInnerHTML={{
@@ -134,8 +135,8 @@ export const ServicesSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
           <div className="max-w-2xl">
-            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-455 block mb-3">
-              OUR SERVICE EXPERTISE
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 block mb-3">
+              [ OUR SERVICE EXPERTISE ]
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-5xl font-extrabold tracking-tight uppercase leading-[1.1] text-[#5e4028]">
               Where Design <br /> Meets Purpose.
@@ -199,24 +200,26 @@ export const ServicesSection: React.FC = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: idx * 0.05 }}
-                  className="service-card flex-shrink-0 w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] aspect-[3/4] bg-neutral-100 border border-[#5e4028]/10 group cursor-pointer snap-center relative overflow-hidden"
+                  className="service-card shrink-0 w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] aspect-3/4 bg-neutral-100 border border-[#5e4028]/10 group cursor-pointer snap-center relative overflow-hidden rounded-3xl"
                 >
                   {/* Background Zoom Image */}
-                  <img
+                  <Image
                     src={srv.image}
                     alt={srv.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 
                   {/* Dark Vignette Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
 
                   {/* Hover Content Box (Same layout and design as screenshot) */}
                   <div className="absolute bottom-4 left-4 right-4 z-10 transition-all duration-500 ease-out transform translate-y-0 opacity-100 lg:translate-y-[120%] lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                    <div className="bg-white text-[#5e4028] border border-[#5e4028]/20 w-full overflow-hidden relative shadow-2xl">
+                    <div className="bg-white text-[#5e4028] border border-[#5e4028]/20 w-full overflow-hidden relative shadow-2xl rounded-2xl">
                       {/* Row 1: Subtitle/Category & Explore */}
                       <div className="flex border-b border-[#5e4028]/15">
-                        <div className="flex-grow p-3 font-semibold text-[10px] tracking-wider uppercase text-[#5e4028]/80 flex items-center">
+                        <div className="grow p-3 font-semibold text-[10px] tracking-wider uppercase text-[#5e4028]/80 flex items-center">
                           {srv.category}
                         </div>
                         <div className="bg-[#5e4028] text-[#f7f4ef] px-4 py-3 font-bold uppercase tracking-widest text-[9px] flex items-center justify-center min-w-[75px] transition-colors duration-300 group-hover:bg-[#5e4028]/90">

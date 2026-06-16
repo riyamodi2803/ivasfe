@@ -37,8 +37,8 @@ export const FaqsSection: React.FC = () => {
       <GridLines theme="light" />
       <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-16">
         <div className="text-start lg:text-center mb-16">
-          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-455">
-            HAVE QUESTIONS?
+          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400">
+            [ HAVE QUESTIONS? ]
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase mt-2">
             <SplitTextReveal text="FREQUENTLY ASKED" />{" "}

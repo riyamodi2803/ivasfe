@@ -20,6 +20,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
   const getActivePage = (path: string) => {
     if (path === "/") return "home";
     if (path.startsWith("/about")) return "about";
+    if (path.startsWith("/services")) return "services";
     if (path.startsWith("/projects")) return "projects";
     if (path.startsWith("/pricing")) return "pricing";
     if (path.startsWith("/blogs")) return "blogs";
@@ -92,37 +93,37 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
   }, [pathname, isLoading]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f2f2f2] text-[#5e4028] selection:bg-[#5e4028] selection:text-[#f7f4ef]">
+    <div
+      className={`min-h-screen flex flex-col bg-[#f2f2f2] text-[#5e4028] selection:bg-[#5e4028] selection:text-[#f7f4ef] ${
+        isLoading ? "h-screen overflow-hidden select-none pointer-events-none" : ""
+      }`}
+    >
       {/* 1. Preloader Screen */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
       </AnimatePresence>
 
-      {!isLoading && (
-        <>
-          {/* 2. Floating Navbar */}
-          <Navbar
-            activePage={activePage}
-            onPageChange={handlePageChange}
-            isMenuOpen={isMenuOpen}
-            setIsMenuOpen={setIsMenuOpen}
-          />
+      {/* 2. Floating Navbar */}
+      <Navbar
+        activePage={activePage}
+        onPageChange={handlePageChange}
+        isMenuOpen={isMenuOpen}
+        setIsMenuOpen={setIsMenuOpen}
+      />
 
-          {/* 3. Fullscreen Navigation Grid Menu */}
-          <Menu
-            isOpen={isMenuOpen}
-            onClose={() => setIsMenuOpen(false)}
-          />
+      {/* 3. Fullscreen Navigation Grid Menu */}
+      <Menu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+      />
 
-          {/* 4. Main Page Views Grid */}
-          <main className="flex-1 flex flex-col w-full relative z-10 pt-0 overflow-x-clip">
-            {children}
-          </main>
+      {/* 4. Main Page Views Grid */}
+      <main className="flex-1 flex flex-col w-full relative z-10 pt-0 overflow-x-clip">
+        {children}
+      </main>
 
-          {/* 5. Shared Footer */}
-          <Footer />
-        </>
-      )}
+      {/* 5. Shared Footer */}
+      <Footer />
     </div>
   );
 }

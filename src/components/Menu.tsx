@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 
 interface MenuProps {
   isOpen: boolean;
@@ -15,6 +16,15 @@ export const Menu: React.FC<MenuProps> = ({
   onClose,
 }) => {
   const pathname = usePathname();
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (!isOpen) {
+      setIsServicesOpen(false);
+    }
+  }
 
   useEffect(() => {
     if (isOpen) {
@@ -42,14 +52,6 @@ export const Menu: React.FC<MenuProps> = ({
     };
   }, [isOpen]);
 
-  const pages = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Projects", path: "/projects" },
-    { name: "Contact", path: "/contact" },
-  ];
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -74,38 +76,133 @@ export const Menu: React.FC<MenuProps> = ({
           >
             {/* Attractive Cream Menu Dropdown Box */}
             <div className="w-full bg-[#f7f4ef] text-[#5e4028] p-8 md:p-10 flex flex-col gap-6 shadow-2xl rounded-3xl border border-[#5e4028]/10">
-              {/* Menu Label */}
-              {/* <div>
-                <span className="text-[10px] uppercase tracking-[0.2em] font-extrabold text-[#5e4028]/60">
-                  NAVIGATION
-                </span>
-              </div> */}
-
+              
               {/* Main Headers List */}
               <nav className="flex flex-col gap-4 text-2xl font-black uppercase tracking-tight">
-                {pages.map((page, index) => {
-                  const active = pathname === page.path;
-                  return (
-                    <motion.div
-                      key={page.path}
-                      initial={{ x: -10, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: index * 0.05 }}
-                    >
-                      <Link
-                        href={page.path}
-                        onClick={onClose}
-                        className={`block w-full transition-all duration-300 hover:translate-x-2 ${
-                          active 
-                            ? "text-[#5e4028]" 
-                            : "text-[#5e4028]/50 hover:text-[#5e4028]"
-                        }`}
+                {/* Home */}
+                <motion.div
+                  initial={{ x: -10, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.0 }}
+                >
+                  <Link
+                    href="/"
+                    onClick={onClose}
+                    className={`block w-full transition-all duration-300 hover:translate-x-2 ${
+                      pathname === "/" 
+                        ? "text-[#5e4028]" 
+                        : "text-[#5e4028]/50 hover:text-[#5e4028]"
+                    }`}
+                  >
+                    Home
+                  </Link>
+                </motion.div>
+
+                {/* About */}
+                <motion.div
+                  initial={{ x: -10, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.05 }}
+                >
+                  <Link
+                    href="/about"
+                    onClick={onClose}
+                    className={`block w-full transition-all duration-300 hover:translate-x-2 ${
+                      pathname === "/about" 
+                        ? "text-[#5e4028]" 
+                        : "text-[#5e4028]/50 hover:text-[#5e4028]"
+                    }`}
+                  >
+                    About
+                  </Link>
+                </motion.div>
+
+                {/* Services with Nested Dropdown */}
+                <motion.div
+                  initial={{ x: -10, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.1 }}
+                  className="flex flex-col w-full"
+                >
+                  <button
+                    onClick={() => setIsServicesOpen(!isServicesOpen)}
+                    className="flex items-center justify-between w-full text-left font-black uppercase tracking-tight transition-all duration-300 hover:translate-x-2 text-[#5e4028]/50 hover:text-[#5e4028] bg-transparent border-none outline-none cursor-pointer"
+                  >
+                    <span>Services</span>
+                    <ChevronDown className={`w-5 h-5 transition-transform duration-300 text-[#5e4028]/55 ${isServicesOpen ? "rotate-180" : ""}`} />
+                  </button>
+
+                  <AnimatePresence>
+                    {isServicesOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="overflow-hidden pl-4 flex flex-col gap-3 mt-2 border-l-2 border-[#5e4028]/15"
                       >
-                        {page.name}
-                      </Link>
-                    </motion.div>
-                  );
-                })}
+                        {[
+                          "Residential Design",
+                          "Commercial Space",
+                          "Modular Kitchen",
+                          "Bedroom Design",
+                          "Living Room",
+                          "Office Solutions",
+                          "Furniture Design",
+                          "3D Visualization",
+                          "Turnkey Interiors"
+                        ].map((srv) => (
+                          <Link
+                            key={srv}
+                            href="/#services"
+                            onClick={onClose}
+                            className="block text-sm font-bold tracking-wide uppercase text-[#5e4028]/70 hover:text-[#5e4028] transition-colors py-0.5"
+                          >
+                            {srv}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+
+                {/* Projects */}
+                <motion.div
+                  initial={{ x: -10, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.15 }}
+                >
+                  <Link
+                    href="/projects"
+                    onClick={onClose}
+                    className={`block w-full transition-all duration-300 hover:translate-x-2 ${
+                      pathname === "/projects" 
+                        ? "text-[#5e4028]" 
+                        : "text-[#5e4028]/50 hover:text-[#5e4028]"
+                    }`}
+                  >
+                    Projects
+                  </Link>
+                </motion.div>
+
+                {/* Contact */}
+                <motion.div
+                  initial={{ x: -10, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  <Link
+                    href="/contact"
+                    onClick={onClose}
+                    className={`block w-full transition-all duration-300 hover:translate-x-2 ${
+                      pathname === "/contact" 
+                        ? "text-[#5e4028]" 
+                        : "text-[#5e4028]/50 hover:text-[#5e4028]"
+                    }`}
+                  >
+                    Contact
+                  </Link>
+                </motion.div>
               </nav>
 
               {/* Social Icons Row */}
@@ -141,10 +238,10 @@ export const Menu: React.FC<MenuProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full flex items-center justify-center bg-[#5e4028]/5 hover:bg-[#5e4028] hover:text-[#f7f4ef] text-[#5e4028] transition-all duration-300"
-                  aria-label="Twitter"
+                  aria-label="X"
                 >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </a>
               </div>

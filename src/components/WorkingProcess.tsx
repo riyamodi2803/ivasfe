@@ -78,8 +78,8 @@ export const WorkingProcess: React.FC = () => {
         
         {/* Top Header Section */}
         <div className="w-full max-w-7xl mx-auto px-6 md:px-16 mb-12 relative z-10">
-          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-450 block">
-            HOW WE WORK
+          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 block">
+            [ HOW WE WORK ]
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase mt-2 text-[#5e4028]">
             <SplitTextReveal text="OUR" />{" "}
@@ -98,7 +98,7 @@ export const WorkingProcess: React.FC = () => {
             {processSteps.map((step, idx) => (
               <div
                 key={idx}
-                className="w-[300px] sm:w-[350px] md:w-[420px] shrink-0 bg-white border border-[#5e4028]/5 p-8 md:p-10 relative overflow-hidden group hover:border-[#5e4028]/25 hover:shadow-xl transition-all duration-500"
+                className="w-[300px] sm:w-[350px] md:w-[420px] shrink-0 bg-white border border-[#5e4028]/5 p-8 md:p-10 relative overflow-hidden group hover:border-[#5e4028]/25 hover:shadow-xl transition-all duration-500 rounded-3xl"
               >
                 {/* Outlined Background Step Number */}
                 <div className="absolute right-6 top-6 text-6xl md:text-7xl font-black text-neutral-100 select-none group-hover:text-[#5e4028]/5 transition-colors duration-500 font-mono">
