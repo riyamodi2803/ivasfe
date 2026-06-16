@@ -105,6 +105,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({ onPageChange }) => {
                 alt="Villa Oasis Sanctuary Preview"
                 fill
                 className="object-cover"
+                loading="lazy"
               />
             </div>
             <div className="grow">
@@ -153,6 +154,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({ onPageChange }) => {
                 fill
                 className="object-cover"
                 sizes="220px"
+                loading="lazy"
               />
             </motion.div>
           ))}

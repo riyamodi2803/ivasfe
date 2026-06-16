@@ -146,6 +146,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
               fill
               sizes="(max-width: 1024px) 100vw, 550px"
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              loading="lazy"
             />
             {/* Interactive Grid Overlay */}
             <div className="absolute inset-0 pointer-events-none z-20 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-750 ease-out">
@@ -357,6 +358,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
               fill
               sizes="(max-width: 1024px) 100vw, 550px"
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              loading="lazy"
             />
             {/* Interactive Grid Overlay */}
             <div className="absolute inset-0 pointer-events-none z-20 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-750 ease-out">
@@ -388,6 +390,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
               fill
               sizes="(max-width: 1024px) 100vw, 550px"
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              loading="lazy"
             />
             {/* Interactive Grid Overlay */}
             <div className="absolute inset-0 pointer-events-none z-20 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-750 ease-out">

@@ -77,6 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             width={40}
             height={40}
             className="w-8 h-8 md:w-10 md:h-10 object-contain shrink-0"
+            priority
           />
           <span className="font-black text-xs md:text-base tracking-wider uppercase whitespace-nowrap">
             IVAS

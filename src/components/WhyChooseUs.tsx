@@ -53,6 +53,7 @@ export const WhyChooseUs: React.FC = () => {
               fill
               sizes="(max-width: 1024px) 100vw, 450px"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy"
             />
             {/* Tic-Tac-Toe Grid Overlay on Hover */}
             <div className="absolute inset-0 pointer-events-none z-10 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">

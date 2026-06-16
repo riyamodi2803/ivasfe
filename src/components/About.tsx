@@ -60,6 +60,7 @@ export const About: React.FC = () => {
               alt="Designer working at workspace with blueprints"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              loading="lazy"
             />
             {/* Tic-Tac-Toe Grid Overlay on Hover */}
             <div className="absolute inset-0 pointer-events-none z-10 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">
@@ -170,6 +171,7 @@ export const About: React.FC = () => {
               alt="Beautiful modern living room and open plan kitchen"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              loading="lazy"
             />
             {/* Tic-Tac-Toe Grid Overlay on Hover */}
             <div className="absolute inset-0 pointer-events-none z-10 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">
@@ -225,6 +227,7 @@ export const About: React.FC = () => {
                     alt={member.name}
                     fill
                     className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                    loading="lazy"
                   />
                 </div>
                 <h3 className="text-2xl font-black uppercase tracking-tight text-[#5e4028]">

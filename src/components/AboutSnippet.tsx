@@ -86,6 +86,7 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
             alt="Architectural luxury living setup"
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-700"
+            loading="lazy"
           />
           {/* Tic-Tac-Toe Grid Overlay on Hover */}
           <div className="absolute inset-0 pointer-events-none z-10 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">

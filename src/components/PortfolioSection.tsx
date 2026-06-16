@@ -219,6 +219,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onPageChange
                     fill
                     sizes="(max-width: 1024px) 100vw, 450px"
                     className="object-cover"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
                 </motion.div>
