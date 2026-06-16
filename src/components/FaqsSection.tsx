@@ -78,7 +78,7 @@ export const FaqsSection: React.FC = () => {
                   transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] as [number, number, number, number] }}
                   className="overflow-hidden"
                 >
-                  <div className="px-6 pb-6 pt-1 text-sm text-neutral-500 leading-relaxed font-medium">
+                  <div className="px-6 pb-6 pt-1 text-sm text-neutral-700 leading-relaxed font-medium">
                     {faq.a}
                   </div>
                 </motion.div>

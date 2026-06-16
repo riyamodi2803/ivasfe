@@ -99,7 +99,7 @@ export const TestimonialsSection: React.FC = () => {
               <SplitTextReveal text="REVIEWS" />
             </span>
           </h2>
-          <p className="text-neutral-550 text-sm md:text-base mt-3 leading-relaxed">
+          <p className="text-neutral-700 text-sm md:text-base mt-3 leading-relaxed">
             Read how our principal designers deliver beautiful layouts, exceptional space planning, and high-end project coordination.
           </p>
         </div>

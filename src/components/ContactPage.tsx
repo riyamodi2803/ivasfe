@@ -324,7 +324,7 @@ export const ContactPage: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#f7f4ef] font-sans overflow-hidden">
+    <div className="w-full bg-[#f7f4ef] font-sans overflow-x-clip">
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
         backgroundImage="/hero_bg_1779281491581.png"

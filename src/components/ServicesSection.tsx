@@ -76,6 +76,13 @@ export const ServicesSection: React.FC = () => {
       image:
         "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=600&auto=format&fit=crop",
     },
+    {
+      title: "Renovation & Remodelling",
+      category: "Makeovers",
+      price: "$3,499+",
+      image:
+        "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=600&auto=format&fit=crop",
+    },
   ];
 
   const isAtStart = scrollProgress <= 0.02;
@@ -193,56 +200,74 @@ export const ServicesSection: React.FC = () => {
             style={{ scrollBehavior: "smooth" }}
           >
             {servicesList.map((srv, idx) => {
+              const getServiceHref = (title: string) => {
+                if (title === "Residential Design") return "/services/residential-design";
+                if (title === "Commercial Space") return "/services/commercial-design";
+                if (title === "Modular Kitchen") return "/services/modular-kitchen";
+                if (title === "Bedroom Design") return "/services/bedroom-design";
+                if (title === "Living Room") return "/services/living-room";
+                if (title === "Office Solutions") return "/services/office-solutions";
+                if (title === "Furniture Design") return "/services/furniture-design";
+                if (title === "3D Visualization") return "/services/3d-visualization";
+                if (title === "Turnkey Interiors") return "/services/turnkey-interiors";
+                if (title === "Renovation & Remodelling") return "/services/renovation-remodelling";
+                return "/#services";
+              };
               return (
-                <motion.div
+                <Link
                   key={idx}
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, delay: idx * 0.05 }}
-                  className="service-card shrink-0 w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] aspect-3/4 bg-neutral-100 border border-[#5e4028]/10 group cursor-pointer snap-center relative overflow-hidden rounded-3xl"
+                  href={getServiceHref(srv.title)}
+                  className="service-card shrink-0 w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] aspect-3/4 snap-center block relative"
                 >
-                  {/* Background Zoom Image */}
-                  <Image
-                    src={srv.image}
-                    alt={srv.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
+                  <motion.div
+                    initial={{ opacity: 0, x: 50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.6, delay: idx * 0.05 }}
+                    className="w-full h-full bg-neutral-100 border border-[#5e4028]/10 group cursor-pointer relative overflow-hidden rounded-3xl"
+                  >
+                    {/* Background Zoom Image */}
+                    <Image
+                      src={srv.image}
+                      alt={srv.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
 
-                  {/* Dark Vignette Overlay */}
-                  <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
+                    {/* Dark Vignette Overlay */}
+                    <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
 
-                  {/* Hover Content Box (Same layout and design as screenshot) */}
-                  <div className="absolute bottom-4 left-4 right-4 z-10 transition-all duration-500 ease-out transform translate-y-0 opacity-100 lg:translate-y-[120%] lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                    <div className="bg-white text-[#5e4028] border border-[#5e4028]/20 w-full overflow-hidden relative shadow-2xl rounded-2xl">
-                      {/* Row 1: Subtitle/Category & Explore */}
-                      <div className="flex border-b border-[#5e4028]/15">
-                        <div className="grow p-3 font-semibold text-[10px] tracking-wider uppercase text-[#5e4028]/80 flex items-center">
-                          {srv.category}
+                    {/* Hover Content Box (Same layout and design as screenshot) */}
+                    <div className="absolute bottom-4 left-4 right-4 z-10 transition-all duration-500 ease-out transform translate-y-0 opacity-100 lg:translate-y-[120%] lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                      <div className="bg-white text-[#5e4028] border border-[#5e4028]/20 w-full overflow-hidden relative shadow-2xl rounded-2xl">
+                        {/* Row 1: Subtitle/Category & Explore */}
+                        <div className="flex border-b border-[#5e4028]/15">
+                          <div className="grow p-3 font-semibold text-[10px] tracking-wider uppercase text-[#5e4028]/80 flex items-center">
+                            {srv.category}
+                          </div>
+                          <div className="bg-[#5e4028] text-[#f7f4ef] px-4 py-3 font-bold uppercase tracking-widest text-[9px] flex items-center justify-center min-w-[75px] transition-colors duration-300 group-hover:bg-[#5e4028]/90">
+                            Explore
+                          </div>
                         </div>
-                        <div className="bg-[#5e4028] text-[#f7f4ef] px-4 py-3 font-bold uppercase tracking-widest text-[9px] flex items-center justify-center min-w-[75px] transition-colors duration-300 group-hover:bg-[#5e4028]/90">
-                          Explore
+
+                        {/* Row 2: Title & Price */}
+                        <div className="flex justify-between items-center p-3 relative bg-white">
+                          {/* Decorative Corner Squares */}
+                          <div className="absolute top-1 right-1 w-1 h-1 bg-[#5e4028]/30 rounded-xs" />
+                          <div className="absolute bottom-1 left-1 w-1 h-1 bg-[#5e4028]/30 rounded-xs" />
+
+                          <span className="text-xs font-black uppercase tracking-tight text-[#5e4028]">
+                            {srv.title}
+                          </span>
+                          <span className="text-xs font-bold tracking-wider text-[#5e4028]/90">
+                            {srv.price}
+                          </span>
                         </div>
-                      </div>
-
-                      {/* Row 2: Title & Price */}
-                      <div className="flex justify-between items-center p-3 relative bg-white">
-                        {/* Decorative Corner Squares */}
-                        <div className="absolute top-1 right-1 w-1 h-1 bg-[#5e4028]/30 rounded-xs" />
-                        <div className="absolute bottom-1 left-1 w-1 h-1 bg-[#5e4028]/30 rounded-xs" />
-
-                        <span className="text-xs font-black uppercase tracking-tight text-[#5e4028]">
-                          {srv.title}
-                        </span>
-                        <span className="text-xs font-bold tracking-wider text-[#5e4028]/90">
-                          {srv.price}
-                        </span>
                       </div>
                     </div>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                </Link>
               );
             })}
           </div>

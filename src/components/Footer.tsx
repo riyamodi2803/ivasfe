@@ -8,71 +8,108 @@ export const Footer: React.FC = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="w-full bg-[#0c0c0c] text-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-10 flex flex-col gap-16">
+    <footer className="w-full bg-[#0c0c0c] text-white border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 pt-20 pb-12">
         {/* THREE COLUMN FOOTER LINKS */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-0 items-stretch">
           {/* Column 1: Logo & Statement */}
-          <div className="flex flex-col gap-4">
-            <Link
-              href="/"
-              className="h-7 hover:opacity-80 transition-opacity flex items-center shrink-0 w-fit"
-            >
-              <span className="text-[#f7f4ef] font-black text-xl tracking-widest uppercase">
-                IVAS INTERIORS
-              </span>
-            </Link>
-            <p className="text-neutral-500 text-xs leading-relaxed max-w-sm">
-              We design environments that combine modern engineering, aesthetic
-              clarity, and environmental harmony to improve modern living.
-            </p>
-
-           
+          <div className="md:col-span-3 flex flex-col gap-6 md:pr-6 justify-between">
+            <div className="flex flex-col gap-5">
+              <Link
+                href="/"
+                className="hover:opacity-85 transition-opacity flex items-center shrink-0 w-fit"
+              >
+                <span className="text-[#f7f4ef] font-black text-2xl tracking-widest uppercase font-sans">
+                  IVAS INTERIORS
+                </span>
+              </Link>
+              <p className="text-neutral-400 text-sm leading-relaxed max-w-sm font-sans">
+                We design environments that combine modern engineering, aesthetic
+                clarity, and environmental harmony to improve modern living.
+              </p>
+            </div>
           </div>
 
           {/* Column 2: Navigation Links */}
-          <div className="flex flex-col gap-4">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-neutral-400">
+          <div className="md:col-span-2 flex flex-col gap-6 md:px-6 md:border-l md:border-white/10">
+            <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono relative w-fit pb-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-px after:bg-[#5e4028]">
               NAVIGATION
             </span>
-            <div className="grid grid-cols-2 gap-2 text-sm">
+            <div className="flex flex-col gap-3 text-sm pt-1">
               {[
                 { label: "Home", href: "/" },
                 { label: "About", href: "/about" },
-                { label: "Services", href: "/services" },
                 { label: "Projects", href: "/projects" },
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
                 <Link
-                  key={link.href}
+                  key={link.label}
                   href={link.href}
-                  className="text-neutral-400 hover:text-white transition-colors py-1"
+                  className="text-neutral-400 hover:text-white transition-colors py-0.5 inline-flex w-fit relative group/link"
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  <span className="absolute bottom-0 left-0 w-0 h-px bg-white/40 group-hover/link:w-full transition-all duration-300" />
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* Column 3: Contact & Office Info */}
-          <div className="flex flex-col gap-4">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-neutral-400">
+          {/* Column 3: Services Grid */}
+          <div className="md:col-span-4 flex flex-col gap-6 md:px-6 md:border-l md:border-white/10">
+            <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono relative w-fit pb-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-px after:bg-[#5e4028]">
+              SERVICES
+            </span>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm pt-1">
+              {[
+                { name: "Residential Design", href: "/services/residential-design" },
+                { name: "Commercial Space", href: "/services/commercial-design" },
+                { name: "Modular Kitchen", href: "/services/modular-kitchen" },
+                { name: "Bedroom Design", href: "/services/bedroom-design" },
+                { name: "Living Room", href: "/services/living-room" },
+                { name: "Office Solutions", href: "/services/office-solutions" },
+                { name: "Furniture Design", href: "/services/furniture-design" },
+                { name: "3D Visualization", href: "/services/3d-visualization" },
+                { name: "Turnkey Interiors", href: "/services/turnkey-interiors" },
+                { name: "Renovation & Remodelling", href: "/services/renovation-remodelling" }
+              ].map((srv) => (
+                <Link
+                  key={srv.name}
+                  href={srv.href}
+                  className="text-neutral-400 hover:text-white transition-colors py-0.5 inline-flex w-fit relative group/link whitespace-nowrap"
+                >
+                  <span>{srv.name}</span>
+                  <span className="absolute bottom-0 left-0 w-0 h-1px bg-white/40 group-hover/link:w-full transition-all duration-300" />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 4: Contact & Office Info */}
+          <div className="md:col-span-3 flex flex-col gap-6 md:pl-6 md:border-l md:border-white/10">
+            <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono relative w-fit pb-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-px after:bg-[#5e4028]">
               OFFICE LOCATION
             </span>
-            <div className="flex flex-col gap-3 text-sm text-neutral-400">
-              <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-neutral-600 shrink-0 mt-0.5" />
-                <span>23 Park Avenue, Suite 104, New York</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-neutral-600 shrink-0" />
-                <a
-                  href="mailto:hello@ivas.design"
-                  className="hover:text-white transition-colors"
-                >
-                  info@ivasinteriors.com
-                </a>
-              </p>
+            <div className="flex flex-col gap-4 text-sm text-neutral-400 pt-1">
+              <a
+                href="https://maps.google.com/?q=23+Park+Avenue,+Suite+104,+New+York"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3.5 hover:text-white transition-colors group/loc"
+              >
+                <div className="p-2.5 rounded-xl bg-white/5 group-hover/loc:bg-[#5e4028] transition-all duration-300 shrink-0">
+                  <MapPin className="w-4 h-4 text-neutral-500 group-hover/loc:text-[#f7f4ef] transition-colors" />
+                </div>
+                <span className="leading-relaxed pt-0.5">23 Park Avenue, Suite 104, New York</span>
+              </a>
+              <a
+                href="mailto:info@ivasinteriors.com"
+                className="flex items-center gap-3.5 hover:text-white transition-colors group/mail"
+              >
+                <div className="p-2.5 rounded-xl bg-white/5 group-hover/mail:bg-[#5e4028] transition-all duration-300 shrink-0">
+                  <Mail className="w-4 h-4 text-neutral-500 group-hover/mail:text-[#f7f4ef] transition-colors" />
+                </div>
+                <span>info@ivasinteriors.com</span>
+              </a>
             </div>
           </div>
         </div>

@@ -42,7 +42,7 @@ export const Projects: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="w-full bg-[#f7f4ef] font-sans overflow-hidden"
+      className="w-full bg-[#f7f4ef] font-sans overflow-x-clip"
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero

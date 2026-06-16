@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 interface NavbarProps {
   activePage: string;
@@ -18,6 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   isMenuOpen,
   setIsMenuOpen,
 }) => {
+  const pathname = usePathname();
   const [showNavbar, setShowNavbar] = useState(true);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -136,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-150 pointer-events-auto"
                 >
-                  <div className="w-[480px] bg-[#f7f4ef] border border-[#5e4028]/10 rounded-2xl shadow-xl overflow-hidden grid grid-cols-12">
+                  <div className="w-[640px] bg-[#f7f4ef] border border-[#5e4028]/10 rounded-2xl shadow-xl overflow-hidden grid grid-cols-12">
                     {/* Left Column: Brand Accent block */}
                     <div className="col-span-4 bg-[#5e4028] p-5 text-[#f7f4ef] flex flex-col justify-between relative">
                       <div className="absolute inset-0 opacity-5 pointer-events-none">
@@ -166,25 +168,34 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                       <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                         {[
-                          "Residential Design",
-                          "Commercial Space",
-                          "Modular Kitchen",
-                          "Bedroom Design",
-                          "Living Room",
-                          "Office Solutions",
-                          "Furniture Design",
-                          "3D Visualization",
-                          "Turnkey Interiors"
-                        ].map((srv) => (
-                          <Link
-                            key={srv}
-                            href="/#services"
-                            onClick={() => setIsServicesOpen(false)}
-                            className="text-[11px] text-[#5e4028]/85 hover:text-[#5e4028] hover:bg-[#5e4028]/5 rounded-lg px-2.5 py-1.5 transition-all flex items-center group font-semibold uppercase tracking-tight"
-                          >
-                            <span>{srv}</span>
-                          </Link>
-                        ))}
+                          { name: "Residential Design", href: "/services/residential-design" },
+                          { name: "Commercial Space", href: "/services/commercial-design" },
+                          { name: "Modular Kitchen", href: "/services/modular-kitchen" },
+                          { name: "Bedroom Design", href: "/services/bedroom-design" },
+                          { name: "Living Room", href: "/services/living-room" },
+                          { name: "Office Solutions", href: "/services/office-solutions" },
+                          { name: "Furniture Design", href: "/services/furniture-design" },
+                          { name: "3D Visualization", href: "/services/3d-visualization" },
+                          { name: "Turnkey Interiors", href: "/services/turnkey-interiors" },
+                          { name: "Renovation & Remodelling", href: "/services/renovation-remodelling" }
+                        ].map((srv) => {
+                          const isActive = pathname === srv.href;
+                          return (
+                            <Link
+                              key={srv.name}
+                              href={srv.href}
+                              onClick={() => setIsServicesOpen(false)}
+                              className={`text-[10.5px] rounded-lg px-2 py-1.5 transition-all flex items-center gap-1.5 group font-semibold uppercase tracking-tight whitespace-nowrap ${
+                                isActive
+                                  ? "bg-[#5e4028]/10 text-[#5e4028]"
+                                  : "text-[#5e4028]/85 hover:text-[#5e4028] hover:bg-[#5e4028]/5"
+                              }`}
+                            >
+                              {isActive && <span className="w-1 h-1 rounded-full bg-[#5e4028] shrink-0" />}
+                              <span>{srv.name}</span>
+                            </Link>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>

@@ -79,14 +79,23 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative aspect-4/3 md:aspect-4/3 overflow-hidden shadow-md border border-[#5e4028]/10 rounded-3xl"
+          className="relative aspect-4/3 md:aspect-4/3 overflow-hidden shadow-md border border-[#5e4028]/10 rounded-3xl group cursor-pointer"
         >
           <Image
             src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp"
             alt="Architectural luxury living setup"
             fill
-            className="object-cover hover:scale-105 transition-transform duration-700"
+            className="object-cover group-hover:scale-105 transition-transform duration-700"
           />
+          {/* Tic-Tac-Toe Grid Overlay on Hover */}
+          <div className="absolute inset-0 pointer-events-none z-10 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">
+            {/* Vertical Lines */}
+            <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/45" />
+            <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/45" />
+            {/* Horizontal Lines */}
+            <div className="absolute top-1/3 left-0 right-0 h-px bg-white/45" />
+            <div className="absolute top-2/3 left-0 right-0 h-px bg-white/45" />
+          </div>
         </motion.div>
       </div>
     </section>

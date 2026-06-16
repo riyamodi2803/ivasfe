@@ -142,25 +142,34 @@ export const Menu: React.FC<MenuProps> = ({
                         className="overflow-hidden pl-4 flex flex-col gap-3 mt-2 border-l-2 border-[#5e4028]/15"
                       >
                         {[
-                          "Residential Design",
-                          "Commercial Space",
-                          "Modular Kitchen",
-                          "Bedroom Design",
-                          "Living Room",
-                          "Office Solutions",
-                          "Furniture Design",
-                          "3D Visualization",
-                          "Turnkey Interiors"
-                        ].map((srv) => (
-                          <Link
-                            key={srv}
-                            href="/#services"
-                            onClick={onClose}
-                            className="block text-sm font-bold tracking-wide uppercase text-[#5e4028]/70 hover:text-[#5e4028] transition-colors py-0.5"
-                          >
-                            {srv}
-                          </Link>
-                        ))}
+                          { name: "Residential Design", href: "/services/residential-design" },
+                          { name: "Commercial Space", href: "/services/commercial-design" },
+                          { name: "Modular Kitchen", href: "/services/modular-kitchen" },
+                          { name: "Bedroom Design", href: "/services/bedroom-design" },
+                          { name: "Living Room", href: "/services/living-room" },
+                          { name: "Office Solutions", href: "/services/office-solutions" },
+                          { name: "Furniture Design", href: "/services/furniture-design" },
+                          { name: "3D Visualization", href: "/services/3d-visualization" },
+                          { name: "Turnkey Interiors", href: "/services/turnkey-interiors" },
+                          { name: "Renovation & Remodelling", href: "/services/renovation-remodelling" }
+                        ].map((srv) => {
+                          const isActive = pathname === srv.href;
+                          return (
+                            <Link
+                              key={srv.name}
+                              href={srv.href}
+                              onClick={onClose}
+                              className={`flex items-center gap-2 text-sm font-bold tracking-wide uppercase transition-all py-0.5 ${
+                                isActive
+                                  ? "text-[#5e4028] translate-x-1"
+                                  : "text-[#5e4028]/70 hover:text-[#5e4028] hover:translate-x-1"
+                              }`}
+                            >
+                              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#5e4028] shrink-0" />}
+                              <span>{srv.name}</span>
+                            </Link>
+                          );
+                        })}
                       </motion.div>
                     )}
                   </AnimatePresence>

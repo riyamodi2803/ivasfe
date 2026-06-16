@@ -103,7 +103,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onPageChange
                 <SplitTextReveal text="PROJECTS" />
               </span>
             </h2>
-            <p className="text-neutral-550 text-sm mt-3 leading-relaxed">
+            <p className="text-neutral-700 text-sm mt-3 leading-relaxed">
               Explore our architectural masterpieces and luxury residential spaces designed with creativity, elegance, and precision.
             </p>
           </div>
@@ -147,6 +147,16 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onPageChange
                   <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
                 </motion.div>
               </AnimatePresence>
+
+              {/* Tic-Tac-Toe Grid Overlay on Hover */}
+              <div className="absolute inset-0 pointer-events-none z-20 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">
+                {/* Vertical Lines */}
+                <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/45" />
+                <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/45" />
+                {/* Horizontal Lines */}
+                <div className="absolute top-1/3 left-0 right-0 h-px bg-white/45" />
+                <div className="absolute top-2/3 left-0 right-0 h-px bg-white/45" />
+              </div>
 
               {/* Text overlays inside the image */}
               <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end z-10 select-none">
@@ -213,6 +223,16 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onPageChange
                   <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
                 </motion.div>
               </AnimatePresence>
+
+              {/* Tic-Tac-Toe Grid Overlay on Hover */}
+              <div className="absolute inset-0 pointer-events-none z-20 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">
+                {/* Vertical Lines */}
+                <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/45" />
+                <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/45" />
+                {/* Horizontal Lines */}
+                <div className="absolute top-1/3 left-0 right-0 h-px bg-white/45" />
+                <div className="absolute top-2/3 left-0 right-0 h-px bg-white/45" />
+              </div>
 
               {/* Text Overlays */}
               <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end z-10">

@@ -20,7 +20,7 @@ export const About: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="w-full bg-[#f7f4ef] font-sans overflow-hidden"
+      className="w-full bg-[#f7f4ef] font-sans overflow-x-clip"
     >
       {/* 1. HERO SECTION (SECTION 1) */}
       <Hero
@@ -53,7 +53,7 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group"
+            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
           >
             <Image
               src="/how_it_started.png"
@@ -61,6 +61,15 @@ export const About: React.FC = () => {
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
+            {/* Tic-Tac-Toe Grid Overlay on Hover */}
+            <div className="absolute inset-0 pointer-events-none z-10 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">
+              {/* Vertical Lines */}
+              <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/45" />
+              <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/45" />
+              {/* Horizontal Lines */}
+              <div className="absolute top-1/3 left-0 right-0 h-px bg-white/45" />
+              <div className="absolute top-2/3 left-0 right-0 h-px bg-white/45" />
+            </div>
           </motion.div>
 
           <motion.div
@@ -71,7 +80,7 @@ export const About: React.FC = () => {
             className="lg:col-span-6 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5e4028]/75 font-mono"> [ OUR STORY ]</span>
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono"> [ OUR STORY ]</span>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
                 A Simple Thought, <br /> A Creative Journey
               </h2>
@@ -107,7 +116,7 @@ export const About: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-4"
           >
-            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-[#f7f4ef]/60 font-mono">[ OUR PHILOSOPHY ]</span>
+            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">[ OUR PHILOSOPHY ]</span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
               <SplitTextReveal text="What We Believe" />
             </h2>
@@ -135,16 +144,16 @@ export const About: React.FC = () => {
             className="lg:col-span-6 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5e4028]/75 font-mono">[ OUR APPROACH ]</span>
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">[ OUR APPROACH ]</span>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
                 From Vision to Reality
               </h2>
             </div>
             
-            <p className="text-neutral-700 text-lg leading-relaxed font-medium">
+            <p className="text-neutral-700 text-lg leading-relaxed font-normal">
               Your home is where life happens—from relaxing in the living room with family to starting your day in the kitchen and finding peace in your pooja space.
             </p>
-            <p className="text-neutral-600 text-base leading-relaxed font-normal">
+            <p className="text-neutral-700 text-lg leading-relaxed font-normal">
               That&apos;s why we thoughtfully design every corner of your home to feel comfortable, beautiful, and perfectly suited to your everyday lifestyle.
             </p>
           </motion.div>
@@ -154,7 +163,7 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group"
+            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
           >
             <Image
               src="/our_approach.png"
@@ -162,6 +171,15 @@ export const About: React.FC = () => {
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
+            {/* Tic-Tac-Toe Grid Overlay on Hover */}
+            <div className="absolute inset-0 pointer-events-none z-10 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-[0.25,1,0.5,1]">
+              {/* Vertical Lines */}
+              <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/45" />
+              <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/45" />
+              {/* Horizontal Lines */}
+              <div className="absolute top-1/3 left-0 right-0 h-px bg-white/45" />
+              <div className="absolute top-2/3 left-0 right-0 h-px bg-white/45" />
+            </div>
           </motion.div>
         </div>
       </section>
@@ -172,7 +190,7 @@ export const About: React.FC = () => {
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200">
           <div className="flex flex-col gap-2 mb-20 text-center">
-            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5e4028]/75 font-mono">[ THE VISIONARIES ]</span>
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">[ THE VISIONARIES ]</span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028]">
               MEET OUR FOUNDERS
             </h2>
