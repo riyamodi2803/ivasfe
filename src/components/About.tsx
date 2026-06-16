@@ -119,7 +119,7 @@ export const About: React.FC = () => {
           >
             <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">[ OUR PHILOSOPHY ]</span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
-              <SplitTextReveal text="What We Believe" />
+              <SplitTextReveal text="What We Believe" mode="letter-stagger" />
             </h2>
           </motion.div>
 
@@ -127,6 +127,7 @@ export const About: React.FC = () => {
             <SplitTextReveal 
               text={`"We believe your home should always feel special. Even after traveling and experiencing new places, coming back home should feel just as comforting, inspiring, and enjoyable. Great design isn't just about looks—it's about creating a space you love living in every day."`}
               delay={0.15}
+              mode="blur-up"
             />
           </p>
         </div>

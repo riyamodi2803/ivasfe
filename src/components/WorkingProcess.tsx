@@ -82,9 +82,9 @@ export const WorkingProcess: React.FC = () => {
             [ HOW WE WORK ]
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase mt-2 text-[#5e4028]">
-            <SplitTextReveal text="OUR" />{" "}
+            <SplitTextReveal text="OUR" mode="letter-stagger" />{" "}
             <span className="text-stroke-brand inline-block">
-              <SplitTextReveal text="WORKING PROCESS" />
+              <SplitTextReveal text="WORKING PROCESS" mode="letter-stagger" delay={0.1} />
             </span>
           </h2>
           <p className="text-neutral-550 text-xs md:text-sm mt-3.5 max-w-xl">

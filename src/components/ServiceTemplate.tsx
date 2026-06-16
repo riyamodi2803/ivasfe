@@ -202,11 +202,11 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
               {philosophyTag}
             </span>
             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
-              <SplitTextReveal text={philosophyTitle} />
+              <SplitTextReveal text={philosophyTitle} mode="letter-stagger" />
             </h2>
           </motion.div>
           <p className="text-lg md:text-2xl font-light leading-relaxed max-w-4xl text-[#f7f4ef]/95 italic font-serif">
-            <SplitTextReveal text={philosophyDesc} delay={0.15} />
+            <SplitTextReveal text={philosophyDesc} delay={0.15} mode="blur-up" />
           </p>
         </div>
       </section>

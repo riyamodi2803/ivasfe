@@ -94,9 +94,9 @@ export const TestimonialsSection: React.FC = () => {
             [ CLIENT TESTIMONIALS ]
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase mt-2">
-            <SplitTextReveal text="CLIENT" className="inline-block" />{" "}
+            <SplitTextReveal text="CLIENT" className="inline-block" mode="letter-stagger" />{" "}
             <span className="text-stroke-brand inline-block">
-              <SplitTextReveal text="REVIEWS" />
+              <SplitTextReveal text="REVIEWS" mode="letter-stagger" delay={0.12} />
             </span>
           </h2>
           <p className="text-neutral-700 text-sm md:text-base mt-3 leading-relaxed">

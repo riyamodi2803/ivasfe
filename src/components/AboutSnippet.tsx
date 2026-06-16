@@ -51,11 +51,11 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
             [ WHO WE ARE ]
           </motion.span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight uppercase text-[#5e4028]">
-            <SplitTextReveal text="WE'VE CRAFTED OVER" className="block" />
+            <SplitTextReveal text="WE'VE CRAFTED OVER" className="block" mode="letter-stagger" />
             <span className="text-stroke-brand inline-block mr-2">
-              <SplitTextReveal text="600+ UNIQUE" />
+              <SplitTextReveal text="600+ UNIQUE" mode="letter-stagger" delay={0.1} />
             </span>
-            <SplitTextReveal text="DESIGNS" />
+            <SplitTextReveal text="DESIGNS" mode="letter-stagger" delay={0.2} />
           </h2>
           <motion.p
             variants={itemVariants}

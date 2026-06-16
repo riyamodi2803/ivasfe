@@ -98,9 +98,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onPageChange
               [ PROJECTS SHOWCASE ]
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase text-[#5e4028] mt-2">
-              <SplitTextReveal text="OUR" />{" "}
+              <SplitTextReveal text="OUR" mode="letter-stagger" />{" "}
               <span className="text-stroke-brand inline-block">
-                <SplitTextReveal text="PROJECTS" />
+                <SplitTextReveal text="PROJECTS" mode="letter-stagger" delay={0.1} />
               </span>
             </h2>
             <p className="text-neutral-700 text-sm mt-3 leading-relaxed">

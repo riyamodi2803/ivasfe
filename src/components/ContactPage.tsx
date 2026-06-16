@@ -24,6 +24,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
@@ -34,6 +35,24 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
+
+  // Prevent wheel events from propagating to the page
+  useEffect(() => {
+    const el = dropdownRef.current;
+    if (!el) return;
+    const handleWheel = (e: WheelEvent) => {
+      const { scrollTop, scrollHeight, clientHeight } = el;
+      const atTop = scrollTop === 0 && e.deltaY < 0;
+      const atBottom = scrollTop + clientHeight >= scrollHeight && e.deltaY > 0;
+      if (!atTop && !atBottom) {
+        e.stopPropagation();
+      }
+      e.preventDefault();
+      el.scrollTop += e.deltaY;
+    };
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => el.removeEventListener("wheel", handleWheel);
+  }, [isOpen]);
 
   return (
     <div ref={containerRef} className="flex flex-col gap-1.5 relative w-full">
@@ -58,11 +77,12 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={dropdownRef}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-[calc(100%+5px)] z-30 bg-[#f7f4ef] border border-[#5e4028]/15 rounded-xl shadow-lg overflow-hidden max-h-[220px] overflow-y-auto py-1"
+            className="absolute left-0 right-0 top-[calc(100%+5px)] z-30 bg-[#f7f4ef] border border-[#5e4028]/15 rounded-xl shadow-lg max-h-[220px] overflow-y-auto py-1"
           >
             {options.map((opt) => (
               <button
@@ -315,12 +335,16 @@ export const ContactPage: React.FC = () => {
 
   const propertySizeOptions = ["1BHK", "2BHK", "3BHK", "4BHK", "5BHK", "Office"];
   const serviceOptions = [
-    "Full Interior Design",
-    "Modular Kitchen",
+    "Residential Interior Design",
+    "Commercial Interior Design",
+    "Modular Kitchen Design",
+    "Bedroom Design",
+    "Living Room Design",
+    "Office Interior Solutions",
     "Furniture Design",
-    "2D Layout",
     "3D Visualization",
-    "Turnkey Project",
+    "Turnkey Interiors",
+    "Renovation & Remodelling",
   ];
 
   return (

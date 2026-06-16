@@ -33,9 +33,9 @@ export const WhyChooseUs: React.FC = () => {
             [ WHY CHOOSE US ]
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight text-neutral-450">
-            <SplitTextReveal text="Why Clients Trust" />{" "}
+            <SplitTextReveal text="Why Clients Trust" mode="letter-stagger" />{" "}
             <span className="text-stroke-brand inline-block">
-              <SplitTextReveal text="IVAS INTERIORS" />
+              <SplitTextReveal text="IVAS INTERIORS" mode="letter-stagger" delay={0.15} />
             </span>
           </h2>
           <p className="text-neutral-700 text-sm md:text-base leading-relaxed max-w-5xl">

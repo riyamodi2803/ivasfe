@@ -41,9 +41,9 @@ export const FaqsSection: React.FC = () => {
             [ HAVE QUESTIONS? ]
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase mt-2">
-            <SplitTextReveal text="FREQUENTLY ASKED" />{" "}
+            <SplitTextReveal text="FREQUENTLY ASKED" mode="letter-stagger" />{" "}
             <span className="text-stroke-brand inline-block">
-              <SplitTextReveal text="QUESTIONS" />
+              <SplitTextReveal text="QUESTIONS" mode="letter-stagger" delay={0.18} />
             </span>
           </h2>
         </div>

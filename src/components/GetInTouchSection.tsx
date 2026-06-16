@@ -71,7 +71,7 @@ export const GetInTouchSection: React.FC = () => {
             GET IN TOUCH
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-none">
-            <SplitTextReveal text="LET'S CONNECT" />
+            <SplitTextReveal text="LET'S CONNECT" mode="letter-stagger" />
           </h2>
           <p className="text-neutral-500 text-sm mt-4 leading-relaxed">
             We would love to hear about your project and help you create inspiring spaces. Reach out directly or send us a quick inquiry.
