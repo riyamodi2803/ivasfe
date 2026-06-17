@@ -10,9 +10,9 @@ export const CTASection: React.FC = () => {
   const router = useRouter();
 
   return (
-    <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028] overflow-hidden">
+    <section className="relative py-2 lg:py-14 bg-[#f7f4ef] text-[#5e4028] overflow-hidden">
       <GridLines theme="light" />
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200 text-center flex flex-col items-center py-12">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200 text-start lg:text-center flex flex-col items-start lg:items-center py-12">
         <motion.span
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,7 +47,7 @@ export const CTASection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="flex justify-center w-full"
+          className="flex justify-start lg:justify-center w-full"
         >
           <HoverButton
             text="Get Consultation"

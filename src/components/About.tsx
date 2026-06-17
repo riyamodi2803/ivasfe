@@ -45,7 +45,7 @@ export const About: React.FC = () => {
       />
 
       {/* 2. SECTION 2 — HOW IT STARTED */}
-      <section className="relative py-24 bg-[#f7f4ef] text-black">
+      <section className="relative py-14 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center border-x border-neutral-200">
           <motion.div
@@ -53,7 +53,7 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
+            className="lg:col-span-6 order-2 lg:order-1 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
           >
             <Image
               src="/how_it_started.png"
@@ -78,7 +78,7 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-6 flex flex-col gap-6"
+            className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono"> [ OUR STORY ]</span>
@@ -106,10 +106,10 @@ export const About: React.FC = () => {
       
 
       {/* 4. SECTION 4 — WHAT WE BELIEVE */}
-      <section className="relative py-28 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
+      <section className="relative py-14 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
         <GridLines theme="dark" />
         <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#f7f4ef]/5 filter blur-3xl -z-10 pointer-events-none" />
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 text-center flex flex-col items-center gap-8">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 lg:text-center text-start flex flex-col lg:items-center items-start gap-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,7 +117,7 @@ export const About: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-4"
           >
-            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">[ OUR PHILOSOPHY ]</span>
+            <span className="text-xs self-start lg:self-center uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">[ OUR PHILOSOPHY ]</span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
               <SplitTextReveal text="What We Believe" mode="letter-stagger" />
             </h2>
@@ -135,7 +135,7 @@ export const About: React.FC = () => {
       <SectionDivider />
 
       {/* 5. SECTION 5 — OUR APPROACH */}
-      <section className="relative py-24 bg-[#f7f4ef] text-black">
+      <section className="relative py-14 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center border-x border-neutral-200">
           <motion.div
@@ -189,10 +189,10 @@ export const About: React.FC = () => {
       <SectionDivider />
 
       {/* 3. SECTION 3 — MEET OUR FOUNDERS */}
-      <section className="relative py-24 bg-[#f7f4ef] text-black">
+      <section className="relative py-14 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200">
-          <div className="flex flex-col gap-2 mb-20 text-center">
+          <div className="flex flex-col gap-2 mb-10 lg:text-center text-start">
             <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">[ THE VISIONARIES ]</span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028]">
               MEET OUR FOUNDERS

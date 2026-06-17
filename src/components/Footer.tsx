@@ -9,11 +9,11 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="w-full bg-[#0c0c0c] text-white border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6 md:px-16 pt-20 pb-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 pt-14">
         {/* THREE COLUMN FOOTER LINKS */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-0 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 md:gap-x-0 md:gap-y-16 lg:gap-0 items-stretch">
           {/* Column 1: Logo & Statement */}
-          <div className="md:col-span-3 flex flex-col gap-6 md:pr-6 justify-between">
+          <div className="md:col-span-1 lg:col-span-3 flex flex-col gap-6 md:pr-6 justify-between">
             <div className="flex flex-col gap-5">
               <Link
                 href="/"
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 2: Navigation Links */}
-          <div className="md:col-span-2 flex flex-col gap-6 md:px-6 md:border-l md:border-white/10">
+          <div className="md:col-span-1 lg:col-span-2 flex flex-col gap-6 md:pl-6 md:border-l md:border-white/10 lg:px-6 lg:border-l lg:border-white/10">
             <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono relative w-fit pb-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-px after:bg-[#5e4028]">
               NAVIGATION
             </span>
@@ -55,11 +55,11 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 3: Services Grid */}
-          <div className="md:col-span-4 flex flex-col gap-6 md:px-6 md:border-l md:border-white/10">
+          <div className="md:col-span-1 lg:col-span-4 flex flex-col gap-6 md:pr-6 md:border-0 lg:border-l lg:border-white/10 lg:px-6">
             <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono relative w-fit pb-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-px after:bg-[#5e4028]">
               SERVICES
             </span>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm pt-1">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-3 text-sm pt-1">
               {[
                 { name: "Residential Design", href: "/services/residential-design" },
                 { name: "Commercial Space", href: "/services/commercial-design" },
@@ -75,7 +75,7 @@ export const Footer: React.FC = () => {
                 <Link
                   key={srv.name}
                   href={srv.href}
-                  className="text-neutral-400 hover:text-white transition-colors py-0.5 inline-flex w-fit relative group/link whitespace-nowrap"
+                  className="text-neutral-400 hover:text-white transition-colors py-0.5 inline-flex w-fit relative group/link lg:whitespace-nowrap leading-snug"
                 >
                   <span>{srv.name}</span>
                   <span className="absolute bottom-0 left-0 w-0 h-px bg-white/40 group-hover/link:w-full transition-all duration-300" />
@@ -85,7 +85,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 4: Contact & Office Info */}
-          <div className="md:col-span-3 flex flex-col gap-6 md:pl-6 md:border-l md:border-white/10">
+          <div className="md:col-span-1 lg:col-span-3 flex flex-col gap-6 md:pl-6 md:border-l md:border-white/10 lg:pl-6 lg:border-l lg:border-white/10">
             <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono relative w-fit pb-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-px after:bg-[#5e4028]">
               CONTACT INFO
             </span>
@@ -95,12 +95,12 @@ export const Footer: React.FC = () => {
                 href="https://maps.google.com/?q=IVAS+Interiors+Ahmedabad+Gujarat"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-3.5 hover:text-white transition-colors group/loc"
+                className="flex items-center gap-3.5 hover:text-white transition-colors group/loc"
               >
                 <div className="p-2.5 rounded-xl bg-white/5 group-hover/loc:bg-[#5e4028] transition-all duration-300 shrink-0">
                   <MapPin className="w-4 h-4 text-neutral-500 group-hover/loc:text-[#f7f4ef] transition-colors" />
                 </div>
-                <span className="leading-relaxed pt-0.5">Ahmedabad, Gujarat, India</span>
+                <span className="leading-relaxed">Ahmedabad, Gujarat, India</span>
               </a>
               {/* Phone */}
               <a
@@ -128,7 +128,7 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* GIANT FOOTER BRANDING (IVAS in the background with overlapping divider) */}
-      <div className="relative w-full flex flex-col justify-center items-center bg-[#0c0c0c] py-24 md:py-28 select-none overflow-hidden mt-12 min-h-[300px]">
+      <div className="relative w-full flex flex-col justify-center items-center bg-[#0c0c0c]  md:py-28 select-none overflow-hidden  min-h-[300px]">
         {/* Giant Outlined Text in the background */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
           <span
@@ -142,7 +142,7 @@ export const Footer: React.FC = () => {
         {/* Foreground Divider Bar overlapping the text */}
         <div className="w-full bg-[#0c0c0c] border-y border-white/10 relative z-10 py-4 lg:py-4 md:py-1 flex flex-col md:flex-row justify-between items-center text-[9px] md:text-[10px] text-neutral-450 tracking-[0.22em] font-mono gap-4 px-6 md:px-16 shadow-2xl">
           <span className="uppercase text-neutral-400 font-semibold text-center md:text-left">
-            COPYRIGHT & DESIGN BY @REDDEVS - 2026
+            COPYRIGHT & DESIGN BY @IVAS - 2026
           </span>
           
           {/* Three Social Media Icons: Instagram, Facebook, X */}

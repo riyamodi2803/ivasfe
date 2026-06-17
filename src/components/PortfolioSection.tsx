@@ -20,14 +20,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onPageChange
       shortTitle: "Skyleaf",
       category: "Interior Architecture",
       description: "A premium residential project featuring bespoke design and luxury accents in Vaishnodevi, Ahmedabad.",
-      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
     },
     {
       title: "DAYASAGAR AURA",
       shortTitle: "Dayasagar Aura",
       category: "Interior Architecture",
       description: "A modern commercial and residential project located at Hanspura, Ahmedabad, displaying elegant spaces.",
-      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
     },
     {
       title: "PRIVATE VILLA",

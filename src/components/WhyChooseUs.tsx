@@ -28,7 +28,7 @@ export const WhyChooseUs: React.FC = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16">
         
         {/* Centered Header Text */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14 gap-3.5">
+        <div className="flex flex-col lg:items-center text-start lg:text-center max-w-3xl mx-auto mb-14 gap-3.5">
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">
             [ WHY CHOOSE US ]
           </span>

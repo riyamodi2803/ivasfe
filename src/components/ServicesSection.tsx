@@ -92,7 +92,13 @@ export const ServicesSection: React.FC = () => {
     if (containerRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = containerRef.current;
       const maxScroll = scrollWidth - clientWidth;
-      setScrollProgress(maxScroll > 0 ? scrollLeft / maxScroll : 0);
+      if (maxScroll > 0) {
+        const rawProgress = scrollLeft / maxScroll;
+        // Round up to 1 (100%) if close to the end (within 3%) to solve subpixel snapping issues on mobile
+        setScrollProgress(rawProgress >= 0.97 ? 1 : rawProgress);
+      } else {
+        setScrollProgress(0);
+      }
     }
   };
 

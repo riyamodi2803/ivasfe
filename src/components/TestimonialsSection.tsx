@@ -89,7 +89,7 @@ export const TestimonialsSection: React.FC = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 flex flex-col items-center">
         
         {/* Centered Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="lg:text-center text-start max-w-2xl mx-auto mb-12">
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400">
             [ CLIENT TESTIMONIALS ]
           </span>

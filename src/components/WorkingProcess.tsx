@@ -87,7 +87,7 @@ export const WorkingProcess: React.FC = () => {
               <SplitTextReveal text="WORKING PROCESS" mode="letter-stagger" delay={0.1} />
             </span>
           </h2>
-          <p className="text-neutral-550 text-xs md:text-sm mt-3.5 max-w-xl">
+          <p className="text-neutral-700 text-xs md:text-sm mt-3.5 max-w-xl">
             Our systematic horizontal scroll flow details how we coordinate every phase of spatial design.
           </p>
         </div>

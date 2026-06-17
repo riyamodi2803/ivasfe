@@ -370,7 +370,7 @@ export const ContactPage: React.FC = () => {
       />
 
       {/* 2. INQUIRY CARDS & FORM CONTAINER */}
-      <section className="relative py-8 bg-[#f7f4ef] text-[#5e4028]">
+      <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 
@@ -382,10 +382,10 @@ export const ContactPage: React.FC = () => {
                 PROJECT INQUIRIES
               </span>
               <a
-                href="mailto:hello@studioarch.com"
+                href="mailto:ivasinteriors@gmail.com"
                 className="text-xl font-bold hover:opacity-80 transition-opacity mt-2 text-[#5e4028]"
               >
-                hello@studioarch.com
+                ivasinteriors@gmail.com
               </a>
               <span className="text-xs text-[#5e4028]/70 mt-1">Average response: 12 hours</span>
             </div>
@@ -406,8 +406,8 @@ export const ContactPage: React.FC = () => {
  
           {/* Inquiry Form */}
           <div className="bg-white border border-[#5e4028]/10 p-5 sm:p-8 md:p-12 rounded-3xl shadow-sm w-full">
-            <div className="mb-10 text-center">
-              <span className="text-[10px] uppercase tracking-widest font-black text-[#5e4028]/60">INQUIRY FORM</span>
+            <div className="mb-10 lg:text-center text-start">
+              <span className="text-[10px] uppercase tracking-widest font-black text-neutral-400">[ INQUIRY FORM ]</span>
               <h2 className="text-3xl font-black uppercase text-[#5e4028] tracking-tight mt-2">REQUEST A CONSULTATION</h2>
               <p className="text-sm text-[#5e4028]/70 mt-2">Fill in your requirements below and our lead design associate will reach out to you.</p>
             </div>

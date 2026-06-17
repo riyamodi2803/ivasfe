@@ -48,7 +48,7 @@ export const FaqsSection: React.FC = () => {
           </h2>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
           {faqs.map((faq, idx) => {
             const active = activeFaq === idx;
             return (

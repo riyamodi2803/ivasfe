@@ -64,7 +64,7 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
 
   /* ─── LETTER-STAGGER (per-char skew + scale) ─── */
   if (mode === "letter-stagger") {
-    const letters = text.split("");
+    const words = text.split(" ");
     const containerVariants: Variants = {
       hidden: {},
       visible: {
@@ -93,15 +93,18 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
         className={`inline ${className}`}
         aria-label={text}
       >
-        {letters.map((char, idx) => (
-          <span key={idx} className="inline-block overflow-hidden">
-            <motion.span
-              variants={letterVariants}
-              className="inline-block"
-              style={{ whiteSpace: char === " " ? "pre" : "normal" }}
-            >
-              {char === " " ? "\u00A0" : char}
-            </motion.span>
+        {words.map((word, wordIdx) => (
+          <span key={wordIdx} className="inline-block whitespace-nowrap mr-[0.22em]">
+            {word.split("").map((char, charIdx) => (
+              <span key={charIdx} className="inline-block overflow-hidden">
+                <motion.span
+                  variants={letterVariants}
+                  className="inline-block"
+                >
+                  {char}
+                </motion.span>
+              </span>
+            ))}
           </span>
         ))}
       </motion.span>

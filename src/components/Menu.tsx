@@ -23,8 +23,12 @@ export const Menu: React.FC<MenuProps> = ({
     setPrevIsOpen(isOpen);
     if (!isOpen) {
       setIsServicesOpen(false);
+    } else {
+      setIsServicesOpen(pathname.startsWith("/services/"));
     }
   }
+
+  const isServicePage = pathname.startsWith("/services/");
 
   useEffect(() => {
     if (isOpen) {
@@ -126,10 +130,16 @@ export const Menu: React.FC<MenuProps> = ({
                 >
                   <button
                     onClick={() => setIsServicesOpen(!isServicesOpen)}
-                    className="flex items-center justify-between w-full text-left font-black uppercase tracking-tight transition-all duration-300 hover:translate-x-2 text-[#5e4028]/50 hover:text-[#5e4028] bg-transparent border-none outline-none cursor-pointer"
+                    className={`flex items-center justify-between w-full text-left font-black uppercase tracking-tight transition-all duration-300 hover:translate-x-2 bg-transparent border-none outline-none cursor-pointer ${
+                      isServicePage || isServicesOpen
+                        ? "text-[#5e4028]"
+                        : "text-[#5e4028]/50 hover:text-[#5e4028]"
+                    }`}
                   >
                     <span>Services</span>
-                    <ChevronDown className={`w-5 h-5 transition-transform duration-300 text-[#5e4028]/55 ${isServicesOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${
+                      isServicePage || isServicesOpen ? "text-[#5e4028]" : "text-[#5e4028]/55"
+                    } ${isServicesOpen ? "rotate-180" : ""}`} />
                   </button>
 
                   <AnimatePresence>

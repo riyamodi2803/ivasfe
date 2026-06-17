@@ -138,7 +138,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 group cursor-pointer"
+            className="lg:col-span-6 order-2 lg:order-1 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 group cursor-pointer"
           >
             <Image
               src={aboutImage}
@@ -163,7 +163,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-6 flex flex-col gap-6"
+            className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
               <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-neutral-400 font-mono">
@@ -173,11 +173,11 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
                 {aboutTitle}
               </h2>
             </div>
-            <p className="text-neutral-700 text-base md:text-lg leading-relaxed font-medium">
+            <p className="text-neutral-700 text-lg leading-relaxed font-normal">
               {aboutDesc1}
             </p>
             {aboutDesc2 && (
-              <p className="text-neutral-600 text-sm md:text-base leading-relaxed font-normal">
+              <p className="text-neutral-700 text-lg leading-relaxed font-normal">
                 {aboutDesc2}
               </p>
             )}
@@ -187,10 +187,10 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
       <SectionDivider />
 
       {/* 3. CORE PHILOSOPHY */}
-      <section className="relative py-28 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
+      <section className="relative py-14 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
         <GridLines theme="dark" />
         <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#f7f4ef]/5 filter blur-3xl -z-10 pointer-events-none" />
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 text-center flex flex-col items-center gap-8">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 lg:text-center text-start flex flex-col lg:items-center items-start gap-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -198,7 +198,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-4"
           >
-            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">
+            <span className="text-xs self-start lg:self-center uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">
               {philosophyTag}
             </span>
             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
@@ -227,7 +227,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase mt-2 text-[#5e4028]">
               <SplitTextReveal text={processTitle} />
             </h2>
-            <p className="text-neutral-550 text-xs md:text-sm mt-3.5 max-w-xl">
+            <p className="text-neutral-700 text-xs md:text-sm mt-3.5 max-w-xl">
               {processSub}
             </p>
           </div>
@@ -279,7 +279,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
       <SectionDivider />
 
       {/* 5. KEY FEATURES */}
-      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
+      <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028]">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Key Features List */}
@@ -330,9 +330,9 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
                       {section.items.map((item, idx) => (
                         <div key={idx} className="flex items-center gap-4 group">
                           <div className="w-6 h-6 rounded-full border border-[#5e4028]/30 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-[#5e4028] group-hover:border-[#5e4028]">
-                            <Check className="w-3.5 h-3.5 text-[#5e4028] transition-colors duration-300 group-hover:text-[#f7f4ef]" strokeWidth={3} />
+                            <Check className="w-3.5 h-3.5 text-neutral-700 hover:text-[#5e4028] transition-colors duration-300 group-hover:text-[#f7f4ef]" strokeWidth={3} />
                           </div>
-                          <span className="text-[#5e4028] text-sm md:text-base font-semibold leading-snug group-hover:translate-x-1 transition-transform duration-300">
+                          <span className="text-neutral-700 hover:text-[#5e4028] text-sm md:text-base font-semibold leading-snug group-hover:translate-x-1 transition-transform duration-300">
                             {item}
                           </span>
                         </div>
@@ -373,7 +373,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
       <SectionDivider />
 
       {/* 6. KEY BENEFITS */}
-      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
+      <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028]">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Benefits Image */}
@@ -402,7 +402,7 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
           </motion.div>
 
           {/* Right Column: Key Benefits List */}
-          <div className="lg:col-span-6 lg:order-2 order-1 flex flex-col gap-8">
+          <div className="lg:col-span-6 lg:order-2 order-1 flex flex-col gap-8 lg:pl-12">
             <h2 className="text-2xl md:text-3xl font-black tracking-tight text-[#5e4028] uppercase">
               {benefitsTitle}
             </h2>
@@ -410,9 +410,9 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
               {benefits.map((benefit, idx) => (
                 <div key={idx} className="flex items-center gap-4 group">
                   <div className="w-6 h-6 rounded-full border border-[#5e4028]/30 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-[#5e4028] group-hover:border-[#5e4028]">
-                    <Check className="w-3.5 h-3.5 text-[#5e4028] transition-colors duration-300 group-hover:text-[#f7f4ef]" strokeWidth={3} />
+                    <Check className="w-3.5 h-3.5 text-neutral-700 hover:text-[#5e4028] transition-colors duration-300 group-hover:text-[#f7f4ef]" strokeWidth={3} />
                   </div>
-                  <span className="text-[#5e4028] text-sm md:text-base font-semibold leading-snug group-hover:translate-x-1 transition-transform duration-300">
+                  <span className="text-neutral-700 hover:text-[#5e4028] text-sm md:text-base font-semibold leading-snug group-hover:translate-x-1 transition-transform duration-300">
                     {benefit}
                   </span>
                 </div>
@@ -424,11 +424,11 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
       <SectionDivider />
 
       {/* 6. CTA SECTION */}
-      <section className="relative py-28 bg-[#f7f4ef] text-[#5e4028] overflow-hidden">
+      <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028] overflow-hidden">
         <GridLines theme="light" />
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 text-center flex flex-col items-center gap-8">
-          <div className="flex flex-col items-center gap-4">
-            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-450 font-mono">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 text-start lg:text-center lg:items-center items-start flex flex-col gap-8">
+          <div className="flex flex-col items-start lg:items-center gap-4">
+            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">
               [ CONTACT US ]
             </span>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-[#5e4028] leading-none">

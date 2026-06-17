@@ -120,13 +120,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={() => setIsServicesOpen(!isServicesOpen)}
               className={`text-base tracking-wide transition-all duration-350 cursor-pointer whitespace-nowrap flex items-center gap-1 bg-transparent border-none outline-none select-none py-2 ${
-                isServicesOpen || activePage === "services"
+                isServicesOpen || activePage === "services" || pathname.startsWith("/services/")
                   ? "text-[#5e4028] font-bold" 
                   : "text-[#5e4028]/70 hover:text-[#5e4028] font-medium"
               }`}
             >
               <span>Services</span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isServicesOpen ? "rotate-180" : ""}`} />
+              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${
+                isServicesOpen || activePage === "services" || pathname.startsWith("/services/")
+                  ? "text-[#5e4028]"
+                  : "text-[#5e4028]/70"
+              } ${isServicesOpen ? "rotate-180" : ""}`} />
             </button>
 
             {/* Dropdown Menu Box */}

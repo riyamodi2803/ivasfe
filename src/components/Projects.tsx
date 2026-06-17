@@ -146,7 +146,7 @@ export const Projects: React.FC = () => {
       <SectionDivider />
 
       {/* 2. THE STORY BEHIND THIS SPACE */}
-      <section className="relative py-24 bg-[#f7f4ef] text-[#5e4028]">
+      <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028]">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Image */}
@@ -155,7 +155,7 @@ export const Projects: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group"
+            className="lg:col-span-6 order-2 lg:order-1 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group"
           >
             <Image
               src="/story_behind_space.png"
@@ -172,19 +172,19 @@ export const Projects: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-6 flex flex-col gap-6"
+            className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5e4028]/75 font-mono">[ UNDERSTANDING THE VISION ]</span>
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">[ UNDERSTANDING THE VISION ]</span>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
                 The Story Behind This Space
               </h2>
             </div>
             
-            <p className="text-neutral-700 text-lg leading-relaxed font-medium">
+            <p className="text-neutral-700 text-lg leading-relaxed font-normal">
               The homeowners wanted a home that felt spacious, peaceful, and welcoming.
             </p>
-            <p className="text-neutral-600 text-base leading-relaxed font-normal">
+            <p className="text-neutral-700 text-lg leading-relaxed font-normal">
               From a functional kitchen where cooking feels enjoyable to comfortable bedrooms and dedicated spaces for family time, every requirement was carefully considered during the design journey.
             </p>
           </motion.div>
@@ -193,10 +193,10 @@ export const Projects: React.FC = () => {
       <SectionDivider />
 
       {/* 3. THE DESIGN APPROACH */}
-      <section className="relative py-28 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
+      <section className="relative py-14 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
         <GridLines theme="dark" />
         <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#f7f4ef]/5 filter blur-3xl -z-10 pointer-events-none" />
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 text-center flex flex-col items-center gap-8">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 lg:text-center text-start flex flex-col lg:items-center items-start gap-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -204,7 +204,7 @@ export const Projects: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-4"
           >
-            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-[#f7f4ef]/60 font-mono">[ THE DESIGN APPROACH ]</span>
+            <span className="text-xs self-start lg:self-center uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">[ THE DESIGN APPROACH ]</span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
               <SplitTextReveal text="From Concept to Creation" />
             </h2>
@@ -221,11 +221,11 @@ export const Projects: React.FC = () => {
       <SectionDivider />
 
       {/* 4. PROJECT HIGHLIGHTS */}
-      <section className="relative py-20 bg-[#f7f4ef] text-black">
+      <section className="relative py-14 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 text-center flex flex-col items-center gap-4">
-          <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#5e4028]/75 font-mono">[ THE HIGHLIGHTS ]</span>
-          <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-[#5e4028]">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 lg:text-center text-start flex flex-col lg:items-center items-start gap-4">
+          <span className="text-xs uppercase tracking-[0.25em] font-semibold text-neutral-400 font-mono">[ THE HIGHLIGHTS ]</span>
+          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028]">
             PROJECT HIGHLIGHTS
           </h2>
           <p className="text-neutral-600 text-base md:text-lg leading-relaxed max-w-3xl font-medium mt-2">
@@ -233,15 +233,14 @@ export const Projects: React.FC = () => {
           </p>
         </div>
       </section>
-      <SectionDivider />
 
       {/* 5. PROJECTS GRID (WHITE BACKGROUND) */}
-      <section className="relative py-14 bg-[#f7f4ef] text-[#5e4028]">
+      <section className="relative pb-14 bg-[#f7f4ef] text-[#5e4028]">
         {/* Background Grid Lines */}
         <GridLines theme="light" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-x-12 md:gap-y-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-12 md:gap-y-24">
             {projects.map((project, index) => {
               const isEven = index % 2 === 0;
               return (
@@ -284,7 +283,7 @@ export const Projects: React.FC = () => {
                   </div>
 
                   {/* Text Info */}
-                  <div className="flex justify-between items-start mt-2">
+                  <div className="flex justify-between items-start">
                     <div>
                       <h3 className="text-2xl font-bold tracking-tight uppercase text-[#5e4028] group-hover:text-[#5e4028]/80 transition-colors">
                         {project.title}
