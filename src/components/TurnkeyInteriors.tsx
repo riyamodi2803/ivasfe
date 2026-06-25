@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const TurnkeyInteriors: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391198/turnkeyhero_zgqzkc.webp"
       bgImageAlt="Complete luxury home turnkey interior styling project execution"
       heroTitle={
         <>
@@ -18,7 +18,7 @@ export const TurnkeyInteriors: React.FC = () => {
       aboutTitle="One Team, One Vision"
       aboutDesc1="Many homeowners hire different vendors for different rooms, which can lead to inconsistent designs, coordination challenges, delays, and unexpected costs. With our turnkey interior solutions, one team handles everything—from design and material selection to execution and final handover—while keeping your budget, quality, and timelines in mind. The result is a seamless experience and a home where every space feels perfectly connected."
       aboutDesc2="We coordinate all trades, schedules, deliveries, and detailing so that your project stays perfectly synchronized."
-      aboutImage="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391191/turnkeyabout_notav8.webp"
       aboutImageAlt="Hassle free turnkey interiors execution"
       philosophyTitle="We Handle Everything, So You Don't Have To"
       philosophyDesc="Instead of coordinating separate teams for your living room, kitchen, bedroom, furniture, and pooja space, let one experienced team manage it all. This ensures consistent design, better quality control, smoother execution, and efficient budget management. You focus on your vision—we handle the rest."
@@ -72,7 +72,11 @@ export const TurnkeyInteriors: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391195/turnkeyfeatures1_biqziz.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391196/turnkeyfeatures2_olxbgz.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391197/turnkeyfeatures3_rgdpyw.webp"
+      ]}
       featuresImageAlt="Expert engineers executing structural supervision work"
       benefits={[
         "End-to-End Project Management",
@@ -82,7 +86,11 @@ export const TurnkeyInteriors: React.FC = () => {
         "On-Time Delivery",
         "Hassle-Free Experience"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391192/turnkeybenefits1_mctimj.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391193/turnkeybenefits2_dyvdvp.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391194/turnkeybenefits3_ovvhf9.webp"
+      ]}
       benefitsImageAlt="Premium custom furniture installation representing turnkey delivery"
     />
   );

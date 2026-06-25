@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const LivingRoomDesign: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391043/livinghero_xnrzzt.webp"
       bgImageAlt="Warm modern family living room design representing cozy inviting spaces"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const LivingRoomDesign: React.FC = () => {
       aboutTitle="Designed to Make Everyone Feel Welcome"
       aboutDesc1="Your living room creates the first impression of your home. It's the space where guests are welcomed, families spend quality time together, and special moments are shared. A thoughtfully designed living room should feel so comfortable and inviting that guests naturally want to stay longer, enjoy conversations, and leave with compliments about your beautiful home."
       aboutDesc2="From stylish furniture and feature walls to lighting, décor, and smart layouts, every detail is designed to create a lasting impression."
-      aboutImage="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391038/livingabout_q3m7v5.webp"
       aboutImageAlt="Expert living room layout designs with TV units and custom walls"
       philosophyTag="[ THE LIFESTYLE ]"
       philosophyTitle="A Space People Love Spending Time In"
@@ -79,7 +79,11 @@ export const LivingRoomDesign: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391040/livingfeatures1_dilxyq.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391041/livingfeatures2_j9zd2z.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391042/livingfeatures3_zna4wx.webp"
+      ]}
       featuresImageAlt="Living room TV unit setup and modern feature wall decoration"
       benefits={[
         "Personalized Living Room Design",
@@ -89,7 +93,11 @@ export const LivingRoomDesign: React.FC = () => {
         "Elegant Lighting Design",
         "Premium Finishes & Décor"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391038/livingbenefits1_pnpf7l.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391040/livingbenefits2_cvay85.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391040/livingbenefits3_fomamw.webp"
+      ]}
       benefitsImageAlt="Comfortable family lounge environment representing living room benefits"
     />
   );

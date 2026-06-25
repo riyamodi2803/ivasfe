@@ -31,7 +31,9 @@ export const Hero: React.FC<HeroProps> = ({
   children,
 }) => {
   return (
-    <section className={`relative w-full ${heightClass} flex flex-col justify-end bg-black text-white overflow-hidden`}>
+    <section
+      className={`relative w-full ${heightClass} flex flex-col justify-end bg-black text-white overflow-hidden`}
+    >
       {/* Background Grid Lines */}
       <GridLines theme="dark" />
 
@@ -88,11 +90,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               )}
             </div>
-            {bottomNode && (
-              <div className="pt-8 md:pl-10">
-                {bottomNode}
-              </div>
-            )}
+            {bottomNode && <div className="pt-8 md:pl-10">{bottomNode}</div>}
             {children}
           </div>
         ) : (

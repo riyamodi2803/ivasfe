@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const OfficeSolutions: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391129/officehero_rueyfr.webp"
       bgImageAlt="Modern commercial office workspace interior layout design"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const OfficeSolutions: React.FC = () => {
       aboutTitle="Designed for Productivity & Professional Growth"
       aboutDesc1="Your office is often the first place where clients experience your business. A thoughtfully designed reception area builds trust, organized workstations improve focus, comfortable meeting rooms encourage collaboration, and well-planned spaces help teams work more efficiently."
       aboutDesc2="Whether it's a startup office, corporate workspace, or co-working environment, we create interiors that support productivity while leaving a lasting impression."
-      aboutImage="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391123/officeabout_xofvxn.webp"
       aboutImageAlt="Professional office design and corporate interiors"
       philosophyTag="[ THE INSPIRATION ]"
       philosophyTitle="A Workspace That Inspires Success"
@@ -76,7 +76,11 @@ export const OfficeSolutions: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391126/officefeatures1_jovhoj.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391127/officefeatures2_vcsf3f.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391128/officefeatures3_gffjkj.webp"
+      ]}
       featuresImageAlt="Modern office team workstation and glass meeting rooms layout"
       benefits={[
         "Professional First Impression",
@@ -86,7 +90,11 @@ export const OfficeSolutions: React.FC = () => {
         "Brand-Focused Design",
         "End-to-End Execution"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391124/officebenefits1_mtwx9x.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391124/officebenefits2_r6e03s.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391126/officebenefits3_or7ayx.webp"
+      ]}
       benefitsImageAlt="Productive collaborative office environment representing solution benefits"
     />
   );

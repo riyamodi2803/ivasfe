@@ -51,9 +51,9 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
         {words.map((word, idx) => (
           <span
             key={idx}
-            className="inline-block overflow-hidden mr-[0.22em] py-[0.05em] my-[-0.05em]"
+            className="inline-block overflow-hidden mr-[0.07em] py-[0.05em] my-[-0.05em]"
           >
-            <motion.span variants={wordVariants} className="inline-block">
+            <motion.span variants={wordVariants} className="inline-block pr-[0.15em]">
               {word}
             </motion.span>
           </span>

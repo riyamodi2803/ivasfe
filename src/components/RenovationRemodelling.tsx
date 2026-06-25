@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const RenovationRemodelling: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391151/renovationhero_loyttj.webp"
       bgImageAlt="Modern residential renovation makeover showing new home upgrades"
       heroTitle={
         <>
@@ -18,7 +18,7 @@ export const RenovationRemodelling: React.FC = () => {
       aboutTitle="Give Your Space a New Life"
       aboutDesc1="Sometimes you don't need a new home—you just need a better version of your current one. Whether it's an old kitchen that feels cramped, a living room that looks outdated, a bedroom that lacks storage, or an office that no longer supports your workflow, renovation can completely transform the way you experience your space. We upgrade interiors while keeping your budget, lifestyle, and future needs in mind."
       aboutDesc2="Our upgrades optimize layouts and incorporate modern smart-home storage solutions seamlessly."
-      aboutImage="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391145/renovationabout_x6r5lv.webp"
       aboutImageAlt="Professional remodeling design updates"
       philosophyTitle="Keep the Memories, Upgrade the Experience"
       philosophyDesc="Your home may hold years of memories, but that doesn't mean you have to live with outdated designs. Imagine walking into your renovated home and feeling like you've moved into a brand-new space. From modern kitchens and stylish living rooms to upgraded bedrooms and functional workspaces, we help transform existing spaces into environments you'll love for years to come."
@@ -76,7 +76,11 @@ export const RenovationRemodelling: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391149/renovationfeature1_vyh8u3.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391150/renovationfeature2_iq6sxh.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391151/renovationfeature3_loouqk.webp"
+      ]}
       featuresImageAlt="Active construction remodeling work upgrading home ceilings and walls"
       benefits={[
         "Modern Space Transformation",
@@ -86,7 +90,11 @@ export const RenovationRemodelling: React.FC = () => {
         "Updated Materials & Finishes",
         "Hassle-Free Renovation"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391145/renovationbenefits1_qmlqry.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391146/renovationbenefits2_pbj5ub.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391148/renovationbenefits3_oodlas.webp"
+      ]}
       benefitsImageAlt="Beautiful newly renovated living room space representing property value benefits"
     />
   );

@@ -40,6 +40,11 @@ html, body {
   color: transparent;
 }
 
+.text-stroke-brand {
+  -webkit-text-stroke: 1.2px rgba(94, 64, 40, 0.45);
+  color: transparent;
+}
+
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }

@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const BedroomDesign: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390980/bedroomhero_apvwcc.webp"
       bgImageAlt="Luxury master bedroom interior layout design"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const BedroomDesign: React.FC = () => {
       aboutTitle="Designed for Rest, Comfort & Everyday Living"
       aboutDesc1="After 5–6 days of traveling and staying in different places, coming back to your own bedroom should feel just as special. It should instantly make you feel relaxed, comfortable, and at home."
       aboutDesc2="From cozy bed designs and spacious wardrobes to calming colours, smart storage, perfect lighting, study spaces, and personalized furniture, every detail is thoughtfully designed to create a bedroom you'll always love coming back to."
-      aboutImage="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390976/bedroomabout_jnglmd.webp"
       aboutImageAlt="Expert master bedroom layout"
       philosophyTag="[ PERSONALIZED SANCTUARY ]"
       philosophyTitle="A Space That Helps You Unwind"
@@ -79,7 +79,11 @@ export const BedroomDesign: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390978/bedroomfeatures1_fjb6mb.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390978/bedroomfeatures2_whiedq.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390979/bedroomfeatures3_bn7fpr.webp"
+      ]}
       featuresImageAlt="Modern bedroom wardrobe details and custom layout elements"
       benefits={[
         "Personalized Bedroom Design",
@@ -89,7 +93,11 @@ export const BedroomDesign: React.FC = () => {
         "Premium Finishes & Materials",
         "Relaxing Atmosphere"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390976/bedroombenefits1_ev3rah.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390977/bedroombenefits2_chnrja.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390977/bedroombenefits3_gdh6da.webp"
+      ]}
       benefitsImageAlt="Relaxing master bedroom cozy bed and lighting layout"
     />
   );

@@ -1,84 +1,29 @@
-"use client";
-
 import React from "react";
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { HomeHero } from "@/components/HomeHero";
-import { AboutSnippet } from "@/components/AboutSnippet";
-import { StatsGrid } from "@/components/StatsGrid";
-import { WhyChooseUs } from "@/components/WhyChooseUs";
-import { ServicesSection } from "@/components/ServicesSection";
-import { WorkingProcess } from "@/components/WorkingProcess";
-import { PortfolioSection } from "@/components/PortfolioSection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { FaqsSection } from "@/components/FaqsSection";
-import { CTASection } from "@/components/CTASection";
-import { ScrollingMarquee } from "@/components/ScrollingMarquee";
-import { SectionDivider } from "@/components/SectionDivider";
+import type { Metadata } from "next";
+import { HomePageClient } from "@/components/HomePageClient";
+
+export const metadata: Metadata = {
+  title: "IVAS | Modern Interior Design & Architecture Studio",
+  description: "IVAS designs premium, functional, and aesthetic residential, commercial, and turnkey spaces. Explore our projects and transform your space today.",
+  keywords: [
+    "interior design",
+    "architecture",
+    "residential design",
+    "commercial interiors",
+    "modular kitchen",
+    "luxury villa",
+    "turnkey interiors",
+    "IVAS",
+    "Ahmedabad"
+  ],
+  openGraph: {
+    title: "IVAS | Modern Interior Design & Architecture Studio",
+    description: "IVAS designs premium, functional, and aesthetic residential, commercial, and turnkey spaces. Explore our projects and transform your space today.",
+    type: "website",
+    url: "https://ivas.co.in", // Placeholder or dynamic if needed
+  }
+};
 
 export default function RootPage() {
-  const router = useRouter();
-
-  const handlePageChange = (pageId: string) => {
-    if (pageId === "home") {
-      router.push("/");
-    } else if (pageId === "contact") {
-      router.push("/contact");
-    } else {
-      router.push(`/${pageId}`);
-    }
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="w-full bg-[#f7f4ef] font-sans"
-    >
-      {/* 1. Hero Cover */}
-      <HomeHero onPageChange={handlePageChange} />
-      <SectionDivider />
-
-      {/* 2. Who We Are */}
-      <AboutSnippet onPageChange={handlePageChange} />
-      <SectionDivider />
-
-      {/* 3. Performance Metrics */}
-      <StatsGrid />
-      <SectionDivider />
-
-      {/* 4. Why Choose Us */}
-      <WhyChooseUs />
-      <SectionDivider />
-
-      {/* 5. Our Services list */}
-      <ServicesSection />
-      <SectionDivider />
-
-      {/* 6. Execution Stages */}
-      <WorkingProcess />
-      <SectionDivider />
-
-      {/* 7. Gallery showcases */}
-      <PortfolioSection onPageChange={handlePageChange} />
-      <SectionDivider />
-
-      {/* 8. Customer reviews */}
-      <TestimonialsSection />
-      <SectionDivider />
-
-      {/* 9. FAQs section */}
-      <FaqsSection />
-      <SectionDivider />
-
-      {/* 10. CTA section */}
-      <CTASection />
-      <SectionDivider />
-
-      {/* 11. Page ticker marquee */}
-      <ScrollingMarquee />
-    </motion.div>
-  );
+  return <HomePageClient />;
 }

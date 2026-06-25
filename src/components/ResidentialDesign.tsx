@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const ResidentialDesign: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391175/residentialhero_bgz1qs.webp"
       bgImageAlt="Modern villa interior living area represent residential architecture excellence"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const ResidentialDesign: React.FC = () => {
       aboutTitle="Designed for Comfortable Everyday Living"
       aboutDesc1="From welcoming living rooms and relaxing bedrooms to functional kitchens, elegant dining areas, modern bathrooms, customized furniture, thoughtful lighting, balanced color schemes, and smart space planning, we design every corner of your home to create a seamless and enjoyable living experience."
       aboutDesc2=""
-      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391170/residentialabout_ezsacl.webp"
       aboutImageAlt="Living room interior design representing comfortable everyday living"
       philosophyTag="[ SPACES CRAFTED FOR YOU ]"
       philosophyTitle="Spaces Crafted Around Your Lifestyle"
@@ -74,7 +74,11 @@ export const ResidentialDesign: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391172/residentialfeatures1_m0aq2w.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391173/residentialfeatures2_otvxbo.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391174/residentialfeatures3_lrh9is.webp"
+      ]}
       featuresImageAlt="Beautiful residential interior living space showcase"
       benefits={[
         "Personalized Home Design",
@@ -87,7 +91,11 @@ export const ResidentialDesign: React.FC = () => {
         "Bespoke Furniture Solutions",
         "Quality & Durability Assurance"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391168/resedentialbenefits1_lmgyy1.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391171/residentialbenefits2_xo37k0.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391169/resedentialbenefits3_isvsgi.webp"
+      ]}
       benefitsImageAlt="Cozy residential dining layout representing quality design benefits"
     />
   );

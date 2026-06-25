@@ -351,7 +351,7 @@ export const ContactPage: React.FC = () => {
     <div className="w-full bg-[#f7f4ef] font-sans overflow-x-clip">
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
-        backgroundImage="/hero_bg_1779281491581.png"
+        backgroundImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390901/contact_hero_ilwbg2.webp"
         imageAlt="Architectural planning mockup landscape"
         subtitle="CONNECT WITH US"
         titleNode={

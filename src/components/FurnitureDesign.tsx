@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const FurnitureDesign: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391018/furniturehero_uxukz4.webp"
       bgImageAlt="Modern premium custom wood furniture design layout"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const FurnitureDesign: React.FC = () => {
       aboutTitle="Furniture That Defines Your Space"
       aboutDesc1="When someone walks into your home, one of the first things they notice is the furniture. A beautifully designed sofa, an elegant dining table, a stylish TV unit, or a well-crafted wardrobe instantly tells a story about your home and lifestyle. The right furniture not only makes a space look attractive but also improves comfort, organization, and everyday living."
       aboutDesc2="Whether it's for your home or office, we create furniture that complements your interiors while making every space more functional and inviting."
-      aboutImage="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391013/furnitureabout_omviwi.webp"
       aboutImageAlt="Premium bespoke wood furniture designed to fit perfectly"
       philosophyTag="[ THE BESPOKE FIT ]"
       philosophyTitle="Designed Around the Way You Live"
@@ -97,7 +97,11 @@ export const FurnitureDesign: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391015/furniturefeatures1_ky1ixk.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391018/furniturefeatures2_fcppou.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391018/furniturefeatures3_qsem5w.webp"
+      ]}
       featuresImageAlt="Custom wooden shelves and furniture dresser detailing"
       benefits={[
         "Custom-Made Furniture",
@@ -107,7 +111,11 @@ export const FurnitureDesign: React.FC = () => {
         "Perfect Fit for Your Space",
         "Modern & Timeless Aesthetics"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391014/furniturebenefits1_otsg15.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391014/furniturebenefits2_o0hu8g.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391015/furniturebenefits3_kknfbr.webp"
+      ]}
       benefitsImageAlt="Premium custom sofa fitting in modern home interiors represent aesthetics benefits"
     />
   );

@@ -32,9 +32,9 @@ export const WhyChooseUs: React.FC = () => {
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">
             [ WHY CHOOSE US ]
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight text-neutral-450">
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase leading-none text-neutral-450">
             <SplitTextReveal text="Why Clients Trust" mode="letter-stagger" />{" "}
-            <span className="text-stroke-brand inline-block">
+            <span className="inline-block">
               <SplitTextReveal text="IVAS INTERIORS" mode="letter-stagger" delay={0.15} />
             </span>
           </h2>
@@ -48,7 +48,7 @@ export const WhyChooseUs: React.FC = () => {
           {/* Left: Image */}
           <div className="lg:col-span-5 relative aspect-video lg:aspect-auto lg:min-h-full overflow-hidden border border-[#5e4028]/10 rounded-3xl w-full shadow-lg group cursor-pointer">
             <Image
-              src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp"
+              src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390866/whychooseus_fer1d6.webp"
               alt="Modern studio presentation"
               fill
               sizes="(max-width: 1024px) 100vw, 450px"

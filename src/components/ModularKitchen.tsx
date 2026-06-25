@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const ModularKitchen: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391066/kitchenhero_zryhwi.webp"
       bgImageAlt="Modern modular kitchen design layout"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const ModularKitchen: React.FC = () => {
       aboutTitle="Designed Around Your Daily Routine"
       aboutDesc1="After a long day at work, the last thing anyone wants is a cluttered and difficult-to-manage kitchen. Imagine coming home, walking into a beautifully organized kitchen, and finding everything exactly where it should be."
       aboutDesc2="From base cabinets and wall cabinets to pantry units, countertops, appliance spaces, and smart storage solutions, every element is thoughtfully designed to make cooking faster, easier, and more enjoyable."
-      aboutImage="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391060/kitchenabout_xthxoo.webp"
       aboutImageAlt="Expert modular kitchen layouts with smart storage"
       philosophyTag="[ THE EXPERIENCE ]"
       philosophyTitle="A Kitchen You'll Love Spending Time In"
@@ -78,7 +78,11 @@ export const ModularKitchen: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1556909212-d5b604d7c527?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391063/kitchenfeatures1_vojmle.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391064/kitchenfeatures2_voov2q.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391065/kitchenfeatures3_r2t1uh.webp"
+      ]}
       featuresImageAlt="Modular kitchen cabinet organizer drawers and hardware features"
       benefits={[
         "Smart Storage Solutions",
@@ -88,7 +92,11 @@ export const ModularKitchen: React.FC = () => {
         "Premium Finishes",
         "Easy Maintenance"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391061/kitchenbenefits1_tl6pht.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391062/kitchenbenefits2_h6aiuz.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782391062/kitchenbenefits3_au3m5t.webp"
+      ]}
       benefitsImageAlt="Cooking experience in a beautifully finished modular kitchen"
     />
   );

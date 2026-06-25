@@ -16,70 +16,70 @@ export const ServicesSection: React.FC = () => {
     {
       title: "Residential Design",
       category: "Bespoke Living",
-      price: "$1,499+",
+      focus: "BESPOKE",
       image:
         "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Commercial Space",
       category: "Office & Retail",
-      price: "$2,499+",
+      focus: "STRATEGIC",
       image:
         "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Modular Kitchen",
       category: "Smart Cooking",
-      price: "$999+",
+      focus: "PRECISION",
       image:
         "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Bedroom Design",
       category: "Suites & Textures",
-      price: "$799+",
+      focus: "SERENE",
       image:
         "https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Living Room",
       category: "Lounge & Comfort",
-      price: "$899+",
+      focus: "CONTEMPORARY",
       image:
         "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Office Solutions",
       category: "Workspaces",
-      price: "$1,899+",
+      focus: "PRODUCTIVE",
       image:
         "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Furniture Design",
       category: "Custom Woodwork",
-      price: "$499+",
+      focus: "ARTISANAL",
       image:
         "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "3D Visualization",
       category: "Virtual Renders",
-      price: "$299+",
+      focus: "HYPER-REAL",
       image:
         "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Turnkey Interiors",
       category: "Full Execution",
-      price: "$4,999+",
+      focus: "END-TO-END",
       image:
         "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=600&auto=format&fit=crop",
     },
     {
       title: "Renovation & Remodelling",
       category: "Makeovers",
-      price: "$3,499+",
+      focus: "REIMAGINED",
       image:
         "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=600&auto=format&fit=crop",
     },
@@ -258,7 +258,7 @@ export const ServicesSection: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Row 2: Title & Price */}
+                        {/* Row 2: Title & Focus Tag */}
                         <div className="flex justify-between items-center p-3 relative bg-white">
                           {/* Decorative Corner Squares */}
                           <div className="absolute top-1 right-1 w-1 h-1 bg-[#5e4028]/30 rounded-xs" />
@@ -267,8 +267,8 @@ export const ServicesSection: React.FC = () => {
                           <span className="text-xs font-black uppercase tracking-tight text-[#5e4028]">
                             {srv.title}
                           </span>
-                          <span className="text-xs font-bold tracking-wider text-[#5e4028]/90">
-                            {srv.price}
+                          <span className="text-[10px] font-bold tracking-wider text-[#5e4028]/50 uppercase">
+                            {srv.focus}
                           </span>
                         </div>
                       </div>

@@ -31,7 +31,8 @@ export const Projects: React.FC = () => {
       title: "DAYASAGAR AURA",
       category: "INTERIOR ARCHITECTURE",
       location: "NIKOL, AHMEDABAD",
-      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
+      image:
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
       images: [
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/2_ykcj8h.webp",
@@ -45,28 +46,30 @@ export const Projects: React.FC = () => {
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687111/10_ecwddu.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687111/11_aru00q.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/12_bsoj2l.webp",
-        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/13_eegy8y.webp"
-      ]
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/13_eegy8y.webp",
+      ],
     },
     {
       title: "SKYLEAF",
       category: "INTERIOR ARCHITECTURE",
       location: "VAISHNODEVI, AHMEDABAD",
-      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
+      image:
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
       images: [
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687220/sky2_flotva.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky3_tv1jkw.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky4_nv3fdk.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky5_phc5ur.webp",
-        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687220/sky6_q8yi42.webp"
-      ]
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687220/sky6_q8yi42.webp",
+      ],
     },
     {
       title: "PRIVATE VILLA",
       category: "INTERIOR ARCHITECTURE",
       location: "AMIPURA, MEHSANA",
-      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
+      image:
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
       images: [
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa2_bcvrtj.webp",
@@ -75,9 +78,9 @@ export const Projects: React.FC = () => {
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711140/villa5_tsvfxg.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711140/villa6_nzfclf.webp",
         "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711140/villa7_spqja6.webp",
-        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711141/villa8_yptddl.webp"
-      ]
-    }
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711141/villa8_yptddl.webp",
+      ],
+    },
   ];
 
   // Keyboard navigation
@@ -87,7 +90,11 @@ export const Projects: React.FC = () => {
       if (e.key === "ArrowRight") {
         setCurrentImageIdx((prev) => (prev + 1) % activeProject.images.length);
       } else if (e.key === "ArrowLeft") {
-        setCurrentImageIdx((prev) => (prev - 1 + activeProject.images.length) % activeProject.images.length);
+        setCurrentImageIdx(
+          (prev) =>
+            (prev - 1 + activeProject.images.length) %
+            activeProject.images.length,
+        );
       } else if (e.key === "Escape") {
         setActiveProject(null);
       }
@@ -105,7 +112,10 @@ export const Projects: React.FC = () => {
   const handlePrevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!activeProject) return;
-    setCurrentImageIdx((prev) => (prev - 1 + activeProject.images.length) % activeProject.images.length);
+    setCurrentImageIdx(
+      (prev) =>
+        (prev - 1 + activeProject.images.length) % activeProject.images.length,
+    );
   };
 
   const handleProjectClick = (project: Project) => {
@@ -123,24 +133,33 @@ export const Projects: React.FC = () => {
     >
       {/* 1. HERO SECTION (DARK BACKGROUND) */}
       <Hero
-        backgroundImage="/concrete_stairs_1779281572692.png"
+        backgroundImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390921/project_hero_kighne.webp"
         imageAlt="Concrete pavilion architectural stairs background"
-        subtitle="OUR PORTFOLIO"
+        subtitle="OUR PROJECTS"
         titleNode={
           <>
             PROJECTS THAT SHOW <br />
-            <span className="text-stroke text-white font-normal italic">EXCELLENCE</span>
+            <span className="text-stroke text-white font-normal italic">
+              EXCELLENCE
+            </span>
           </>
         }
         description="Browse our curated collection of architectural achievements, bespoke interior modules, and modern structural designs."
         rightNode={
           <div className="hidden md:flex flex-col items-end border-r border-white/20 pr-10 pb-4 h-[200px] justify-between relative">
-            <span className="text-white text-[10px] uppercase tracking-widest font-mono">[WORKS]</span>
-            <span className="text-white text-[10px] uppercase tracking-widest font-mono absolute bottom-0 right-8 translate-y-full -rotate-90 origin-bottom-right whitespace-nowrap">SCROLL DOWN</span>
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono">
+              [WORKS]
+            </span>
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono absolute bottom-0 right-8 translate-y-full -rotate-90 origin-bottom-right whitespace-nowrap">
+              SCROLL DOWN
+            </span>
           </div>
         }
         bottomNode={
-          <HoverButton text="Get Consultation" onClick={() => router.push("/contact")} />
+          <HoverButton
+            text="Get Consultation"
+            onClick={() => router.push("/contact")}
+          />
         }
       />
       <SectionDivider />
@@ -158,7 +177,7 @@ export const Projects: React.FC = () => {
             className="lg:col-span-6 order-2 lg:order-1 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group"
           >
             <Image
-              src="/story_behind_space.png"
+              src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390921/ourvision_olnqr3.webp"
               alt="Luxurious open plan home interior space representing the story behind the design"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -175,17 +194,22 @@ export const Projects: React.FC = () => {
             className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">[ UNDERSTANDING THE VISION ]</span>
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">
+                [ UNDERSTANDING THE VISION ]
+              </span>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
                 The Story Behind This Space
               </h2>
             </div>
-            
+
             <p className="text-neutral-700 text-lg leading-relaxed font-normal">
-              The homeowners wanted a home that felt spacious, peaceful, and welcoming.
+              The homeowners wanted a home that felt spacious, peaceful, and
+              welcoming.
             </p>
             <p className="text-neutral-700 text-lg leading-relaxed font-normal">
-              From a functional kitchen where cooking feels enjoyable to comfortable bedrooms and dedicated spaces for family time, every requirement was carefully considered during the design journey.
+              From a functional kitchen where cooking feels enjoyable to
+              comfortable bedrooms and dedicated spaces for family time, every
+              requirement was carefully considered during the design journey.
             </p>
           </motion.div>
         </div>
@@ -204,14 +228,16 @@ export const Projects: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-4"
           >
-            <span className="text-xs self-start lg:self-center uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">[ THE DESIGN APPROACH ]</span>
+            <span className="text-xs self-start lg:self-center uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">
+              [ THE DESIGN APPROACH ]
+            </span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
               <SplitTextReveal text="From Concept to Creation" />
             </h2>
           </motion.div>
 
           <p className="text-lg md:text-2xl font-light leading-relaxed max-w-4xl text-[#f7f4ef]/90 italic font-serif">
-            <SplitTextReveal 
+            <SplitTextReveal
               text={`"A home should work around the people who live in it. That's why every room was designed with purpose—from creating a living room where families can gather, to planning bedrooms that suit individual needs, and ensuring the kitchen feels organized, efficient, and enjoyable to spend time in. Vastu principles, smart storage, natural lighting, and modern finishes were thoughtfully integrated throughout the home."`}
               delay={0.15}
             />
@@ -224,12 +250,16 @@ export const Projects: React.FC = () => {
       <section className="relative py-14 bg-[#f7f4ef] text-black">
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 lg:text-center text-start flex flex-col lg:items-center items-start gap-4">
-          <span className="text-xs uppercase tracking-[0.25em] font-semibold text-neutral-400 font-mono">[ THE HIGHLIGHTS ]</span>
+          <span className="text-xs uppercase tracking-[0.25em] font-semibold text-neutral-400 font-mono">
+            [ THE HIGHLIGHTS ]
+          </span>
           <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028]">
             PROJECT HIGHLIGHTS
           </h2>
           <p className="text-neutral-600 text-base md:text-lg leading-relaxed max-w-3xl font-medium mt-2">
-            A perfect blend of Vastu-inspired planning, smart functionality, and modern aesthetics, creating a home that feels comfortable, practical, and truly personal.
+            A perfect blend of Vastu-inspired planning, smart functionality, and
+            modern aesthetics, creating a home that feels comfortable,
+            practical, and truly personal.
           </p>
         </div>
       </section>
@@ -249,7 +279,10 @@ export const Projects: React.FC = () => {
                   initial={{ y: 80, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}
                   viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] as const }}
+                  transition={{
+                    duration: 0.8,
+                    ease: [0.25, 1, 0.5, 1] as const,
+                  }}
                   onClick={() => handleProjectClick(project)}
                   className={`group flex flex-col gap-4 cursor-pointer ${
                     !isEven ? "md:mt-24" : ""
@@ -332,8 +365,8 @@ export const Projects: React.FC = () => {
               </button>
 
               {/* Main Image Container */}
-              <div 
-                onClick={(e) => e.stopPropagation()} 
+              <div
+                onClick={(e) => e.stopPropagation()}
                 className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/10"
               >
                 <motion.div
@@ -380,8 +413,8 @@ export const Projects: React.FC = () => {
             </div>
 
             {/* Bottom Mini Thumbnails indicator */}
-            <div 
-              onClick={(e) => e.stopPropagation()} 
+            <div
+              onClick={(e) => e.stopPropagation()}
               className="mt-6 flex gap-2 max-w-full overflow-x-auto px-4 py-2 scrollbar-none"
             >
               {activeProject.images.map((img: string, idx: number) => (
@@ -389,8 +422,8 @@ export const Projects: React.FC = () => {
                   key={idx}
                   onClick={() => setCurrentImageIdx(idx)}
                   className={`relative w-12 aspect-16/10 rounded-lg overflow-hidden border transition-all duration-300 shrink-0 cursor-pointer ${
-                    currentImageIdx === idx 
-                      ? "border-white scale-110 shadow-lg ring-2 ring-white/20" 
+                    currentImageIdx === idx
+                      ? "border-white scale-110 shadow-lg ring-2 ring-white/20"
                       : "border-white/20 opacity-50 hover:opacity-85"
                   }`}
                 >

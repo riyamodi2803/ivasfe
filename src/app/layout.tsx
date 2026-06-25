@@ -15,13 +15,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "IVAS | We Shape Spaces for Tomorrow",
-  description: "High-fidelity premium architecture and interior design portfolio.",
+  description: "High-fidelity premium architecture and interior design projects.",
   icons: {
     icon: "/logo.png",
   },
   openGraph: {
     title: "IVAS | We Shape Spaces for Tomorrow",
-    description: "High-fidelity premium architecture and interior design portfolio.",
+    description: "High-fidelity premium architecture and interior design projects.",
     images: [
       {
         url: "/logo.png",

@@ -24,23 +24,26 @@ export const About: React.FC = () => {
     >
       {/* 1. HERO SECTION (SECTION 1) */}
       <Hero
-        backgroundImage="/hero_bg_1779281491581.png"
+        backgroundImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390885/abouthero_nhla8z.webp"
         imageAlt="Architecture House in Forest"
         subtitle="IVAS INTERIORS"
-        titleNode={
-          <>
-            About IVAS
-          </>
-        }
-        description="When you come home after a long day, your space should make you feel relaxed, comfortable, and at peace. And when you walk into your kitchen after work, it should feel organized, welcoming, and effortless to use."
+        titleNode={<>About IVAS</>}
+        description="When you come home after a long day, your space should make you feel relaxed, comfortable, and at peace."
         rightNode={
           <div className="hidden md:flex flex-col items-end border-r border-white/20 pr-10 pb-4 h-[200px] justify-between relative">
-            <span className="text-white text-[10px] uppercase tracking-widest font-mono">[2026]</span>
-            <span className="text-white text-[10px] uppercase tracking-widest font-mono absolute bottom-0 right-8 translate-y-full -rotate-90 origin-bottom-right whitespace-nowrap">SCROLL DOWN</span>
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono">
+              [2026]
+            </span>
+            <span className="text-white text-[10px] uppercase tracking-widest font-mono absolute bottom-0 right-8 translate-y-full -rotate-90 origin-bottom-right whitespace-nowrap">
+              SCROLL DOWN
+            </span>
           </div>
         }
         bottomNode={
-          <HoverButton text="Get Consultation" onClick={() => router.push("/contact")} />
+          <HoverButton
+            text="Get Consultation"
+            onClick={() => router.push("/contact")}
+          />
         }
       />
 
@@ -56,7 +59,7 @@ export const About: React.FC = () => {
             className="lg:col-span-6 order-2 lg:order-1 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
           >
             <Image
-              src="/how_it_started.png"
+              src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390885/ourstory_uarxvy.webp"
               alt="Designer working at workspace with blueprints"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -81,29 +84,37 @@ export const About: React.FC = () => {
             className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono"> [ OUR STORY ]</span>
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">
+                {" "}
+                [ OUR STORY ]
+              </span>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
                 A Simple Thought, <br /> A Creative Journey
               </h2>
             </div>
-            
+
             <div className="text-neutral-700 text-base md:text-lg leading-relaxed flex flex-col gap-4 font-normal">
               <p>
-                One day, while observing different spaces, a simple thought came to mind — why do some interiors instantly feel inspiring and comfortable while others don&apos;t?
+                One day, while observing different spaces, a simple thought came
+                to mind — why do some interiors instantly feel inspiring and
+                comfortable while others don&apos;t?
               </p>
               <p>
-                That curiosity turned into a passion for creating spaces that blend beauty, functionality, and personality. What started as an idea soon evolved into IVAS INTERIORS, with a vision to transform ordinary spaces into extraordinary experiences through thoughtful design and quality craftsmanship.
+                That curiosity turned into a passion for creating spaces that
+                blend beauty, functionality, and personality. What started as an
+                idea soon evolved into IVAS INTERIORS, with a vision to
+                transform ordinary spaces into extraordinary experiences through
+                thoughtful design and quality craftsmanship.
               </p>
               <p className="text-neutral-600 font-medium">
-                Today, we continue to create interiors that reflect the people who live and work in them.
+                Today, we continue to create interiors that reflect the people
+                who live and work in them.
               </p>
             </div>
           </motion.div>
         </div>
       </section>
       <SectionDivider />
-
-      
 
       {/* 4. SECTION 4 — WHAT WE BELIEVE */}
       <section className="relative py-14 bg-[#5e4028] text-[#f7f4ef] overflow-hidden">
@@ -117,14 +128,16 @@ export const About: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-4"
           >
-            <span className="text-xs self-start lg:self-center uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">[ OUR PHILOSOPHY ]</span>
+            <span className="text-xs self-start lg:self-center uppercase tracking-[0.3em] font-semibold text-neutral-400 font-mono">
+              [ OUR PHILOSOPHY ]
+            </span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#f7f4ef]">
               <SplitTextReveal text="What We Believe" mode="letter-stagger" />
             </h2>
           </motion.div>
 
           <p className="text-xl md:text-3xl font-light leading-relaxed max-w-4xl text-[#f7f4ef]/90 italic font-serif">
-            <SplitTextReveal 
+            <SplitTextReveal
               text={`"We believe your home should always feel special. Even after traveling and experiencing new places, coming back home should feel just as comforting, inspiring, and enjoyable. Great design isn't just about looks—it's about creating a space you love living in every day."`}
               delay={0.15}
               mode="blur-up"
@@ -146,17 +159,23 @@ export const About: React.FC = () => {
             className="lg:col-span-6 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">[ OUR APPROACH ]</span>
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">
+                [ OUR APPROACH ]
+              </span>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028] leading-tight">
                 From Vision to Reality
               </h2>
             </div>
-            
+
             <p className="text-neutral-700 text-lg leading-relaxed font-normal">
-              Your home is where life happens—from relaxing in the living room with family to starting your day in the kitchen and finding peace in your pooja space.
+              Your home is where life happens—from relaxing in the living room
+              with family to starting your day in the kitchen and finding peace
+              in your pooja space.
             </p>
             <p className="text-neutral-700 text-lg leading-relaxed font-normal">
-              That&apos;s why we thoughtfully design every corner of your home to feel comfortable, beautiful, and perfectly suited to your everyday lifestyle.
+              That&apos;s why we thoughtfully design every corner of your home
+              to feel comfortable, beautiful, and perfectly suited to your
+              everyday lifestyle.
             </p>
           </motion.div>
 
@@ -168,7 +187,7 @@ export const About: React.FC = () => {
             className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
           >
             <Image
-              src="/our_approach.png"
+              src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390885/ourapproach_xmorj0.webp"
               alt="Beautiful modern living room and open plan kitchen"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -193,7 +212,9 @@ export const About: React.FC = () => {
         <GridLines theme="light" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 border-x border-neutral-200">
           <div className="flex flex-col gap-2 mb-10 lg:text-center text-start">
-            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">[ THE VISIONARIES ]</span>
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-400 font-mono">
+              [ THE VISIONARIES ]
+            </span>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#5e4028]">
               MEET OUR FOUNDERS
             </h2>
@@ -205,14 +226,14 @@ export const About: React.FC = () => {
                 name: "Preet Patel",
                 role: "Founder",
                 desc: "Believes that great interiors should make everyday life more comfortable, organized, and enjoyable. With a focus on functionality and thoughtful design, every space is carefully planned to create the perfect balance between beauty and practicality.",
-                img: "/founder_preet.png"
+                img: "/founder_preet.png",
               },
               {
                 name: "Khushi Patel",
                 role: "Founder",
                 desc: "Passionate about creating spaces that feel warm, welcoming, and personal. Every design is approached with creativity and attention to detail, ensuring that each space reflects the unique lifestyle and personality of the people who use it.",
-                img: "/founder_khushi.png"
-              }
+                img: "/founder_khushi.png",
+              },
             ].map((member, i) => (
               <motion.div
                 key={i}

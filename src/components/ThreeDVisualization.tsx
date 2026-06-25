@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const ThreeDVisualization: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1600&auto=format&fit=crop"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390959/3dhero_wm4mib.webp"
       bgImageAlt="Photorealistic 3D design and visualization modeling renders"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const ThreeDVisualization: React.FC = () => {
       aboutTitle="Bringing Ideas to Life Before Construction Begins"
       aboutDesc1="Many homeowners find it difficult to imagine how a space will look from drawings alone. With 3D visualization, you can see your future living room, bedroom, kitchen, office, or commercial space before a single piece of work begins."
       aboutDesc2="From furniture placement and lighting effects to colors, materials, and décor elements, every detail is presented realistically so you can feel confident about your design choices."
-      aboutImage="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000&auto=format&fit=crop"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390955/3dabout_iad9dc.webp"
       aboutImageAlt="High resolution photorealistic render modeling preview"
       philosophyTag="[ ACCURATE PREVIEW ]"
       philosophyTitle="Experience Your Space Before It's Built"
@@ -76,7 +76,11 @@ export const ThreeDVisualization: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390957/3dfeatures_rcfn9d.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390959/3dfeatures2_w3vuhb.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390959/3dfeatures3_yucrct.webp"
+      ]}
       featuresImageAlt="Photorealistic 3D render design layout showing architectural textures"
       benefits={[
         "Visualize Before Execution",
@@ -86,7 +90,11 @@ export const ThreeDVisualization: React.FC = () => {
         "Faster Design Approvals",
         "Reduced Design Changes"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390957/3dbenefits1_zbb30g.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390956/3dbenefits3_stvb2w.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390959/3dfeatures2_w3vuhb.webp"
+      ]}
       benefitsImageAlt="3D visualization render comparison representation"
     />
   );

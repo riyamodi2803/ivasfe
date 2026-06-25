@@ -50,12 +50,14 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
           >
             [ WHO WE ARE ]
           </motion.span>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight uppercase text-[#5e4028]">
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-none uppercase text-[#5e4028]">
             <SplitTextReveal text="WE'VE CRAFTED OVER" className="block" mode="letter-stagger" />
-            <span className="text-stroke-brand inline-block mr-2">
-              <SplitTextReveal text="600+ UNIQUE" mode="letter-stagger" delay={0.1} />
+            <span className="inline-block whitespace-nowrap">
+              <span className="inline-block mr-2">
+                <SplitTextReveal text="600+ UNIQUE" mode="letter-stagger" delay={0.1} />
+              </span>
+              <SplitTextReveal text="DESIGNS" mode="letter-stagger" delay={0.2} />
             </span>
-            <SplitTextReveal text="DESIGNS" mode="letter-stagger" delay={0.2} />
           </h2>
           <motion.p
             variants={itemVariants}
@@ -82,7 +84,7 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onPageChange }) => {
           className="relative aspect-4/3 md:aspect-4/3 overflow-hidden shadow-md border border-[#5e4028]/10 rounded-3xl group cursor-pointer"
         >
           <Image
-            src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp"
+            src="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390866/aboutsection_nqu9ac.webp"
             alt="Architectural luxury living setup"
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-700"

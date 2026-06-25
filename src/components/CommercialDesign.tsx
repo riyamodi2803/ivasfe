@@ -6,7 +6,7 @@ import { ServiceTemplate } from "./ServiceTemplate";
 export const CommercialDesign: React.FC = () => {
   return (
     <ServiceTemplate
-      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp"
+      bgImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390998/commercialhero_ap6akm.webp"
       bgImageAlt="Modern commercial glass architectural building representing business space excellence"
       heroTitle={
         <>
@@ -19,7 +19,7 @@ export const CommercialDesign: React.FC = () => {
       aboutTitle="Designed for Businesses That Want to Stand Out"
       aboutDesc1="Your commercial space speaks about your business before you do. Whether it's an office where clients meet your team, a café where customers decide to stay, a showroom that showcases your products, or a clinic where cleanliness builds trust, every detail matters."
       aboutDesc2="We design commercial interiors that combine functionality, aesthetics, comfort, and brand identity to create spaces people remember and enjoy."
-      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp"
+      aboutImage="https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390995/commercialabout_ileh90.webp"
       aboutImageAlt="Beautiful modern commercial office interior layout design"
       philosophyTag="[ BRAND TRANSFORMATION ]"
       philosophyTitle="Spaces That Create Lasting Impressions"
@@ -76,7 +76,11 @@ export const CommercialDesign: React.FC = () => {
           ]
         }
       ]}
-      featuresImage="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop"
+      featuresImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390997/commercialfeatures1_nng9xb.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390996/commercialbenefits2_f3bnd2.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390997/commercialfeatures3_shv5ui.webp"
+      ]}
       featuresImageAlt="Modern office corporate building workspaces representation"
       benefits={[
         "Strong First Impressions",
@@ -86,7 +90,11 @@ export const CommercialDesign: React.FC = () => {
         "Enhanced Workplace Productivity",
         "End-to-End Project Execution"
       ]}
-      benefitsImage="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=800&auto=format&fit=crop"
+      benefitsImage={[
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390995/commercialbenefits1_dxvqht.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390996/commercialbenefits2_f3bnd2.webp",
+        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1782390996/commercialbenefits3_bxmvqt.webp"
+      ]}
       benefitsImageAlt="Meeting room with conference setup representing client trust benefits"
     />
   );

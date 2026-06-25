@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
@@ -42,11 +42,11 @@ export interface ServiceTemplateProps {
   processSteps: ProcessStep[];
   featuresTitle: string;
   features: FeatureSection[];
-  featuresImage: string;
+  featuresImage: string | string[];
   featuresImageAlt?: string;
   benefitsTitle?: string;
   benefits: string[];
-  benefitsImage: string;
+  benefitsImage: string | string[];
   benefitsImageAlt?: string;
 }
 
@@ -80,6 +80,30 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
   const router = useRouter();
   const processTargetRef = useRef<HTMLDivElement>(null);
   const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
+
+  // Handle featuresImage rotation if it's an array
+  const featuresImagesArray = Array.isArray(featuresImage) ? featuresImage : [featuresImage];
+  const [currentFeatureIdx, setCurrentFeatureIdx] = useState(0);
+
+  useEffect(() => {
+    if (featuresImagesArray.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentFeatureIdx((prev) => (prev + 1) % featuresImagesArray.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [featuresImagesArray]);
+
+  // Handle benefitsImage rotation if it's an array
+  const benefitsImagesArray = Array.isArray(benefitsImage) ? benefitsImage : [benefitsImage];
+  const [currentBenefitIdx, setCurrentBenefitIdx] = useState(0);
+
+  useEffect(() => {
+    if (benefitsImagesArray.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentBenefitIdx((prev) => (prev + 1) % benefitsImagesArray.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [benefitsImagesArray]);
 
   // Horizontal scroll for Design Process
   const { scrollYProgress } = useScroll({
@@ -352,14 +376,27 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:col-span-6 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
           >
-            <Image
-              src={featuresImage}
-              alt={featuresImageAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 550px"
-              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              loading="lazy"
-            />
+            <div className="absolute inset-0 w-full h-full">
+              <AnimatePresence mode="popLayout">
+                <motion.div
+                  key={currentFeatureIdx}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  <Image
+                    src={featuresImagesArray[currentFeatureIdx]}
+                    alt={featuresImageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 550px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
             {/* Interactive Grid Overlay */}
             <div className="absolute inset-0 pointer-events-none z-20 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-750 ease-out">
               <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/40" />
@@ -384,14 +421,27 @@ export const ServiceTemplate: React.FC<ServiceTemplateProps> = ({
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:col-span-6 lg:order-1 order-2 relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-xl border border-neutral-200 group cursor-pointer"
           >
-            <Image
-              src={benefitsImage}
-              alt={benefitsImageAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 550px"
-              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              loading="lazy"
-            />
+            <div className="absolute inset-0 w-full h-full">
+              <AnimatePresence mode="popLayout">
+                <motion.div
+                  key={currentBenefitIdx}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  <Image
+                    src={benefitsImagesArray[currentBenefitIdx]}
+                    alt={benefitsImageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 550px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
             {/* Interactive Grid Overlay */}
             <div className="absolute inset-0 pointer-events-none z-20 scale-150 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-750 ease-out">
               <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/40" />
