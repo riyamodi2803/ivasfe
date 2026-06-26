@@ -11,9 +11,7 @@ interface PortfolioSectionProps {
   onPageChange: (page: string) => void;
 }
 
-export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
-  onPageChange,
-}) => {
+export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onPageChange }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const projectsList = [
@@ -21,37 +19,28 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
       title: "SKYLEAF",
       shortTitle: "Skyleaf",
       category: "Interior Architecture",
-      description:
-        "A premium residential project featuring bespoke design and luxury accents in Vaishnodevi, Ahmedabad.",
-      image:
-        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
+      description: "A premium residential project featuring bespoke design and luxury accents in Vaishnodevi, Ahmedabad.",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
     },
     {
       title: "DAYASAGAR AURA",
       shortTitle: "Dayasagar Aura",
       category: "Interior Architecture",
-      description:
-        "A modern commercial and residential project located at Nikol, Ahmedabad, displaying elegant spaces.",
-      image:
-        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
+      description: "A modern commercial and residential project located at Nikol, Ahmedabad, displaying elegant spaces.",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
     },
     {
       title: "PRIVATE VILLA",
       shortTitle: "Private Villa",
       category: "Interior Architecture",
-      description:
-        "A private luxurious villa with clean lines, high-end Vastu-inspired layouts, and modern architecture.",
-      image:
-        "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
+      description: "A private luxurious villa with clean lines, high-end Vastu-inspired layouts, and modern architecture.",
+      image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
     },
   ];
 
   const activeProject = projectsList[activeIndex];
 
-  const renderProjectButton = (
-    project: (typeof projectsList)[0],
-    index: number,
-  ) => {
+  const renderProjectButton = (project: typeof projectsList[0], index: number) => {
     const isActive = activeIndex === index;
     const numStr = String(index + 1).padStart(2, "0");
     return (
@@ -78,10 +67,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
     );
   };
 
-  const renderMobileButton = (
-    project: (typeof projectsList)[0],
-    index: number,
-  ) => {
+  const renderMobileButton = (project: typeof projectsList[0], index: number) => {
     const isActive = activeIndex === index;
     const numStr = String(index + 1).padStart(2, "0");
     return (
@@ -114,16 +100,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight uppercase text-[#5e4028] mt-2 leading-none">
               <SplitTextReveal text="OUR" mode="letter-stagger" />{" "}
               <span className="inline-block">
-                <SplitTextReveal
-                  text="PROJECTS"
-                  mode="letter-stagger"
-                  delay={0.1}
-                />
+                <SplitTextReveal text="PROJECTS" mode="letter-stagger" delay={0.1} />
               </span>
             </h2>
             <p className="text-neutral-700 text-sm mt-3 leading-relaxed">
-              Explore our architectural masterpieces and luxury residential
-              spaces designed with creativity, elegance, and precision.
+              Explore our architectural masterpieces and luxury residential spaces designed with creativity, elegance, and precision.
             </p>
           </div>
           <HoverButton

@@ -16,20 +16,17 @@ const FEATURED_PROJECTS = [
   {
     title: "Private Villa",
     location: "Amipura, Mehsana",
-    image:
-      "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
+    image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779711139/villa1_rzdaw7.webp",
   },
   {
     title: "Dayasagar Aura",
     location: "Nikol, Ahmedabad",
-    image:
-      "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
+    image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687110/1_pmyms9.webp",
   },
   {
     title: "Skyleaf",
     location: "Vaishnodevi, Ahmedabad",
-    image:
-      "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
+    image: "https://res.cloudinary.com/dy1wrf2c3/image/upload/v1779687221/sky1_ryybd2.webp",
   },
 ];
 
@@ -52,15 +49,11 @@ export const HomeHero: React.FC<HomeHeroProps> = ({ onPageChange }) => {
         subtitle="IVAS INTERIORS"
         titleNode={
           <span className="flex flex-col">
-            <span className="block">
-              <SplitTextReveal text="WE SHAPE" delay={0.1} />
-            </span>
+            <span className="block"><SplitTextReveal text="WE SHAPE" delay={0.1} /></span>
             <span className="text-stroke text-white font-normal italic block my-1">
               <SplitTextReveal text="SPACES" delay={0.25} />
             </span>
-            <span className="block">
-              <SplitTextReveal text="FOR TOMORROW" delay={0.4} />
-            </span>
+            <span className="block"><SplitTextReveal text="FOR TOMORROW" delay={0.4} /></span>
           </span>
         }
         rightNode={
