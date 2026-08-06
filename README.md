@@ -1,3 +1,24 @@
+# ivasfe
+
+Next.js portfolio website.
+
+Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+Build
+
+```bash
+npm run build
+npm start
+```
+
+Deployed repository: https://github.com/riyamodi2803/ivasfe
+
+If you want a longer README or a project description set on GitHub, tell me the text.
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
